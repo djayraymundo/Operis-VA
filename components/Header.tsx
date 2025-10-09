@@ -1,7 +1,29 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const targetId = e.currentTarget.getAttribute('href');
+    const targetElement = targetId ? document.querySelector(targetId) : null;
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   const navLinks = [
     { name: 'Services', href: '#services' },
@@ -9,20 +31,53 @@ const Header: React.FC = () => {
     { name: 'Testimonials', href: '#testimonials' },
     { name: 'Contact', href: '#contact' },
   ];
+  
+  const headerClasses = `fixed top-0 w-full z-50 transition-all duration-300`;
+
+  const navContainerClasses = `flex items-baseline space-x-1 rounded-full p-1 transition-all duration-300 ${
+    isScrolled 
+    ? 'backdrop-blur-md border border-ocean-blue-800 shadow-lg' 
+    : ''
+  }`;
+
+  const navLinkClasses = (scrolled: boolean) => `px-4 py-2 rounded-full text-sm font-medium transition ${
+    scrolled 
+    ? 'text-gray-300 hover:bg-black/30 hover:text-white' 
+    : 'text-gray-200 hover:bg-white/10'
+  }`;
+  
+  const hamburgerClasses = `inline-flex items-center justify-center p-2 rounded-md focus:outline-none transition-colors duration-300 ${
+    isScrolled
+    ? 'text-gray-300 hover:text-white hover:bg-black/30'
+    : 'text-gray-200 hover:bg-white/10'
+  }`;
+
 
   return (
-    <header className="sticky top-0 z-50">
+    <header className={headerClasses}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-end md:justify-center h-20 relative">
+        <div className="flex items-center justify-between h-20 relative">
           
-          {/* Center: Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="flex items-baseline space-x-1 border border-ocean-blue-800 rounded-full p-1 bg-ocean-dark/50 backdrop-blur-sm">
+          <a 
+            href="#home"
+            onClick={handleNavClick}
+            className={`transition-opacity duration-300 ${isScrolled ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+            aria-hidden={isScrolled}
+            tabIndex={isScrolled ? -1 : 0}
+          >
+            <h1 className="text-2xl font-bold text-gray-50">
+              Operis
+            </h1>
+          </a>
+
+          <div className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+            <div className={navContainerClasses}>
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-gray-300 hover:bg-ocean-blue-900 hover:text-white px-4 py-2 rounded-full text-sm font-medium transition"
+                  onClick={handleNavClick}
+                  className={navLinkClasses(isScrolled)}
                 >
                   {link.name}
                 </a>
@@ -30,18 +85,17 @@ const Header: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Hamburger for Mobile */}
           <div className="-mr-2 flex md:hidden">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               type="button"
-              className="border border-ocean-blue-800 bg-ocean-dark/50 backdrop-blur-sm inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-ocean-blue-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white"
+              className={hamburgerClasses}
               aria-controls="mobile-menu"
               aria-expanded="false"
             >
               <span className="sr-only">Open main menu</span>
               {!isMenuOpen ? (
-                <svg className="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <svg className="block h-6 w-6" xmlns="http://www.w.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               ) : (
@@ -61,7 +115,10 @@ const Header: React.FC = () => {
               <a
                 key={link.name}
                 href={link.href}
-                onClick={() => setIsMenuOpen(false)}
+                onClick={(e) => {
+                  handleNavClick(e);
+                  setIsMenuOpen(false);
+                }}
                 className="text-gray-300 hover:bg-ocean-blue-900 hover:text-white block px-3 py-2 rounded-md text-base font-medium transition"
               >
                 {link.name}

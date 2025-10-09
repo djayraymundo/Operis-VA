@@ -20,7 +20,7 @@ const ProcessStepCard: React.FC<{ step: ProcessStep, isLast: boolean }> = ({ ste
 
 const ProcessSection: React.FC = () => {
   return (
-    <section id="process" className="py-20 sm:py-28 bg-ocean-blue-950/30">
+    <section id="process" className="py-20 sm:py-28 bg-ocean-blue-950/30 scroll-mt-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-extrabold text-white">Our Process</h2>

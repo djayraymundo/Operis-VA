@@ -10,8 +10,7 @@ const Cursor: React.FC = () => {
   const cursorRef = useRef<HTMLDivElement>(null);
 
   // The lag factor determines how much the follower lags behind the mouse.
-  // A smaller value (e.g., 0.1) creates more lag, a larger value (e.g., 0.9) creates less.
-  const lagFactor = 0.03; 
+  const lagFactor = 0.1; 
 
   useEffect(() => {
     // Update the target mouse position on every move.
@@ -40,8 +39,9 @@ const Cursor: React.FC = () => {
       
       // Directly update the DOM element's transform style for maximum performance.
       if (cursorRef.current) {
-        // We subtract 8px (half the width/height) to center the follower on the cursor.
-        cursorRef.current.style.transform = `translate3d(${currentX - 8}px, ${currentY - 8}px, 0)`;
+        // We subtract half the width/height to center the follower on the cursor.
+        const size = 10;
+        cursorRef.current.style.transform = `translate3d(${currentX - size/2}px, ${currentY - size/2}px, 0)`;
       }
 
       // Continue the animation loop on the next frame.
@@ -63,10 +63,10 @@ const Cursor: React.FC = () => {
   return (
     <div
       ref={cursorRef}
-      className="fixed bg-gray-500 rounded-full pointer-events-none z-[9999]"
+      className="fixed bg-ocean-blue-400/70 rounded-full pointer-events-none z-[9999] hidden md:block"
       style={{
-        width: '12px',
-        height: '12px',
+        width: '10px',
+        height: '10px',
         left: 0,
         top: 0,
         // The animation is now handled by JavaScript, so we only need an initial position.
