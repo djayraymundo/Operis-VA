@@ -1,0 +1,93 @@
+
+import React, { useState } from 'react';
+
+const ContactSection: React.FC = () => {
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('Form submitted:', formData);
+    setSubmitted(true);
+    setFormData({ name: '', email: '', message: '' });
+    setTimeout(() => setSubmitted(false), 5000);
+  };
+
+  return (
+    <section id="contact" className="py-20 sm:py-28">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-white">Let's Build Together</h2>
+          <p className="mt-4 text-lg text-gray-400">
+            Have a project in mind? We'd love to hear about it.
+          </p>
+        </div>
+        <div className="mt-12 max-w-2xl mx-auto">
+          {submitted ? (
+            <div className="bg-green-900/50 border border-green-500 text-green-300 px-4 py-3 rounded-lg text-center" role="alert">
+              <strong className="font-bold">Thank you!</strong>
+              <span className="block sm:inline"> Your message has been sent. We'll get back to you soon.</span>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div>
+                <label htmlFor="name" className="sr-only">Name</label>
+                <input
+                  type="text"
+                  name="name"
+                  id="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  placeholder="Your Name"
+                  className="w-full px-5 py-3 bg-ocean-blue-950/50 border border-ocean-blue-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-ocean-blue-500"
+                />
+              </div>
+              <div>
+                <label htmlFor="email" className="sr-only">Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  placeholder="Your Email"
+                  className="w-full px-5 py-3 bg-ocean-blue-950/50 border border-ocean-blue-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-ocean-blue-500"
+                />
+              </div>
+              <div>
+                <label htmlFor="message" className="sr-only">Project Details</label>
+                <textarea
+                  name="message"
+                  id="message"
+                  rows={6}
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  placeholder="Tell us about your project..."
+                  className="w-full px-5 py-3 bg-ocean-blue-950/50 border border-ocean-blue-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-ocean-blue-500"
+                ></textarea>
+              </div>
+              <div className="text-center">
+                <button
+                  type="submit"
+                  className="inline-block bg-ocean-blue-600 text-white font-bold text-lg px-8 py-3 rounded-lg hover:bg-ocean-blue-700 transition duration-300 transform hover:scale-105"
+                >
+                  Send Message
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ContactSection;
