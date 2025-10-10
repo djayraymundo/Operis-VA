@@ -68,19 +68,19 @@ const Header: React.FC = () => {
           <a
             href="#home"
             onClick={handleNavClick}
-            className={`inline-flex items-center gap-3 transition-opacity duration-300 ${isScrolled ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+            className={`inline-flex items-center gap-2 ml-4 sm:ml-6 transition-opacity duration-300 ${isScrolled ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
             aria-hidden={isScrolled}
             tabIndex={isScrolled ? -1 : 0}
             aria-label="Operis Home"
           >
-            <h1 className="font-script text-4xl text-gray-50 leading-none">
-              Operis
+            <h1 className="font-script text-4xl text-gray-50 leading-none m-0">
+                                        Operis
             </h1>
             {/* Logo to the right of the brand text. Place the file at /public/logo.png or update the src accordingly. */}
             <img
               src="/logo.png"
               alt="Operis logo"
-              className="h-10 w-10 object-contain hidden sm:block"
+              className="h-10 w-10 object-contain hidden sm:block self-center"
               aria-hidden={false}
             />
           </a>
