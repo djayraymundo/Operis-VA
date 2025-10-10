@@ -44,9 +44,9 @@ function App() {
       <div className="absolute top-0 left-0 w-full h-[150vh] z-0 overflow-hidden pointer-events-none">
         <ParticleCanvas />
         <div className="absolute top-[50vh] left-1/2 w-72 h-72 md:w-[500px] md:h-[500px] -translate-x-1/2 -translate-y-1/2">
-          <div className="w-full h-full bg-ocean-blue-600/20 rounded-full animate-blob filter blur-3xl opacity-40"></div>
+          <div className="w-full h-full bg-purple-600/20 rounded-full animate-blob filter blur-3xl opacity-40"></div>
           <div className="absolute inset-0 bg-ocean-blue-800/15 rounded-full animate-blob [animation-delay:-3s] filter blur-3xl opacity-40 mix-blend-lighten"></div>
-          <div className="absolute inset-0 bg-ocean-blue-400/15 rounded-full animate-blob [animation-delay:-1.5s] filter blur-3xl opacity-40 mix-blend-lighten"></div>
+          <div className="absolute inset-0 bg-teal-500/15 rounded-full animate-blob [animation-delay:-1.5s] filter blur-3xl opacity-40 mix-blend-lighten"></div>
         </div>
       </div>
 

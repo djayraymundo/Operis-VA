@@ -1,9 +1,19 @@
 import React, { useRef, useEffect } from 'react';
 
+// New striking color palette for particles
+const STRIKING_COLORS = [
+  'rgba(147, 51, 234, 0.8)',   // purple-600
+  'rgba(20, 184, 166, 0.8)',   // teal-500
+  'rgba(56, 189, 248, 0.8)',   // sky-400
+  'rgba(232, 121, 249, 0.8)',   // fuchsia-400
+  'rgba(244, 114, 182, 0.8)',   // pink-400
+];
+
+
 // Configuration for the particle animation
 const PARTICLE_CONFIG = {
   particleCount: 80,
-  particleColor: 'rgba(2, 132, 199, 0.7)', // Corresponds to ocean-blue-600
+  // particleColor is now handled per-particle
   lineColor: 'rgba(56, 189, 248, 0.2)',    // Corresponds to ocean-blue-400
   particleSpeed: 0.5, // Max speed
   connectionDistance: 150,
@@ -19,6 +29,7 @@ interface Particle {
   vx: number;
   vy: number;
   radius: number;
+  color: string; // Each particle will have its own color
 }
 
 const ParticleCanvas: React.FC = () => {
@@ -40,12 +51,15 @@ const ParticleCanvas: React.FC = () => {
       
       particles.current = [];
       for (let i = 0; i < PARTICLE_CONFIG.particleCount; i++) {
+        // Select a random color from the palette for each new particle
+        const color = STRIKING_COLORS[Math.floor(Math.random() * STRIKING_COLORS.length)];
         particles.current.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
           vx: (Math.random() - 0.5) * 2 * PARTICLE_CONFIG.particleSpeed * 0.5,
           vy: (Math.random() - 0.5) * 2 * PARTICLE_CONFIG.particleSpeed * 0.5,
           radius: Math.random() * 1.5 + 1,
+          color: color,
         });
       }
     };
@@ -101,10 +115,10 @@ const ParticleCanvas: React.FC = () => {
         if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
         if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
         
-        // Draw particle
+        // Draw particle using its own color property
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = PARTICLE_CONFIG.particleColor;
+        ctx.fillStyle = p.color;
         ctx.fill();
       });
 
