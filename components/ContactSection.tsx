@@ -1,7 +1,8 @@
 
-import React, { useState, useEffect, useRef } from 'react';
 
-const ContactSection: React.FC = () => {
+import React, { useState, useEffect, useRef, forwardRef } from 'react';
+
+const ContactSection = forwardRef<HTMLElement>((props, ref) => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -46,8 +47,8 @@ const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" ref={sectionRef} className="py-20 sm:py-28 scroll-mt-20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" ref={ref} className="py-20 sm:py-28 scroll-mt-20">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
         <div className={`max-w-3xl mx-auto text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <h2 className="text-4xl md:text-5xl font-extrabold text-white">Let's Build Together</h2>
           <p className="mt-4 text-lg text-gray-400">
@@ -115,6 +116,6 @@ const ContactSection: React.FC = () => {
       </div>
     </section>
   );
-};
+});
 
 export default ContactSection;

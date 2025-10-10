@@ -212,13 +212,6 @@ export const TESTIMONIALS: Testimonial[] = [
   }
 ];
 
-export const INTEGRATION_EXAMPLES: string[] = [
-  'New contact form submission in Framer triggers new data entry in Airtable.',
-  'Customer support requests are analyzed by OpenAI to categorize and prioritize them.',
-  'Airtable record updates trigger personalized follow-up emails via an email API.',
-  'AI-generated content from OpenAI is automatically published to your Framer-based blog.'
-];
-
 export const FAQS: FAQ[] = [
   {
     question: "How long does it take to get a Virtual Assistant?",

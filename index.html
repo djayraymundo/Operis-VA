@@ -5,11 +5,17 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Operis VA Hub – AI-Powered Virtual Assistants</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
+            fontFamily: {
+              'playfair': ['"Playfair Display"', 'serif'],
+            },
             colors: {
               'ocean-blue': {
                 '50': '#f0f9ff',
@@ -60,8 +66,8 @@
                 'to': { opacity: '0', visibility: 'hidden' },
               },
               'karaoke-fill': {
-                'from': { width: '0%' },
-                'to': { width: '100%' },
+                'from': { 'clip-path': 'inset(-50px 100% -50px 0)' },
+                'to': { 'clip-path': 'inset(-50px 0 -50px 0)' },
               },
               marquee: {
                 'from': { transform: 'translateX(0)' },
@@ -95,7 +101,7 @@
 }
 </script>
 </head>
-  <body class="bg-ocean-dark text-gray-200 font-sans">
+  <body class="bg-black text-gray-200 font-sans">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

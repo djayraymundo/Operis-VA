@@ -1,5 +1,6 @@
 
-import React, { useState, useEffect, useRef } from 'react';
+
+import React, { useState, useEffect, useRef, forwardRef } from 'react';
 import { TESTIMONIALS } from '../constants';
 import type { Testimonial } from '../types';
 
@@ -24,7 +25,7 @@ const TestimonialCard: React.FC<{ testimonial: Testimonial }> = ({ testimonial }
 );
 
 
-const TestimonialsSection: React.FC = () => {
+const TestimonialsSection = forwardRef<HTMLElement>((props, ref) => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -57,8 +58,8 @@ const TestimonialsSection: React.FC = () => {
   const duplicatedTestimonials = [...TESTIMONIALS, ...TESTIMONIALS];
 
   return (
-    <section id="testimonials" ref={sectionRef} className="py-24 sm:py-32 bg-ocean-blue-950/30 scroll-mt-20 overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="testimonials" ref={ref} className="py-24 sm:py-32 scroll-mt-20 overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
         <div className={`text-center mb-16 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <h2 className="text-4xl md:text-5xl font-extrabold text-white">What Our Clients Say</h2>
           <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">
@@ -76,6 +77,6 @@ const TestimonialsSection: React.FC = () => {
       </div>
     </section>
   );
-};
+});
 
 export default TestimonialsSection;

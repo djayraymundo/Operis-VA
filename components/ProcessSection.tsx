@@ -1,5 +1,6 @@
 
-import React, { useState, useEffect, useRef } from 'react';
+
+import React, { useState, useEffect, useRef, forwardRef } from 'react';
 import { PROCESS_STEPS } from '../constants';
 import type { ProcessStep } from '../types';
 
@@ -44,7 +45,7 @@ const ProcessStepCard: React.FC<{ step: ProcessStep; index: number }> = ({ step,
 };
 
 
-const ProcessSection: React.FC = () => {
+const ProcessSection = forwardRef<HTMLElement>((props, ref) => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -82,8 +83,8 @@ const ProcessSection: React.FC = () => {
   ];
 
   return (
-    <section id="process" ref={sectionRef} className="py-20 sm:py-28 bg-ocean-dark scroll-mt-20 overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="process" ref={ref} className="py-20 sm:py-28 scroll-mt-20 overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
         <div className={`text-center mb-20 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <h2 className="text-4xl md:text-5xl font-extrabold text-white">From Vision to Industry Leadership</h2>
           <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">
@@ -104,6 +105,6 @@ const ProcessSection: React.FC = () => {
       </div>
     </section>
   );
-};
+});
 
 export default ProcessSection;

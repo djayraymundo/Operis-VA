@@ -1,5 +1,6 @@
 
-import React, { useState, useEffect, useRef } from 'react';
+
+import React, { useState, useEffect, useRef, forwardRef } from 'react';
 
 // Icons for the section
 const ChaosIcon = () => (
@@ -27,7 +28,7 @@ const AutomatorIcon = () => (
 );
 
 
-const DelegationHubSection: React.FC = () => {
+const DelegationHubSection = forwardRef<HTMLElement>((props, ref) => {
     const [isVisible, setIsVisible] = useState(false);
     const sectionRef = useRef<HTMLDivElement>(null);
   
@@ -77,8 +78,8 @@ const DelegationHubSection: React.FC = () => {
     ];
 
     return (
-        <section id="delegation" ref={sectionRef} className="py-20 sm:py-28 scroll-mt-20 overflow-hidden">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="delegation" ref={ref} className="py-20 sm:py-28 scroll-mt-20 overflow-hidden">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
                 <div className={`text-center mb-16 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
                     <h2 className="text-4xl md:text-5xl font-extrabold text-white">Delegate to Dominate.</h2>
                     <p className="mt-4 text-lg text-gray-400 max-w-3xl mx-auto">
@@ -113,37 +114,9 @@ const DelegationHubSection: React.FC = () => {
                         </ul>
                     </div>
                 </div>
-
-                {/* Delegation Hub */}
-                <div className={`bg-gradient-to-br from-ocean-blue-900/50 to-ocean-dark/50 border border-ocean-blue-800 rounded-2xl p-8 md:p-12 text-center shadow-2xl shadow-ocean-blue-900/20 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '600ms' }}>
-                    <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">Your Exclusive AI Delegation Hub</h3>
-                    <p className="text-gray-400 max-w-2xl mx-auto mb-10">
-                        More than a resource—it's your launchpad. Plug into a curated ecosystem of smart templates, onboarding bots, and pre-built automations designed for immediate impact.
-                    </p>
-
-                    <div className="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-12 mb-12">
-                        {hubFeatures.map((feature, index) => (
-                            <div key={index} className="flex flex-col items-center p-4 rounded-lg hover:bg-ocean-blue-900/50 transition-colors duration-200">
-                                <div className="text-ocean-blue-400 mb-3">{feature.icon}</div>
-                                <span className="font-semibold text-white">{feature.name}</span>
-                            </div>
-                        ))}
-                    </div>
-
-                    <a
-                        href="#contact"
-                        onClick={(e) => {
-                            e.preventDefault();
-                            document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-                        }}
-                        className="inline-block bg-ocean-blue-600 text-white font-bold text-lg px-8 py-4 rounded-lg hover:bg-ocean-blue-700 transition duration-200 transform hover:scale-105 shadow-lg shadow-ocean-blue-600/20"
-                    >
-                        Unlock Peak Productivity
-                    </a>
-                </div>
             </div>
         </section>
     );
-};
+});
 
 export default DelegationHubSection;

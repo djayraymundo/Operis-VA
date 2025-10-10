@@ -1,8 +1,9 @@
-import React from 'react';
 
-const HeroSection: React.FC = () => {
+import React, { forwardRef } from 'react';
+
+const HeroSection = forwardRef<HTMLElement>((props, ref) => {
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center text-center bg-transparent">
+    <section ref={ref} id="home" className="relative min-h-screen flex items-center justify-center text-center bg-transparent">
       {/* ParticleCanvas and Blob are now in App.tsx to extend their visibility */}
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -15,6 +16,6 @@ const HeroSection: React.FC = () => {
       </div>
     </section>
   );
-};
+});
 
 export default HeroSection;

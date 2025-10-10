@@ -40,6 +40,7 @@ const Header: React.FC = () => {
   const navLinks = [
     { name: 'Services', href: '#services' },
     { name: 'Process', href: '#process' },
+    { name: 'Integrations', href: '#integrations' },
     { name: 'Delegation', href: '#delegation' },
     { name: 'Testimonials', href: '#testimonials' },
     { name: 'FAQ', href: '#faq' },
@@ -48,19 +49,13 @@ const Header: React.FC = () => {
   
   const headerClasses = `fixed top-0 w-full z-50 transition-all duration-200`;
 
-  const navContainerClasses = `flex items-baseline space-x-1 rounded-full p-1 transition-all duration-200 ${
+  const navContainerClasses = `flex items-baseline space-x-1 rounded-2xl p-2 transition-all duration-200 border border-ocean-blue-800 ${
     isScrolled 
-    ? 'backdrop-blur-md border border-ocean-blue-800 shadow-lg' 
+    ? 'backdrop-blur-md shadow-lg' 
     : ''
   }`;
-
-  const navLinkClasses = (scrolled: boolean) => `px-4 py-2 rounded-full text-sm font-medium transition ${
-    scrolled 
-    ? 'text-gray-300 hover:bg-black/30 hover:text-white' 
-    : 'text-gray-200 hover:bg-white/10'
-  }`;
   
-  const hamburgerClasses = `inline-flex items-center justify-center p-2 rounded-md focus:outline-none transition-colors duration-200 ${
+  const hamburgerClasses = `inline-flex items-center justify-center p-2 rounded-lg focus:outline-none transition-colors duration-200 ${
     isScrolled
     ? 'text-gray-300 hover:text-white hover:bg-black/30'
     : 'text-gray-200 hover:bg-white/10'
@@ -91,9 +86,15 @@ const Header: React.FC = () => {
                   key={link.name}
                   href={link.href}
                   onClick={handleNavClick}
-                  className={navLinkClasses(isScrolled)}
+                  className={`group px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
+                    isScrolled 
+                    ? 'text-gray-300 hover:text-white' 
+                    : 'text-gray-200 hover:text-gray-50'
+                  }`}
                 >
-                  {link.name}
+                  <span className="relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-ocean-blue-400 after:origin-left after:scale-x-0 after:transition-transform after:duration-500 after:ease-out group-hover:after:scale-x-100">
+                    {link.name}
+                  </span>
                 </a>
               ))}
             </div>
@@ -113,7 +114,7 @@ const Header: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               ) : (
-                <svg className="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <svg className="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="http://www.w3.org/2000/svg" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
               )}

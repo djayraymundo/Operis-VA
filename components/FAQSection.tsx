@@ -1,5 +1,6 @@
 
-import React, { useState, useEffect, useRef } from 'react';
+
+import React, { useState, useEffect, useRef, forwardRef } from 'react';
 import { FAQS } from '../constants';
 import type { FAQ } from '../types';
 
@@ -29,7 +30,7 @@ const FaqItem: React.FC<{ faq: FAQ; isOpen: boolean; onClick: () => void }> = ({
   );
 };
 
-const FAQSection: React.FC = () => {
+const FAQSection = forwardRef<HTMLElement>((props, ref) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -64,8 +65,8 @@ const FAQSection: React.FC = () => {
   };
 
   return (
-    <section id="faq" ref={sectionRef} className="py-20 sm:py-28 bg-ocean-blue-950/30 scroll-mt-20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="faq" ref={ref} className="py-20 sm:py-28 scroll-mt-20">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
         <div className={`max-w-3xl mx-auto text-center mb-16 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <h2 className="text-4xl md:text-5xl font-extrabold text-white">Frequently Asked Questions</h2>
           <p className="mt-4 text-lg text-gray-400">
@@ -85,6 +86,6 @@ const FAQSection: React.FC = () => {
       </div>
     </section>
   );
-};
+});
 
 export default FAQSection;

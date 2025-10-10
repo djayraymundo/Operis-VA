@@ -1,6 +1,5 @@
 
-
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 // Fix: Refactored component to use an 'icon' prop instead of 'children' to fix TypeScript error.
 const SocialIcon = ({ href, icon }: { href: string; icon: React.ReactNode }) => (
@@ -10,8 +9,36 @@ const SocialIcon = ({ href, icon }: { href: string; icon: React.ReactNode }) => 
 );
 
 const Footer: React.FC = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const isScrollingDown = currentScrollY > lastScrollY.current;
+
+      // Threshold from the bottom of the page to start showing the footer
+      const showThreshold = document.documentElement.scrollHeight - window.innerHeight - 200;
+
+      if (isScrollingDown && currentScrollY > showThreshold) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(false);
+      }
+      
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+
   return (
-    <footer className="bg-ocean-blue-950/50 border-t border-ocean-blue-900">
+    <footer className={`fixed bottom-0 left-0 w-full z-40 transition-transform duration-700 ease-in-out bg-ocean-blue-950/80 backdrop-blur-md border-t border-ocean-blue-900 ${isVisible ? 'translate-y-0' : 'translate-y-full'}`}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="md:flex md:justify-between">
           <div className="mb-6 md:mb-0">
