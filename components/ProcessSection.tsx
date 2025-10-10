@@ -3,9 +3,12 @@ import React from 'react';
 import { PROCESS_STEPS } from '../constants';
 import type { ProcessStep } from '../types';
 
-const ProcessStepCard: React.FC<{ step: ProcessStep, isLast: boolean }> = ({ step, isLast }) => (
-  <div className="relative flex-1">
-    <div className="flex flex-col items-center text-center">
+const ProcessStepCard: React.FC<{ step: ProcessStep, isFirst: boolean, isLast: boolean }> = ({ step, isFirst, isLast }) => (
+  <div className="relative flex-1 flex flex-col items-center">
+    {!isFirst && (
+      <div className="lg:hidden absolute bottom-full left-1/2 -translate-x-1/2 w-0.5 h-12 bg-ocean-blue-800" aria-hidden="true" />
+    )}
+    <div className="flex flex-col items-center text-center z-10">
       <div className="flex items-center justify-center w-20 h-20 bg-ocean-blue-950 border-2 border-ocean-blue-800 rounded-full text-ocean-blue-400 mb-4">
         {step.icon}
       </div>
@@ -28,9 +31,9 @@ const ProcessSection: React.FC = () => {
             A simple, transparent process to take you from idea to industry leader.
           </p>
         </div>
-        <div className="flex flex-col lg:flex-row justify-between items-start gap-12 lg:gap-8">
+        <div className="flex flex-col lg:flex-row justify-between items-stretch gap-12 lg:gap-8">
           {PROCESS_STEPS.map((step, index) => (
-            <ProcessStepCard key={index} step={step} isLast={index === PROCESS_STEPS.length - 1} />
+            <ProcessStepCard key={index} step={step} isFirst={index === 0} isLast={index === PROCESS_STEPS.length - 1} />
           ))}
         </div>
       </div>

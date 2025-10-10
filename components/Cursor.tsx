@@ -10,7 +10,7 @@ const Cursor: React.FC = () => {
   const cursorRef = useRef<HTMLDivElement>(null);
 
   // The lag factor determines how much the follower lags behind the mouse.
-  const lagFactor = 0.1; 
+  const lagFactor = 0.12; 
 
   useEffect(() => {
     // Update the target mouse position on every move.

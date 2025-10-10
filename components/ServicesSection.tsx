@@ -4,7 +4,7 @@ import { SERVICES } from '../constants';
 import type { Service } from '../types';
 
 const ServiceCard: React.FC<{ service: Service }> = ({ service }) => (
-  <div className="bg-ocean-blue-950/50 p-8 rounded-xl border border-ocean-blue-900 shadow-lg hover:shadow-ocean-blue-500/20 hover:-translate-y-1 transition-all duration-300">
+  <div className="bg-ocean-blue-950/50 p-6 sm:p-8 rounded-xl border border-ocean-blue-900 shadow-lg hover:shadow-ocean-blue-500/20 hover:-translate-y-1 transition-all duration-200">
     <div className="mb-4">
       {service.icon}
     </div>

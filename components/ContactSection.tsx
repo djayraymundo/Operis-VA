@@ -77,7 +77,7 @@ const ContactSection: React.FC = () => {
               <div className="text-center">
                 <button
                   type="submit"
-                  className="inline-block bg-ocean-blue-600 text-white font-bold text-lg px-8 py-3 rounded-lg hover:bg-ocean-blue-700 transition duration-300 transform hover:scale-105"
+                  className="inline-block bg-ocean-blue-600 text-white font-bold text-lg px-8 py-3 rounded-lg hover:bg-ocean-blue-700 transition duration-200 transform hover:scale-105"
                 >
                   Send Message
                 </button>

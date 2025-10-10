@@ -20,9 +20,16 @@ export interface Testimonial {
   name: string;
   title: string;
   company: string;
+  profilePic: React.ReactElement;
+  companyLogo: React.ReactElement;
 }
 
 export interface ChatMessage {
   sender: 'user' | 'bot';
   text: string;
+}
+
+export interface FAQ {
+  question: string;
+  answer: string;
 }

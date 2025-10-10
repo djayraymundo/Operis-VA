@@ -16,6 +16,17 @@ const Header: React.FC = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'auto';
+    }
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, [isMenuOpen]);
+
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     const targetId = e.currentTarget.getAttribute('href');
@@ -29,12 +40,13 @@ const Header: React.FC = () => {
     { name: 'Services', href: '#services' },
     { name: 'Process', href: '#process' },
     { name: 'Testimonials', href: '#testimonials' },
+    { name: 'FAQ', href: '#faq' },
     { name: 'Contact', href: '#contact' },
   ];
   
-  const headerClasses = `fixed top-0 w-full z-50 transition-all duration-300`;
+  const headerClasses = `fixed top-0 w-full z-50 transition-all duration-200`;
 
-  const navContainerClasses = `flex items-baseline space-x-1 rounded-full p-1 transition-all duration-300 ${
+  const navContainerClasses = `flex items-baseline space-x-1 rounded-full p-1 transition-all duration-200 ${
     isScrolled 
     ? 'backdrop-blur-md border border-ocean-blue-800 shadow-lg' 
     : ''
@@ -46,7 +58,7 @@ const Header: React.FC = () => {
     : 'text-gray-200 hover:bg-white/10'
   }`;
   
-  const hamburgerClasses = `inline-flex items-center justify-center p-2 rounded-md focus:outline-none transition-colors duration-300 ${
+  const hamburgerClasses = `inline-flex items-center justify-center p-2 rounded-md focus:outline-none transition-colors duration-200 ${
     isScrolled
     ? 'text-gray-300 hover:text-white hover:bg-black/30'
     : 'text-gray-200 hover:bg-white/10'
@@ -95,7 +107,7 @@ const Header: React.FC = () => {
             >
               <span className="sr-only">Open main menu</span>
               {!isMenuOpen ? (
-                <svg className="block h-6 w-6" xmlns="http://www.w.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <svg className="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               ) : (

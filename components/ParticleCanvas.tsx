@@ -5,11 +5,12 @@ const PARTICLE_CONFIG = {
   particleCount: 80,
   particleColor: 'rgba(2, 132, 199, 0.7)', // Corresponds to ocean-blue-600
   lineColor: 'rgba(56, 189, 248, 0.2)',    // Corresponds to ocean-blue-400
-  particleSpeed: 0.3,
+  particleSpeed: 0.5, // Max speed
   connectionDistance: 150,
   mouseRepelDistance: 100,
   mouseRepelStrength: 0.5,
-  damping: 0.99, // Added for smoother, more fluid movement
+  damping: 0.98, // A bit stronger to counteract drift
+  driftFactor: 0.02, // Constant subtle movement
 };
 
 interface Particle {
@@ -42,8 +43,8 @@ const ParticleCanvas: React.FC = () => {
         particles.current.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 2 * PARTICLE_CONFIG.particleSpeed,
-          vy: (Math.random() - 0.5) * 2 * PARTICLE_CONFIG.particleSpeed,
+          vx: (Math.random() - 0.5) * 2 * PARTICLE_CONFIG.particleSpeed * 0.5,
+          vy: (Math.random() - 0.5) * 2 * PARTICLE_CONFIG.particleSpeed * 0.5,
           radius: Math.random() * 1.5 + 1,
         });
       }
@@ -76,9 +77,21 @@ const ParticleCanvas: React.FC = () => {
             }
         }
         
-        // Apply damping (friction) for a smoother effect
+        // Add a constant, subtle drift
+        p.vx += (Math.random() - 0.5) * PARTICLE_CONFIG.driftFactor;
+        p.vy += (Math.random() - 0.5) * PARTICLE_CONFIG.driftFactor;
+        
+        // Apply damping (friction)
         p.vx *= PARTICLE_CONFIG.damping;
         p.vy *= PARTICLE_CONFIG.damping;
+        
+        // Cap the speed
+        const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+        const maxSpeed = PARTICLE_CONFIG.particleSpeed;
+        if (speed > maxSpeed) {
+            p.vx = (p.vx / speed) * maxSpeed;
+            p.vy = (p.vy / speed) * maxSpeed;
+        }
 
         // Movement
         p.x += p.vx;

@@ -6,7 +6,7 @@ import { getBotResponse } from '../services/geminiService';
 const Chatbot: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { sender: 'bot', text: "Hello! How can I help you with your automation needs today?" }
+    { sender: 'bot', text: "Hello! How can I help you with your virtual needs today?" }
   ]);
   const [userInput, setUserInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -45,7 +45,7 @@ const Chatbot: React.FC = () => {
 
   return (
     <>
-      <div className={`fixed bottom-5 right-5 z-50 transition-transform duration-300 ${isOpen ? 'scale-0' : 'scale-100'}`}>
+      <div className={`fixed bottom-5 right-5 z-50 transition-all duration-200 ${isOpen ? 'scale-0 opacity-0' : 'scale-100 opacity-100'}`}>
         <button
           onClick={() => setIsOpen(true)}
           className="bg-ocean-blue-600 text-white rounded-full p-4 shadow-lg hover:bg-ocean-blue-700 focus:outline-none focus:ring-2 focus:ring-ocean-blue-500"
@@ -57,9 +57,12 @@ const Chatbot: React.FC = () => {
         </button>
       </div>
 
-      <div className={`fixed bottom-5 right-5 z-50 w-full max-w-sm h-[70vh] flex flex-col bg-ocean-blue-950/80 backdrop-blur-md rounded-xl shadow-2xl transition-transform duration-300 ${isOpen ? 'transform scale-100 opacity-100' : 'transform scale-95 opacity-0'}`} style={{ pointerEvents: isOpen ? 'auto' : 'none' }}>
+      <div 
+        className={`fixed bottom-0 right-0 sm:bottom-5 sm:right-5 z-50 w-full sm:max-w-sm h-[85vh] sm:h-[70vh] flex flex-col bg-ocean-blue-950/80 backdrop-blur-md rounded-t-2xl sm:rounded-xl shadow-2xl transition-all duration-300 ease-in-out ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'}`} 
+        style={{ pointerEvents: isOpen ? 'auto' : 'none' }}
+      >
         <header className="flex items-center justify-between p-4 border-b border-ocean-blue-800">
-          <h3 className="text-lg font-bold text-white">Ocean Assistant</h3>
+          <h3 className="text-lg font-bold text-white">Operis Assistant</h3>
           <button onClick={() => setIsOpen(false)} className="text-gray-400 hover:text-white">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

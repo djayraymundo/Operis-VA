@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ocean – Operations as a Service</title>
+    <title>Operis VA Hub – AI-Powered Virtual Assistants</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -27,7 +27,11 @@
                'ocean-dark': '#081c29',
             },
             animation: {
-              blob: 'blob 8s infinite',
+              blob: 'blob 6s infinite',
+              'fill-bar': 'fill-bar 1.5s ease-in-out forwards',
+              'loader-fade-out': 'fade-out 0.5s ease-in 1.5s forwards',
+              'karaoke-fill': 'karaoke-fill 2.5s ease-out forwards',
+              marquee: 'marquee 90s linear infinite',
             },
             keyframes: {
               blob: {
@@ -43,6 +47,22 @@
                 '100%': {
                   transform: 'translate(0px, 0px) scale(1)',
                 },
+              },
+              'fill-bar': {
+                'from': { width: '0%' },
+                'to': { width: '100%' },
+              },
+              'fade-out': {
+                'from': { opacity: '1' },
+                'to': { opacity: '0', visibility: 'hidden' },
+              },
+              'karaoke-fill': {
+                'from': { width: '0%' },
+                'to': { width: '100%' },
+              },
+              marquee: {
+                'from': { transform: 'translateX(0)' },
+                'to': { transform: 'translateX(-50%)' },
               },
             },
           }
