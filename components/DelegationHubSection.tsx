@@ -81,7 +81,7 @@ const DelegationHubSection = forwardRef<HTMLElement>((props, ref) => {
         <section id="delegation" ref={ref} className="py-20 sm:py-28 scroll-mt-20 overflow-hidden">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
                 <div className={`text-center mb-16 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-                    <h2 className="text-4xl md:text-5xl font-extrabold text-white">Delegate to Dominate.</h2>
+                    <h2 className="font-montserrat text-4xl md:text-5xl font-extrabold text-white">Delegate to Dominate.</h2>
                     <p className="mt-4 text-lg text-gray-400 max-w-3xl mx-auto">
                         Step out of the operational whirlwind. Our AI-powered Delegation Hub is your command center for reclaiming time and scaling intelligence.
                     </p>
@@ -89,8 +89,8 @@ const DelegationHubSection = forwardRef<HTMLElement>((props, ref) => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
                     {/* Struggles */}
-                    <div className={`bg-ocean-blue-950/30 border border-red-500/20 rounded-xl p-8 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '200ms' }}>
-                        <h3 className="text-2xl font-bold text-red-400 mb-6">The Whirlwind</h3>
+                    <div className={`bg-oxford-blue/30 border border-red-500/20 rounded-xl p-8 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '200ms' }}>
+                        <h3 className="font-montserrat text-2xl font-bold text-red-400 mb-6">The Whirlwind</h3>
                         <ul className="space-y-4">
                             {struggles.map((item, index) => (
                                 <li key={index} className="flex items-center text-gray-300 text-lg">
@@ -102,8 +102,8 @@ const DelegationHubSection = forwardRef<HTMLElement>((props, ref) => {
                     </div>
 
                     {/* Solutions */}
-                    <div className={`bg-ocean-blue-950/30 border border-teal-500/20 rounded-xl p-8 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '400ms' }}>
-                        <h3 className="text-2xl font-bold text-teal-400 mb-6">The Transformation</h3>
+                    <div className={`bg-oxford-blue/30 border border-teal-500/20 rounded-xl p-8 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '400ms' }}>
+                        <h3 className="font-montserrat text-2xl font-bold text-teal-400 mb-6">The Transformation</h3>
                         <ul className="space-y-4">
                             {solutions.map((item, index) => (
                                 <li key={index} className="flex items-center text-gray-300 text-lg">

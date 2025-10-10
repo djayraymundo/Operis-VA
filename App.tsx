@@ -18,46 +18,46 @@ import ParticleCanvas from './components/ParticleCanvas';
 
 const PALETTES = {
   home: {
-    blob1: 'bg-ocean-blue-700/25',
-    blob2: 'bg-purple-600/15',
-    blob3: 'bg-teal-500/20',
-    blob4: 'bg-ocean-blue-500/20',
+    blob1: 'bg-baby-blue/15',
+    blob2: 'bg-french-bistre/10',
+    blob3: 'bg-platinum/10',
+    blob4: 'bg-baby-blue/15',
   },
   services: {
-    blob1: 'bg-sky-700/25',
-    blob2: 'bg-cyan-600/20',
-    blob3: 'bg-indigo-500/15',
-    blob4: 'bg-sky-500/25',
+    blob1: 'bg-baby-blue/20',
+    blob2: 'bg-platinum/15',
+    blob3: 'bg-french-bistre/10',
+    blob4: 'bg-baby-blue/15',
   },
   process: {
-    blob1: 'bg-emerald-700/20',
-    blob2: 'bg-teal-600/20',
-    blob3: 'bg-green-500/15',
-    blob4: 'bg-lime-500/20',
+    blob1: 'bg-french-bistre/15',
+    blob2: 'bg-platinum/15',
+    blob3: 'bg-baby-blue/10',
+    blob4: 'bg-french-bistre/10',
   },
   integrations: {
-    blob1: 'bg-slate-800/25',
-    blob2: 'bg-violet-600/20',
-    blob3: 'bg-fuchsia-500/15',
-    blob4: 'bg-indigo-500/20',
+    blob1: 'bg-platinum/20',
+    blob2: 'bg-baby-blue/15',
+    blob3: 'bg-french-bistre/15',
+    blob4: 'bg-platinum/10',
   },
   delegation: {
-     blob1: 'bg-sky-800/25',
-     blob2: 'bg-blue-600/20',
-     blob3: 'bg-cyan-500/20',
-     blob4: 'bg-sky-500/20',
+     blob1: 'bg-baby-blue/25',
+     blob2: 'bg-french-bistre/15',
+     blob3: 'bg-platinum/15',
+     blob4: 'bg-baby-blue/20',
   },
   testimonials: {
-    blob1: 'bg-rose-700/20',
-    blob2: 'bg-pink-600/15',
-    blob3: 'bg-orange-500/20',
-    blob4: 'bg-red-500/15',
+    blob1: 'bg-french-bistre/20',
+    blob2: 'bg-baby-blue/15',
+    blob3: 'bg-platinum/20',
+    blob4: 'bg-french-bistre/15',
   },
   contact: {
-    blob1: 'bg-indigo-700/25',
-    blob2: 'bg-purple-600/20',
-    blob3: 'bg-blue-500/20',
-    blob4: 'bg-violet-500/25',
+    blob1: 'bg-baby-blue/25',
+    blob2: 'bg-platinum/20',
+    blob3: 'bg-french-bistre/15',
+    blob4: 'bg-baby-blue/20',
   },
 };
 
@@ -165,6 +165,7 @@ function App() {
       
       {/* Background Animations */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_20%_80%,rgba(7,24,57,0.6),transparent)]"></div>
         <ParticleCanvas />
         <div className={`absolute -top-[10rem] -left-[25rem] w-[50rem] h-[50rem] ${activePalette.blob1} rounded-full filter blur-3xl opacity-30 mix-blend-lighten transition-colors duration-1000 ease-in-out`}></div>
         <div className={`absolute top-[25vh] -right-[20rem] w-[60rem] h-[60rem] ${activePalette.blob2} rounded-full filter blur-3xl opacity-20 mix-blend-lighten transition-colors duration-1000 ease-in-out`}></div>

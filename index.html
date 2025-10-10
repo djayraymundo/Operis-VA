@@ -7,30 +7,24 @@
     <title>Operis VA Hub – AI-Powered Virtual Assistants</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=Raleway:wght@400;500&family=Great+Vibes&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
             fontFamily: {
+              'sans': ['Poppins', 'sans-serif'],
               'playfair': ['"Playfair Display"', 'serif'],
+              'montserrat': ['Montserrat', 'sans-serif'],
+              'raleway': ['Raleway', 'sans-serif'],
+              'script': ['"Great Vibes"', 'cursive'],
             },
             colors: {
-              'ocean-blue': {
-                '50': '#f0f9ff',
-                '100': '#e0f2fe',
-                '200': '#bae6fd',
-                '300': '#7dd3fc',
-                '400': '#38bdf8',
-                '500': '#0ea5e9',
-                '600': '#0284c7',
-                '700': '#0369a1',
-                '800': '#075985',
-                '900': '#0c4a6e',
-                '950': '#082f49',
-              },
-               'ocean-dark': '#081c29',
+              'oxford-blue': '#071839',
+              'baby-blue': '#CFE3FE',
+              'platinum': '#ECEAEB',
+              'french-bistre': '#9F8151',
             },
             animation: {
               blob: 'blob 6s infinite',
@@ -82,8 +76,8 @@
                 'to': { transform: 'rotate(360deg)' },
               },
               'pulse-border': {
-                 '0%, 100%': { 'box-shadow': '0 0 0 0 rgba(56, 189, 248, 0.7)' },
-                 '50%': { 'box-shadow': '0 0 20px 10px rgba(56, 189, 248, 0)' }
+                 '0%, 100%': { 'box-shadow': '0 0 0 0 rgba(207, 227, 254, 0.7)' },
+                 '50%': { 'box-shadow': '0 0 20px 10px rgba(207, 227, 254, 0)' }
               },
             },
           }

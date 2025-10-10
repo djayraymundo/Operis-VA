@@ -2,11 +2,9 @@ import React, { useRef, useEffect } from 'react';
 
 // New striking color palette for particles
 const STRIKING_COLORS = [
-  'rgba(147, 51, 234, 0.8)',   // purple-600
-  'rgba(20, 184, 166, 0.8)',   // teal-500
-  'rgba(56, 189, 248, 0.8)',   // sky-400
-  'rgba(232, 121, 249, 0.8)',   // fuchsia-400
-  'rgba(244, 114, 182, 0.8)',   // pink-400
+  'rgba(207, 227, 254, 0.8)', // Baby Blue
+  'rgba(236, 234, 235, 0.8)', // Platinum
+  'rgba(159, 129, 81, 0.8)',   // French Bistre
 ];
 
 
@@ -14,7 +12,7 @@ const STRIKING_COLORS = [
 const PARTICLE_CONFIG = {
   particleCount: 80,
   // particleColor is now handled per-particle
-  lineColor: 'rgba(56, 189, 248, 0.2)',    // Corresponds to ocean-blue-400
+  lineColor: 'rgba(236, 234, 235, 0.2)', // Platinum
   particleSpeed: 0.5, // Max speed
   connectionDistance: 150,
   mouseRepelDistance: 100,

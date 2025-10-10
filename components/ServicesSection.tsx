@@ -5,15 +5,15 @@ import { SERVICES } from '../constants';
 import type { Service } from '../types';
 
 const ServiceCard: React.FC<{ service: Service }> = ({ service }) => (
-  <div className="group relative bg-gradient-to-br from-ocean-blue-950/60 to-ocean-dark/60 p-6 sm:p-8 rounded-2xl border border-ocean-blue-900 shadow-lg transition-all duration-300 ease-in-out hover:border-ocean-blue-600/80 hover:-translate-y-2 hover:scale-[1.03] hover:shadow-2xl hover:shadow-ocean-blue-500/20 h-full">
+  <div className="group relative bg-gradient-to-br from-oxford-blue/80 to-oxford-blue/60 p-6 sm:p-8 rounded-2xl border border-oxford-blue/50 shadow-lg transition-all duration-300 ease-in-out hover:border-baby-blue/80 hover:-translate-y-2 hover:scale-[1.03] hover:shadow-2xl hover:shadow-baby-blue/20 h-full">
     {/* Subtle glow effect */}
-    <div className="absolute inset-0 bg-ocean-blue-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-md"></div>
+    <div className="absolute inset-0 bg-baby-blue/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-md"></div>
     
     <div className="relative z-10">
       <div className="mb-6 transition-transform duration-300 ease-in-out group-hover:-translate-y-1.5">
           {service.icon}
       </div>
-      <h3 className="text-2xl font-bold text-white mb-2">{service.title}</h3>
+      <h3 className="font-montserrat text-2xl font-bold text-white mb-2">{service.title}</h3>
       <p className="text-gray-400">{service.description}</p>
     </div>
   </div>
@@ -52,7 +52,7 @@ const ServicesSection = forwardRef<HTMLElement>((props, ref) => {
     <section id="services" ref={ref} className="py-20 sm:py-28 scroll-mt-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
         <div className={`text-center mb-16 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-white">Our Services</h2>
+          <h2 className="font-montserrat text-4xl md:text-5xl font-extrabold text-white">Our Services</h2>
           <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">
             We provide a suite of services to automate, innovate, and elevate your business.
           </p>

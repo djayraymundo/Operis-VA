@@ -63,7 +63,7 @@ const Cursor: React.FC = () => {
   return (
     <div
       ref={cursorRef}
-      className="fixed bg-ocean-blue-400/70 rounded-full pointer-events-none z-[9999] hidden md:block"
+      className="fixed bg-baby-blue/70 rounded-full pointer-events-none z-[9999] hidden md:block"
       style={{
         width: '10px',
         height: '10px',

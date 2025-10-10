@@ -50,7 +50,7 @@ const ContactSection = forwardRef<HTMLElement>((props, ref) => {
     <section id="contact" ref={ref} className="py-20 sm:py-28 scroll-mt-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
         <div className={`max-w-3xl mx-auto text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-white">Let's Build Together</h2>
+          <h2 className="font-montserrat text-4xl md:text-5xl font-extrabold text-white">Let's Build Together</h2>
           <p className="mt-4 text-lg text-gray-400">
             Have a project in mind? We'd love to hear about it.
           </p>
@@ -73,7 +73,7 @@ const ContactSection = forwardRef<HTMLElement>((props, ref) => {
                   onChange={handleChange}
                   required
                   placeholder="Your Name"
-                  className="w-full px-5 py-3 bg-ocean-blue-950/50 border border-ocean-blue-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-ocean-blue-500"
+                  className="w-full px-5 py-3 bg-oxford-blue/50 border border-oxford-blue rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-baby-blue"
                 />
               </div>
               <div>
@@ -86,7 +86,7 @@ const ContactSection = forwardRef<HTMLElement>((props, ref) => {
                   onChange={handleChange}
                   required
                   placeholder="Your Email"
-                  className="w-full px-5 py-3 bg-ocean-blue-950/50 border border-ocean-blue-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-ocean-blue-500"
+                  className="w-full px-5 py-3 bg-oxford-blue/50 border border-oxford-blue rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-baby-blue"
                 />
               </div>
               <div>
@@ -99,13 +99,13 @@ const ContactSection = forwardRef<HTMLElement>((props, ref) => {
                   onChange={handleChange}
                   required
                   placeholder="Tell us about your project..."
-                  className="w-full px-5 py-3 bg-ocean-blue-950/50 border border-ocean-blue-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-ocean-blue-500"
+                  className="w-full px-5 py-3 bg-oxford-blue/50 border border-oxford-blue rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-baby-blue"
                 ></textarea>
               </div>
               <div className="text-center">
                 <button
                   type="submit"
-                  className="inline-block bg-ocean-blue-600 text-white font-bold text-lg px-8 py-3 rounded-lg hover:bg-ocean-blue-700 transition duration-200 transform hover:scale-105"
+                  className="inline-block bg-french-bistre text-oxford-blue font-bold text-lg px-8 py-3 rounded-lg hover:bg-baby-blue transition duration-200 transform hover:scale-105"
                 >
                   Send Message
                 </button>

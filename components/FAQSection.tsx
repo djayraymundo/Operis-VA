@@ -6,13 +6,13 @@ import type { FAQ } from '../types';
 
 const FaqItem: React.FC<{ faq: FAQ; isOpen: boolean; onClick: () => void }> = ({ faq, isOpen, onClick }) => {
   return (
-    <div className="border-b border-ocean-blue-800 last:border-b-0">
+    <div className="border-b border-oxford-blue/50 last:border-b-0">
       <button
         onClick={onClick}
-        className="w-full flex justify-between items-center text-left py-6 px-6 text-white hover:text-ocean-blue-300 transition-colors"
+        className="w-full flex justify-between items-center text-left py-6 px-6 text-white hover:text-baby-blue transition-colors"
         aria-expanded={isOpen}
       >
-        <span className="text-lg font-medium">{faq.question}</span>
+        <span className="font-montserrat text-lg font-medium">{faq.question}</span>
         <span className={`transform transition-transform duration-300 ${isOpen ? 'rotate-45' : 'rotate-0'}`}>
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v12m6-6H6" />
@@ -68,12 +68,12 @@ const FAQSection = forwardRef<HTMLElement>((props, ref) => {
     <section id="faq" ref={ref} className="py-20 sm:py-28 scroll-mt-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
         <div className={`max-w-3xl mx-auto text-center mb-16 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-white">Frequently Asked Questions</h2>
+          <h2 className="font-montserrat text-4xl md:text-5xl font-extrabold text-white">Frequently Asked Questions</h2>
           <p className="mt-4 text-lg text-gray-400">
             Your questions, answered. Everything you need to know about working with us.
           </p>
         </div>
-        <div className={`max-w-3xl mx-auto border border-ocean-blue-800 rounded-lg overflow-hidden transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '200ms' }}>
+        <div className={`max-w-3xl mx-auto border border-oxford-blue rounded-lg overflow-hidden transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '200ms' }}>
           {FAQS.map((faq, index) => (
             <FaqItem
               key={index}

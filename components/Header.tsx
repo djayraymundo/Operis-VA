@@ -49,10 +49,8 @@ const Header: React.FC = () => {
   
   const headerClasses = `fixed top-0 w-full z-50 transition-all duration-200`;
 
-  const navContainerClasses = `flex items-baseline space-x-1 rounded-2xl p-2 transition-all duration-200 border border-ocean-blue-800 ${
-    isScrolled 
-    ? 'backdrop-blur-md shadow-lg' 
-    : ''
+  const navContainerClasses = `flex items-baseline space-x-1 rounded-2xl p-2 transition-all duration-300 border border-baby-blue/30 ${
+    isScrolled ? 'bg-oxford-blue/50 backdrop-blur-md shadow-lg' : 'bg-transparent'
   }`;
   
   const hamburgerClasses = `inline-flex items-center justify-center p-2 rounded-lg focus:outline-none transition-colors duration-200 ${
@@ -73,8 +71,9 @@ const Header: React.FC = () => {
             className={`transition-opacity duration-300 ${isScrolled ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
             aria-hidden={isScrolled}
             tabIndex={isScrolled ? -1 : 0}
+            aria-label="Operis Home"
           >
-            <h1 className="text-2xl font-bold text-gray-50">
+            <h1 className="font-script text-4xl text-gray-50">
               Operis
             </h1>
           </a>
@@ -92,7 +91,7 @@ const Header: React.FC = () => {
                     : 'text-gray-200 hover:text-gray-50'
                   }`}
                 >
-                  <span className="relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-ocean-blue-400 after:origin-left after:scale-x-0 after:transition-transform after:duration-500 after:ease-out group-hover:after:scale-x-100">
+                  <span className="relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-baby-blue after:origin-left after:scale-x-0 after:transition-transform after:duration-500 after:ease-out group-hover:after:scale-x-100">
                     {link.name}
                   </span>
                 </a>
@@ -124,7 +123,7 @@ const Header: React.FC = () => {
         </div>
       </div>
       {isMenuOpen && (
-        <div className="md:hidden bg-ocean-dark/90 backdrop-blur-md rounded-b-lg shadow-xl mx-4" id="mobile-menu">
+        <div className="md:hidden bg-oxford-blue/90 backdrop-blur-md rounded-b-lg shadow-xl mx-4" id="mobile-menu">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {navLinks.map((link) => (
               <a
@@ -134,7 +133,7 @@ const Header: React.FC = () => {
                   handleNavClick(e);
                   setIsMenuOpen(false);
                 }}
-                className="text-gray-300 hover:bg-ocean-blue-900 hover:text-white block px-3 py-2 rounded-md text-base font-medium transition"
+                className="text-gray-300 hover:bg-black/20 hover:text-white block px-3 py-2 rounded-md text-base font-medium transition"
               >
                 {link.name}
               </a>

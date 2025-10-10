@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 
 // Fix: Refactored component to use an 'icon' prop instead of 'children' to fix TypeScript error.
 const SocialIcon = ({ href, icon }: { href: string; icon: React.ReactNode }) => (
-  <a href={href} className="text-gray-400 hover:text-ocean-blue-400 transition">
+  <a href={href} className="text-gray-400 hover:text-baby-blue transition">
     {icon}
   </a>
 );
@@ -38,42 +38,42 @@ const Footer: React.FC = () => {
 
 
   return (
-    <footer className={`fixed bottom-0 left-0 w-full z-40 transition-transform duration-700 ease-in-out bg-ocean-blue-950/80 backdrop-blur-md border-t border-ocean-blue-900 ${isVisible ? 'translate-y-0' : 'translate-y-full'}`}>
+    <footer className={`fixed bottom-0 left-0 w-full z-40 transition-transform duration-700 ease-in-out bg-oxford-blue/80 backdrop-blur-md border-t border-oxford-blue/50 ${isVisible ? 'translate-y-0' : 'translate-y-full'}`}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="md:flex md:justify-between">
           <div className="mb-6 md:mb-0">
             <a href="#" className="flex items-center">
-              <span className="self-center text-2xl font-bold whitespace-nowrap text-white">Operis <span className="text-ocean-blue-400 font-medium">VA Hub</span></span>
+              <span className="self-center text-4xl whitespace-nowrap text-white font-script">Operis <span className="font-sans text-xl font-medium text-baby-blue">VA Hub</span></span>
             </a>
             <p className="mt-2 text-gray-400 max-w-xs">AI-powered Virtual Assistants for forward-thinking businesses.</p>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3">
             <div>
-              <h2 className="mb-6 text-sm font-semibold text-gray-200 uppercase">Resources</h2>
-              <ul className="text-gray-400 space-y-4">
+              <h2 className="font-montserrat mb-6 text-sm font-semibold text-gray-200 uppercase">Resources</h2>
+              <ul className="text-gray-400 space-y-4 font-raleway">
                 <li><a href="#" className="hover:underline">Blog</a></li>
                 <li><a href="#" className="hover:underline">Case Studies</a></li>
               </ul>
             </div>
             <div>
-              <h2 className="mb-6 text-sm font-semibold text-gray-200 uppercase">Follow us</h2>
-              <ul className="text-gray-400 space-y-4">
+              <h2 className="font-montserrat mb-6 text-sm font-semibold text-gray-200 uppercase">Follow us</h2>
+              <ul className="text-gray-400 space-y-4 font-raleway">
                 <li><a href="#" className="hover:underline ">Github</a></li>
                 <li><a href="#" className="hover:underline">Discord</a></li>
               </ul>
             </div>
             <div>
-              <h2 className="mb-6 text-sm font-semibold text-gray-200 uppercase">Legal</h2>
-              <ul className="text-gray-400 space-y-4">
+              <h2 className="font-montserrat mb-6 text-sm font-semibold text-gray-200 uppercase">Legal</h2>
+              <ul className="text-gray-400 space-y-4 font-raleway">
                 <li><a href="#" className="hover:underline">Privacy Policy</a></li>
                 <li><a href="#" className="hover:underline">Terms &amp; Conditions</a></li>
               </ul>
             </div>
           </div>
         </div>
-        <hr className="my-6 border-ocean-blue-800 sm:mx-auto lg:my-8" />
+        <hr className="my-6 border-oxford-blue/50 sm:mx-auto lg:my-8" />
         <div className="sm:flex sm:items-center sm:justify-between">
-          <span className="text-sm text-gray-400 sm:text-center">© {new Date().getFullYear()} Operis VA Hub™. All Rights Reserved.</span>
+          <span className="font-raleway text-sm text-gray-400 sm:text-center">© {new Date().getFullYear()} Operis VA Hub™. All Rights Reserved.</span>
           <div className="flex mt-4 space-x-6 sm:justify-center sm:mt-0">
             {/* Fix: Updated component usage to pass the SVG via the 'icon' prop. */}
             <SocialIcon href="#" icon={

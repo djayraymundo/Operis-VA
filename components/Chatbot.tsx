@@ -48,7 +48,7 @@ const Chatbot: React.FC = () => {
       <div className={`fixed bottom-5 right-5 z-50 transition-all duration-200 ${isOpen ? 'scale-0 opacity-0' : 'scale-100 opacity-100'}`}>
         <button
           onClick={() => setIsOpen(true)}
-          className="bg-ocean-blue-600 text-white rounded-full p-4 shadow-lg hover:bg-ocean-blue-700 focus:outline-none focus:ring-2 focus:ring-ocean-blue-500"
+          className="bg-french-bistre text-white rounded-full p-4 shadow-lg hover:bg-french-bistre/90 focus:outline-none focus:ring-2 focus:ring-baby-blue"
           aria-label="Open chat"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -58,11 +58,11 @@ const Chatbot: React.FC = () => {
       </div>
 
       <div 
-        className={`fixed bottom-0 right-0 sm:bottom-5 sm:right-5 z-50 w-full sm:max-w-sm h-[85vh] sm:h-[70vh] flex flex-col bg-ocean-blue-950/80 backdrop-blur-md rounded-t-2xl sm:rounded-xl shadow-2xl transition-all duration-300 ease-in-out ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'}`} 
+        className={`fixed bottom-0 right-0 sm:bottom-5 sm:right-5 z-50 w-full sm:max-w-sm h-[85vh] sm:h-[70vh] flex flex-col bg-oxford-blue/80 backdrop-blur-md rounded-t-2xl sm:rounded-xl shadow-2xl transition-all duration-300 ease-in-out ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'}`} 
         style={{ pointerEvents: isOpen ? 'auto' : 'none' }}
       >
-        <header className="flex items-center justify-between p-4 border-b border-ocean-blue-800">
-          <h3 className="text-lg font-bold text-white">Operis Assistant</h3>
+        <header className="flex items-center justify-between p-4 border-b border-oxford-blue">
+          <h3 className="font-montserrat text-lg font-bold text-white">Operis Assistant</h3>
           <button onClick={() => setIsOpen(false)} className="text-gray-400 hover:text-white">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -73,25 +73,25 @@ const Chatbot: React.FC = () => {
         <div ref={chatMessagesRef} className="flex-1 p-4 overflow-y-auto space-y-4">
           {messages.map((msg, index) => (
             <div key={index} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
-              <div className={`max-w-xs lg:max-w-md px-4 py-2 rounded-2xl ${msg.sender === 'user' ? 'bg-ocean-blue-600 text-white rounded-br-none' : 'bg-ocean-blue-800 text-gray-200 rounded-bl-none'}`}>
+              <div className={`max-w-xs lg:max-w-md px-4 py-2 rounded-2xl ${msg.sender === 'user' ? 'bg-french-bistre text-white rounded-br-none' : 'bg-oxford-blue text-gray-200 rounded-bl-none'}`}>
                 <p className="text-sm">{msg.text}</p>
               </div>
             </div>
           ))}
           {isLoading && (
             <div className="flex justify-start">
-               <div className="max-w-xs lg:max-w-md px-4 py-2 rounded-2xl bg-ocean-blue-800 text-gray-200 rounded-bl-none">
+               <div className="max-w-xs lg:max-w-md px-4 py-2 rounded-2xl bg-oxford-blue text-gray-200 rounded-bl-none">
                 <div className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-ocean-blue-400 rounded-full animate-pulse [animation-delay:-0.3s]"></div>
-                    <div className="w-2 h-2 bg-ocean-blue-400 rounded-full animate-pulse [animation-delay:-0.15s]"></div>
-                    <div className="w-2 h-2 bg-ocean-blue-400 rounded-full animate-pulse"></div>
+                    <div className="w-2 h-2 bg-baby-blue rounded-full animate-pulse [animation-delay:-0.3s]"></div>
+                    <div className="w-2 h-2 bg-baby-blue rounded-full animate-pulse [animation-delay:-0.15s]"></div>
+                    <div className="w-2 h-2 bg-baby-blue rounded-full animate-pulse"></div>
                 </div>
                </div>
             </div>
           )}
         </div>
 
-        <footer className="p-4 border-t border-ocean-blue-800">
+        <footer className="p-4 border-t border-oxford-blue">
           <div className="flex items-center">
             <input
               type="text"
@@ -99,10 +99,10 @@ const Chatbot: React.FC = () => {
               onChange={(e) => setUserInput(e.target.value)}
               onKeyPress={handleKeyPress}
               placeholder="Ask a question..."
-              className="flex-1 bg-ocean-blue-900 border border-ocean-blue-700 rounded-full px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-ocean-blue-500"
+              className="flex-1 bg-oxford-blue/80 border border-oxford-blue rounded-full px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-baby-blue"
               disabled={isLoading}
             />
-            <button onClick={handleSendMessage} className="ml-3 bg-ocean-blue-600 text-white rounded-full p-2 hover:bg-ocean-blue-700 disabled:opacity-50" disabled={isLoading}>
+            <button onClick={handleSendMessage} className="ml-3 bg-french-bistre text-white rounded-full p-2 hover:bg-french-bistre/90 disabled:opacity-50" disabled={isLoading}>
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 transform rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
               </svg>

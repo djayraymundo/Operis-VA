@@ -128,7 +128,7 @@ const IntegrationsSection = forwardRef<HTMLElement>((props, ref) => {
     <section id="integrations" ref={ref} className="py-20 sm:py-28 scroll-mt-20 overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
         <div className={`text-center mb-16 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-white">Delegate Everything</h2>
+          <h2 className="font-montserrat text-4xl md:text-5xl font-extrabold text-white">Delegate Everything</h2>
           <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">
             We connect the tools you already love to create powerful, automated workflows that amplify your efficiency.
           </p>
@@ -139,7 +139,7 @@ const IntegrationsSection = forwardRef<HTMLElement>((props, ref) => {
           <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
             <div className="flex animate-marquee w-max">
               {duplicatedIcons1.map((icon, index) => (
-                <div key={`r1-${index}`} className="group mx-4 flex-shrink-0 flex items-center justify-center w-28 h-28 bg-ocean-blue-950/40 rounded-2xl border border-ocean-blue-900 transition-all duration-300 hover:border-ocean-blue-600 hover:shadow-xl hover:shadow-ocean-blue-600/15">
+                <div key={`r1-${index}`} className="group mx-4 flex-shrink-0 flex items-center justify-center w-28 h-28 bg-oxford-blue/40 rounded-2xl border border-oxford-blue/50 transition-all duration-300 hover:border-baby-blue hover:shadow-xl hover:shadow-baby-blue/15">
                    <div className="w-12 h-12 flex items-center justify-center text-gray-300 transition-transform duration-300 group-hover:scale-110">
                        {icon.component}
                    </div>
@@ -152,7 +152,7 @@ const IntegrationsSection = forwardRef<HTMLElement>((props, ref) => {
           <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
             <div className="flex animate-marquee [animation-direction:reverse] w-max">
               {duplicatedIcons2.map((icon, index) => (
-                <div key={`r2-${index}`} className="group mx-4 flex-shrink-0 flex items-center justify-center w-28 h-28 bg-ocean-blue-950/40 rounded-2xl border border-ocean-blue-900 transition-all duration-300 hover:border-ocean-blue-600 hover:shadow-xl hover:shadow-ocean-blue-600/15">
+                <div key={`r2-${index}`} className="group mx-4 flex-shrink-0 flex items-center justify-center w-28 h-28 bg-oxford-blue/40 rounded-2xl border border-oxford-blue/50 transition-all duration-300 hover:border-baby-blue hover:shadow-xl hover:shadow-baby-blue/15">
                    <div className="w-12 h-12 flex items-center justify-center text-gray-300 transition-transform duration-300 group-hover:scale-110">
                        {icon.component}
                    </div>
