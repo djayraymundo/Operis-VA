@@ -32,6 +32,9 @@
               'loader-fade-out': 'fade-out 0.5s ease-in 1.5s forwards',
               'karaoke-fill': 'karaoke-fill 2.5s ease-out forwards',
               marquee: 'marquee 90s linear infinite',
+              'float': 'float 3s ease-in-out infinite',
+              'spin-globe': 'spin-globe 25s linear infinite',
+              'pulse-border': 'pulse-border 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
             },
             keyframes: {
               blob: {
@@ -63,6 +66,18 @@
               marquee: {
                 'from': { transform: 'translateX(0)' },
                 'to': { transform: 'translateX(-50%)' },
+              },
+              'float': {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              'spin-globe': {
+                'from': { transform: 'rotate(0deg)' },
+                'to': { transform: 'rotate(360deg)' },
+              },
+              'pulse-border': {
+                 '0%, 100%': { 'box-shadow': '0 0 0 0 rgba(56, 189, 248, 0.7)' },
+                 '50%': { 'box-shadow': '0 0 20px 10px rgba(56, 189, 248, 0)' }
               },
             },
           }

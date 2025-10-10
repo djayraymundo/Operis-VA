@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+
+import React, { useState, useEffect, useRef } from 'react';
 import { FAQS } from '../constants';
 import type { FAQ } from '../types';
 
@@ -30,21 +31,48 @@ const FaqItem: React.FC<{ faq: FAQ; isOpen: boolean; onClick: () => void }> = ({
 
 const FAQSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          if (sectionRef.current) {
+            observer.unobserve(sectionRef.current);
+          }
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    const currentRef = sectionRef.current;
+    if (currentRef) {
+      observer.observe(currentRef);
+    }
+
+    return () => {
+      if (currentRef) {
+        observer.unobserve(currentRef);
+      }
+    };
+  }, []);
 
   const handleToggle = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
   return (
-    <section id="faq" className="py-20 sm:py-28 bg-ocean-blue-950/30 scroll-mt-20">
+    <section id="faq" ref={sectionRef} className="py-20 sm:py-28 bg-ocean-blue-950/30 scroll-mt-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-16">
+        <div className={`max-w-3xl mx-auto text-center mb-16 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <h2 className="text-4xl md:text-5xl font-extrabold text-white">Frequently Asked Questions</h2>
           <p className="mt-4 text-lg text-gray-400">
             Your questions, answered. Everything you need to know about working with us.
           </p>
         </div>
-        <div className="max-w-3xl mx-auto border border-ocean-blue-800 rounded-lg overflow-hidden">
+        <div className={`max-w-3xl mx-auto border border-ocean-blue-800 rounded-lg overflow-hidden transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '200ms' }}>
           {FAQS.map((faq, index) => (
             <FaqItem
               key={index}

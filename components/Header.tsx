@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 
 const Header: React.FC = () => {
@@ -39,6 +40,7 @@ const Header: React.FC = () => {
   const navLinks = [
     { name: 'Services', href: '#services' },
     { name: 'Process', href: '#process' },
+    { name: 'Delegation', href: '#delegation' },
     { name: 'Testimonials', href: '#testimonials' },
     { name: 'FAQ', href: '#faq' },
     { name: 'Contact', href: '#contact' },

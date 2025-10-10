@@ -1,9 +1,11 @@
+
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import PromoSection from './components/PromoSection';
 import ServicesSection from './components/ServicesSection';
 import ProcessSection from './components/ProcessSection';
+import DelegationHubSection from './components/DelegationHubSection';
 import IntegrationsSection from './components/IntegrationsSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import FAQSection from './components/FAQSection';
@@ -58,6 +60,7 @@ function App() {
           <PromoSection />
           <ServicesSection />
           <ProcessSection />
+          <DelegationHubSection />
           <IntegrationsSection />
           <TestimonialsSection />
           <FAQSection />

@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { INTEGRATION_EXAMPLES } from '../constants';
 
 const FramerIcon = ({ className }: { className?: string }) => (
@@ -24,6 +24,8 @@ const OpenAIIcon = ({ className }: { className?: string }) => (
 
 const IntegrationsSection: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -33,21 +35,46 @@ const IntegrationsSection: React.FC = () => {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          if (sectionRef.current) {
+            observer.unobserve(sectionRef.current);
+          }
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    const currentRef = sectionRef.current;
+    if (currentRef) {
+      observer.observe(currentRef);
+    }
+
+    return () => {
+      if (currentRef) {
+        observer.unobserve(currentRef);
+      }
+    };
+  }, []);
+
   return (
-    <section id="integrations" className="py-20 sm:py-28 scroll-mt-20">
+    <section id="integrations" ref={sectionRef} className="py-20 sm:py-28 scroll-mt-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className={`text-center mb-16 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <h2 className="text-4xl md:text-5xl font-extrabold text-white">Integrations</h2>
           <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">
             We connect with the tools you already use to create seamless, powerful workflows.
           </p>
         </div>
-        <div className="flex justify-center items-center space-x-8 md:space-x-12">
+        <div className={`flex justify-center items-center space-x-8 md:space-x-12 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '200ms' }}>
           <FramerIcon className="w-12 h-12 md:w-16 md:h-16" />
           <AirtableIcon className="w-12 h-12 md:w-16 md:h-16" />
           <OpenAIIcon className="w-12 h-12 md:w-16 md:h-16" />
         </div>
-        <div className="mt-12 text-center h-16 relative">
+        <div className={`mt-12 text-center h-16 relative transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '400ms' }}>
           {INTEGRATION_EXAMPLES.map((example, index) => (
             <p
               key={index}
