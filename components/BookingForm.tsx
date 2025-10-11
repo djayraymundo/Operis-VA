@@ -57,7 +57,7 @@ const BookingForm: React.FC<BookingFormProps> = ({ onClose }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState<null | boolean>(null);
 
-  const GAS_WEB_APP_URL = '<REPLACE_WITH_YOUR_GAS_WEB_APP_URL>'; // <-- paste your deployed Apps Script URL here
+  const GAS_WEB_APP_URL ='https://script.google.com/macros/s/AKfycbw-pasoCX94xbu_DzmFIXc4SQOAk-nxLPf7oIZuGueBxsyakzVQbjzrAy-_pqgImKDTZQ/exec'; // <-- paste your deployed Apps Script URL here
 
   const handleSubmit = async (event) => {
     event.preventDefault();
