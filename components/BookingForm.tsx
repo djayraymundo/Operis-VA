@@ -54,12 +54,41 @@ const BookingForm: React.FC<BookingFormProps> = ({ onClose }) => {
     }));
   };
 
-  const handleSubmit = (event) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState<null | boolean>(null);
+
+  const GAS_WEB_APP_URL = '<REPLACE_WITH_YOUR_GAS_WEB_APP_URL>'; // <-- paste your deployed Apps Script URL here
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    // Handle form submission logic here (e.g. send to API)
-    console.log(formData);
-    // After successful submit, close modal if close handler provided
-    if (onClose) onClose();
+    setIsSubmitting(true);
+    setSubmitSuccess(null);
+
+    try {
+      const res = await fetch(GAS_WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const json = await res.json();
+      if (json && json.status === 'success') {
+        setSubmitSuccess(true);
+        // optionally close modal after short delay
+        setTimeout(() => {
+          setIsSubmitting(false);
+          if (onClose) onClose();
+        }, 900);
+      } else {
+        setSubmitSuccess(false);
+        setIsSubmitting(false);
+        console.error('Submission error', json);
+      }
+    } catch (err) {
+      console.error(err);
+      setSubmitSuccess(false);
+      setIsSubmitting(false);
+    }
   };
   return (
     <form onSubmit={handleSubmit} className="max-w-3xl mx-auto bg-[rgba(255,255,255,0.03)] p-6 rounded-2xl shadow-2xl text-left text-platinum">
@@ -216,8 +245,11 @@ const BookingForm: React.FC<BookingFormProps> = ({ onClose }) => {
 
       <div className="mt-4 flex items-center justify-between">
         <p className="text-sm text-platinum">Clicking Submit confirms you're okay with receiving messages from Operis Virtual Hub.</p>
-        <div className="ml-4">
-          <button type="submit" className="bg-baby-blue text-black font-semibold py-2 px-4 rounded-md shadow">Submit</button>
+        <div className="ml-4 flex items-center space-x-3">
+          {isSubmitting && <div className="text-sm text-platinum">Submitting...</div>}
+          {submitSuccess === true && <div className="text-sm text-green-400">Submitted — we'll be in touch.</div>}
+          {submitSuccess === false && <div className="text-sm text-rose-400">Submission failed. Try again.</div>}
+          <button type="submit" disabled={isSubmitting} className="bg-baby-blue disabled:opacity-50 text-black font-semibold py-2 px-4 rounded-md shadow">Submit</button>
         </div>
       </div>
     </form>
