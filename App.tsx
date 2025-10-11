@@ -11,7 +11,6 @@ import TestimonialsSection from './components/TestimonialsSection';
 import FAQSection from './components/FAQSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
-import Chatbot from './components/Chatbot';
 import Cursor from './components/Cursor';
 import Loader from './components/Loader';
 import ParticleCanvas from './components/ParticleCanvas';
@@ -187,8 +186,7 @@ function App() {
           <FAQSection ref={faqRef} />
           <ContactSection ref={contactRef} />
         </main>
-        <Footer />
-        <Chatbot />
+  <Footer />
       </div>
     </div>
   );
