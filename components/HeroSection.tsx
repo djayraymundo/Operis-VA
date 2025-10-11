@@ -1,7 +1,11 @@
 
 import React, { forwardRef } from 'react';
 
-const HeroSection = forwardRef<HTMLElement>((props, ref) => {
+type HeroSectionProps = {
+  onOpenBooking?: () => void;
+};
+
+const HeroSection = forwardRef<HTMLElement, HeroSectionProps>(({ onOpenBooking }, ref) => {
   return (
     <section ref={ref} id="home" className="relative min-h-screen flex items-center justify-center text-center bg-transparent">
       {/* ParticleCanvas and Blob are now in App.tsx to extend their visibility */}
@@ -13,6 +17,11 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
         <p className="mt-8 max-w-2xl mx-auto text-lg sm:text-xl md:text-2xl text-platinum tracking-wider">
           AI-powered virtual assistants, delivered at scale
         </p>
+        <div className="mt-8 flex justify-center">
+          <button onClick={onOpenBooking} className="inline-block bg-french-bistre hover:bg-baby-blue/90 text-oxford-blue font-bold py-3 px-6 rounded-md shadow-md transition-colors">
+            Hire a VA!
+          </button>
+        </div>
       </div>
     </section>
   );
