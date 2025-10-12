@@ -1,7 +1,6 @@
 
-
 import React from 'react';
-// Fix: Added ProcessStep to the type import.
+// Fix: Add ProcessStep to the type import to support the new PROCESS_STEPS constant.
 import type { Service, Testimonial, FAQ, ProcessStep } from './types';
 
 // Helper Icon Components for Services
@@ -71,33 +70,76 @@ function CmoIcon() {
   );
 }
 
-// Fix: Added missing icons for ProcessSection.
+// Fix: Add icon components for process steps to be used in PROCESS_STEPS constant.
 // Helper Icon Components for Process Steps
 function SubscribeIcon() {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-baby-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v.01" />
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 110-18 9 9 0 010 18z" />
-        </svg>
-    );
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+    </svg>
+  );
 }
 
 function RequestIcon() {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-baby-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-    );
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+    </svg>
+  );
+}
+
+function BuildIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.472-2.472a3.375 3.375 0 00-4.773-4.773L6.75 11.42m5.877 5.877l-5.877-5.877m0 0a3.375 3.375 0 00-4.773 4.773l2.472 2.472" />
+    </svg>
+  );
 }
 
 function TestIcon() {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-baby-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-    );
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+  );
 }
 
+function LeaderIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+    </svg>
+  );
+}
+
+// Fix: Add PROCESS_STEPS constant to resolve import error in ProcessSection.tsx.
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    icon: <SubscribeIcon />,
+    title: 'Subscribe to a Plan',
+    description: "Choose a plan that fits your business needs and get ready to delegate. Our onboarding is quick and seamless."
+  },
+  {
+    icon: <RequestIcon />,
+    title: 'Submit Unlimited Requests',
+    description: "Once subscribed, you can submit as many tasks as you need. Our system is designed for flexibility and scale."
+  },
+  {
+    icon: <BuildIcon />,
+    title: 'We Build Your Solution',
+    description: "Your dedicated VA gets to work, implementing workflows, automating processes, and managing your tasks with precision."
+  },
+  {
+    icon: <TestIcon />,
+    title: 'We Test & Optimize',
+    description: "We continuously test and refine the solutions we build, ensuring they are efficient, effective, and perfectly aligned with your goals."
+  },
+  {
+    icon: <LeaderIcon />,
+    title: 'Become an Industry Leader',
+    description: "With your operations streamlined and automated, you're free to focus on high-level strategy and lead your industry."
+  }
+];
 
 export const SERVICES: Service[] = [
   {
@@ -237,34 +279,5 @@ export const FAQS: FAQ[] = [
   {
     question: "What if I’ve never hired or worked with a VA before?",
     answer: "No worries! Our team guides you through the entire process—from hiring to delegation. We even include guides and checklists inside the Delegation Hub to make onboarding easy."
-  }
-];
-
-// Fix: Added missing PROCESS_STEPS constant for ProcessSection.
-export const PROCESS_STEPS: ProcessStep[] = [
-  {
-    icon: <SubscribeIcon />,
-    title: '1. Subscribe to a Plan',
-    description: 'Choose a flexible package that fits your business needs and goals. No long-term contracts, just results.'
-  },
-  {
-    icon: <RequestIcon />,
-    title: '2. Submit Unlimited Requests',
-    description: 'Delegate tasks, projects, and ideas to your dedicated assistant. Our streamlined system makes it effortless.'
-  },
-  {
-    icon: <OperationsIcon />,
-    title: '3. We Build Your Solution',
-    description: 'Our AI-powered team gets to work, building automated workflows and systems tailored to your specific requirements.'
-  },
-  {
-    icon: <TestIcon />,
-    title: '4. We Test & Optimize',
-    description: 'We rigorously test every solution to ensure it\'s robust and efficient. Continuous optimization is key to our process.'
-  },
-  {
-    icon: <CmoIcon />,
-    title: '5. Become an Industry Leader',
-    description: 'With your operations on autopilot, you can focus on strategic growth, innovation, and dominating your market.'
   }
 ];

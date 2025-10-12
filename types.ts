@@ -27,7 +27,7 @@ export interface FAQ {
   answer: string;
 }
 
-// Fix: Added missing ProcessStep interface.
+// Fix: Add ProcessStep interface to resolve import error in ProcessSection.tsx.
 export interface ProcessStep {
   icon: React.ReactElement;
   title: string;
