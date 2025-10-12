@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 
 const Header: React.FC = () => {
@@ -62,27 +61,21 @@ const Header: React.FC = () => {
 
   return (
     <header className={headerClasses}>
-      <div className="container mx-auto px-8 sm:px-12 lg:px-16">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 relative">
           
-          <a
+          <a 
             href="#home"
             onClick={handleNavClick}
-            className={`inline-flex items-center gap-2 ml-14 sm:ml-116 transition-opacity duration-300 ${isScrolled ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+            className={`flex items-center gap-2 transition-opacity duration-300 ${isScrolled ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
             aria-hidden={isScrolled}
             tabIndex={isScrolled ? -1 : 0}
             aria-label="Operis Home"
           >
-            <h1 className="font-script text-4xl text-gray-50 leading-none m-0">
-             Operis
+            <img src="https://github.com/djayraymundo/opeislogos/blob/cbf020b5027de58fa4cc6a952a85e3e61dd4aca2/2White.png?raw=true" alt="Operis Logo" className="h-9" />
+            <h1 className="font-script text-4xl text-gray-50">
+              Operis
             </h1>
-            {/* Logo to the right of the brand text. Place the file at /public/logo.png or update the src accordingly. */}
-            <img
-              src="/logo.png"
-              alt="Operis logo"
-              className="h-10 w-10 object-contain hidden sm:block self-center"
-              aria-hidden={false}
-            />
           </a>
 
           <div className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">

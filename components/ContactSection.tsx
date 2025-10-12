@@ -1,5 +1,4 @@
 
-
 import React, { useState, useEffect, useRef, forwardRef } from 'react';
 
 const ContactSection = forwardRef<HTMLElement>((props, ref) => {
@@ -99,7 +98,7 @@ const ContactSection = forwardRef<HTMLElement>((props, ref) => {
                   onChange={handleChange}
                   required
                   placeholder="Tell us about your project..."
-                  className="w-full px-5 py-3 bg-oxford-blue/50 border border-oxford-blue rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-baby-blue"
+                  className="w-full px-5 py-3 bg-oxford-blue/50 border border-oxford-blue rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-baby-blue resize-none"
                 ></textarea>
               </div>
               <div className="text-center">

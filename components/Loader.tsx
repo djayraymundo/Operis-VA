@@ -14,57 +14,37 @@ const Loader: React.FC = () => {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/4 -translate-y-1/4 w-[40rem] h-[40rem] bg-french-bistre/20 rounded-full filter blur-3xl opacity-30 animate-blob [animation-delay:-3s]"></div>
       </div>
 
-  {/* Loading Text with logo to the left (centered vertically) */}
-  <div className="relative z-10 flex items-center gap-6">
-        {/* Inline-sized logo matching text size. Uses em-based sizing so it scales with the font-size. */}
-        <img
-          src="/logo2.png"
-          alt="Operis logo"
-          className="inline-block object-contain align-baseline loader-logo"
-          style={{ width: '2.0em', height: '2.0em' }}
-          aria-hidden={false}
-        />
-
-        <div className="relative text-7xl md:text-9xl font-extrabold tracking-widest text-oxford-blue leading-none">
-          OPERIS
-          <div
-            className="absolute top-0 left-0 h-full overflow-hidden text-baby-blue animate-fill-bar"
-            aria-hidden="true"
-          >
+      {/* Loading Content */}
+      <div className="relative z-10">
+        {/* Base Layer */}
+        <div className="flex items-center gap-4">
+          <img 
+            src="https://github.com/djayraymundo/opeislogos/blob/cbf020b5027de58fa4cc6a952a85e3e61dd4aca2/2White.png?raw=true" 
+            alt="Operis Logo" 
+            className="h-16 md:h-24 opacity-30" 
+          />
+          <span className="text-7xl md:text-9xl font-extrabold tracking-widest text-oxford-blue">
             OPERIS
+          </span>
+        </div>
+        
+        {/* Animated Overlay Layer */}
+        <div 
+          className="absolute top-0 left-0 h-full w-full overflow-hidden animate-fill-bar"
+          aria-hidden="true"
+        >
+          <div className="flex items-center gap-4">
+            <img 
+              src="https://github.com/djayraymundo/opeislogos/blob/cbf020b5027de58fa4cc6a952a85e3e61dd4aca2/2White.png?raw=true" 
+              alt="" 
+              className="h-16 md:h-24"
+            />
+            <span className="text-7xl md:text-9xl font-extrabold tracking-widest text-baby-blue">
+              OPERIS
+            </span>
           </div>
         </div>
       </div>
-
-      {/* Local subtle animation for the logo: a gentle float/pulse. Respects prefers-reduced-motion. */}
-      <style>{`
-        @media (prefers-reduced-motion: no-preference) {
-          @keyframes operisLogoFloat {
-            0% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-4%) scale(1.02); }
-            100% { transform: translateY(0) scale(1); }
-          }
-          #loader img[alt="Operis logo"] {
-            animation: operisLogoFloat 3.5s ease-in-out infinite;
-            transform-origin: center;
-          }
-        }
-
-        /* Slightly larger logo on md+ screens to match bigger text */
-        @media (min-width: 768px) {
-          #loader img[alt="Operis logo"].loader-logo {
-            width: 3.5em !important;
-            height: 3.5em !important;
-          }
-        }
-
-        @media (min-width: 1024px) {
-          #loader img[alt="Operis logo"].loader-logo {
-            width: 5.0em !important;
-            height: 5.0em !important;
-          }
-        }
-      `}</style>
     </div>
   );
 };
