@@ -28,13 +28,14 @@
             },
             animation: {
               blob: 'blob 6s infinite',
-              'fill-bar': 'fill-bar 1.5s ease-in-out forwards',
-              'loader-fade-out': 'fade-out 0.5s ease-in 1.5s forwards',
+              'loader-fade-out': 'fade-out 0.5s ease-in 2.5s forwards',
               'karaoke-fill': 'karaoke-fill 2.5s ease-out forwards',
               marquee: 'marquee 90s linear infinite',
               'float': 'float 3s ease-in-out infinite',
               'spin-globe': 'spin-globe 25s linear infinite',
               'pulse-border': 'pulse-border 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'fade-in-group': 'fade-in 1s ease-out forwards',
+              'karaoke-loader': 'fill-bar 1.5s ease-in-out 1s forwards',
             },
             keyframes: {
               blob: {
@@ -52,12 +53,16 @@
                 },
               },
               'fill-bar': {
-                'from': { width: '0%' },
-                'to': { width: '100%' },
+                'from': { 'clip-path': 'inset(0 100% 0 0)' },
+                'to': { 'clip-path': 'inset(0 0 0 0)' },
               },
               'fade-out': {
                 'from': { opacity: '1' },
                 'to': { opacity: '0', visibility: 'hidden' },
+              },
+              'fade-in': {
+                'from': { opacity: '0' },
+                'to': { opacity: '1' },
               },
               'karaoke-fill': {
                 'from': { 'clip-path': 'inset(-50px 100% -50px 0)' },

@@ -1,33 +1,98 @@
+interface KnowledgeEntry {
+  keywords: string[];
+  answer: string;
+}
 
-import { GoogleGenAI, Chat } from "@google/genai";
+const KNOWLEDGE_BASE: KnowledgeEntry[] = [
+  // General Greetings
+  {
+    keywords: ['hello', 'hi', 'hey'],
+    answer: "Hello! How can I help you with your virtual needs today?",
+  },
+  // Mission and Vision
+  {
+    keywords: ['mission', 'goal', 'empower'],
+    answer: "At Operis Virtual Assistant, we empower businesses by providing top-tier virtual assistant services that enhance productivity, streamline operations, and foster professional growth. Our goal is to deliver efficient, reliable, and innovative solutions tailored to meet our clients’ unique needs, allowing them to focus on what truly matters—scaling their success.",
+  },
+  {
+    keywords: ['vision', 'future', 'leading'],
+    answer: "To become the leading global virtual assistant agency, recognized for excellence, professionalism, and unparalleled service. We strive to revolutionize remote business support by integrating cutting-edge technology with human expertise, ensuring seamless collaboration and efficiency for businesses worldwide.",
+  },
+  // About & What VAs Do
+  {
+    keywords: ['about operis', 'tell me about you', 'what is operis', 'one-stop-shop'],
+    answer: "We are a one-stop-shop Virtual Assistant agency designed to buy back your time with trained and skilled remote assistants. Operis provides tech-savvy VAs who build workflows, automate processes, and scale your business with AI, helping you work less and earn more!"
+  },
+  {
+    keywords: ['what can a va do', 'tasks', 'handle', 'manage', 'assistant do', 'assistant help', 'inbox', 'calendar', 'scheduling', 'admin', 'repetitive work'],
+    answer: "Your dedicated Operis Virtual Assistant will seamlessly integrate into your workflow, managing everything from your inbox, calendar, and daily tasks to creative support and research. They are trained to handle repetitive work like email management, data entry, and scheduling, adapting to your unique needs and systems so you can focus on the bigger picture."
+  },
+  {
+    keywords: ['benefits', 'why should i hire', 'productivity', 'efficiency', 'goals', 'priorities'],
+    answer: "By delegating to an Operis VA, you get a clear view of your top goals and priorities, which boosts productivity and efficiency. You can say goodbye to repetitive work and focus on what truly matters—scaling your success."
+  },
+  // Services
+  {
+    keywords: ['service', 'what do you do', 'offer'],
+    answer: "We offer a range of services including Social Media Content, Website & Course Creation, Marketing & Branding, Property Management, Bookkeeping, Video Editing, and high-level Operations Manager and Chief Marketing Officer support. What can I tell you more about?",
+  },
+  {
+    keywords: ['social media'],
+    answer: "We create and manage engaging content to grow your brand's online presence and connect with your audience."
+  },
+  {
+    keywords: ['website', 'course'],
+    answer: "We build stunning websites and comprehensive online courses to help you establish a strong digital platform."
+  },
+  {
+    keywords: ['marketing', 'branding'],
+    answer: "Our team uses data-driven strategies to define your brand, reach your target market, and accelerate growth."
+  },
+  // Process
+  {
+    keywords: ['how it works', 'process', 'steps'],
+    answer: 'Our process is simple: 1. Subscribe to a plan. 2. Submit unlimited requests. 3. We build your solution. 4. We test and optimize. 5. You become an industry leader with your new automated systems!'
+  },
+  // Cost & Pricing
+  {
+    keywords: ['price', 'cost', 'pricing', 'how much'],
+    answer: "We offer flexible packages based on hours, workload, and business needs. For a custom quote that fits your goals, please fill out our contact form or the 'Hire a VA' form to book a free consultation with an expert."
+  },
+  // VA related questions from FAQ
+  {
+    keywords: ['how long', 'time', 'get a va'],
+    answer: "We can match you with a perfect-fit Virtual Assistant in just 7-10 days—no long, drawn-out hiring process!"
+  },
+  {
+    keywords: ['fit', 'match', 'guarantee'],
+    answer: "We offer a 6-month Perfect Hire Guarantee. If your VA isn't the right fit, we'll work to find you the best match."
+  },
+  {
+    keywords: ['delegation hub', 'hub'],
+    answer: "The Delegation Hub is a client-exclusive bonus packed with done-for-you SOPs, email scripts, task templates, and more to help you delegate tasks efficiently."
+  },
+  {
+    keywords: ['communicate', 'communication', 'talk'],
+    answer: "You can communicate with your VA using your preferred tools, including email, Slack, Trello, Notion, Asana, and Zoom."
+  },
+  {
+    keywords: ['never hired', 'first time', 'new to va'],
+    answer: "No problem at all! Our team guides you through the entire process, from hiring to delegation. Our Delegation Hub also has guides and checklists to make onboarding simple."
+  },
+];
 
-let chat: Chat | null = null;
+const FALLBACK_ANSWER = "I'm not sure I understand. Can you please rephrase your question? For more detailed inquiries, feel free to fill out the contact form on our website to speak with an expert.";
 
-const initializeChat = (): Chat => {
-  if (!process.env.API_KEY) {
-    throw new Error("API_KEY environment variable not set");
-  }
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-  return ai.chats.create({
-    model: 'gemini-2.5-flash',
-    config: {
-      systemInstruction: 'You are a friendly and helpful AI assistant for "Operis VA Hub", a Virtual Assistant Agency. Your goal is to answer questions about the company\'s services (Social Media Content, Website & Course Creation, Marketing & Branding Strategy, Property Management, Bookkeeping, Video Editing, Operations Manager, Chief Marketing Officer), our process, and help potential clients understand how our virtual assistants can help their business. Be concise and professional, but approachable. If asked about pricing or specific technical details you don\'t know, gently guide the user to the contact form to speak with an expert.',
-    },
-  });
-};
-
+// The function signature is kept the same (async Promise) to avoid breaking the component logic.
 export const getBotResponse = async (userMessage: string): Promise<string> => {
-  try {
-    if (!chat) {
-      chat = initializeChat();
-    }
-
-    const response = await chat.sendMessage({ message: userMessage });
-    return response.text;
-  } catch (error) {
-    console.error('Gemini API error:', error);
-    // In case of an error (e.g., session expired), reset the chat
-    chat = null;
-    return "I'm sorry, I encountered an error. Please try asking your question again.";
-  }
+  return new Promise(resolve => {
+    // Simulate a small delay for a better user experience, like the bot is "thinking".
+    setTimeout(() => {
+      const lowerCaseMessage = userMessage.toLowerCase();
+      const entry = KNOWLEDGE_BASE.find(entry => 
+        entry.keywords.some(keyword => lowerCaseMessage.includes(keyword))
+      );
+      resolve(entry ? entry.answer : FALLBACK_ANSWER);
+    }, 500);
+  });
 };

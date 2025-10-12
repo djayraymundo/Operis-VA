@@ -1,7 +1,8 @@
 
 
 import React from 'react';
-import type { Service, ProcessStep, Testimonial, FAQ } from './types';
+// Fix: Added ProcessStep to the type import.
+import type { Service, Testimonial, FAQ, ProcessStep } from './types';
 
 // Helper Icon Components for Services
 function SocialMediaIcon() {
@@ -70,6 +71,34 @@ function CmoIcon() {
   );
 }
 
+// Fix: Added missing icons for ProcessSection.
+// Helper Icon Components for Process Steps
+function SubscribeIcon() {
+    return (
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-baby-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v.01" />
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 110-18 9 9 0 010 18z" />
+        </svg>
+    );
+}
+
+function RequestIcon() {
+    return (
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-baby-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+    );
+}
+
+function TestIcon() {
+    return (
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-baby-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+    );
+}
+
+
 export const SERVICES: Service[] = [
   {
     icon: <SocialMediaIcon />,
@@ -110,34 +139,6 @@ export const SERVICES: Service[] = [
     icon: <CmoIcon />,
     title: 'Chief Marketing Officer',
     description: 'Expert, high-level marketing leadership to guide your strategy, drive campaigns, and deliver measurable results.'
-  }
-];
-
-export const PROCESS_STEPS: ProcessStep[] = [
-  {
-    icon: <SubscribeIcon />,
-    title: '1. Subscribe',
-    description: 'Choose a plan and activate your dedicated AI operations team. We scale with you, as agile as your ambition.'
-  },
-  {
-    icon: <RequestIcon />,
-    title: '2. Request',
-    description: 'Submit unlimited requests for automations and tools through your dedicated portal. If you can dream it, we can build it.'
-  },
-  {
-    icon: <BuildIcon />,
-    title: '3. Build',
-    description: 'Our expert team architects and develops your solution at sprint speed, leveraging cutting-edge AI to build robust systems.'
-  },
-  {
-    icon: <TestIcon />,
-    title: '4. Test & Optimize',
-    description: 'We rigorously test and iterate for flawless performance. You review, approve, and we deploy—perfecting at every turn.'
-  },
-  {
-    icon: <LeaderIcon />,
-    title: '5. Become an Industry Leader',
-    description: 'With operations on autopilot, you’re free to innovate and dominate. Scale globally, powered by intelligent automation.'
   }
 ];
 
@@ -239,46 +240,31 @@ export const FAQS: FAQ[] = [
   }
 ];
 
-// Helper Icon Components
-function SubscribeIcon() {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19.465 19.465A10 10 0 1 1 22 12" />
-        </svg>
-    );
-}
-function RequestIcon() {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15 2v6h6" />
-        </svg>
-    );
-}
-
-function BuildIcon() {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-    );
-}
-
-function TestIcon() {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-    );
-}
-
-function LeaderIcon() {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2h10a2 2 0 002-2v-1a2 2 0 012-2h1.945M7.737 10.5h8.526M7.737 13.5h8.526M6 10.5h.01M9 10.5h.01M12 10.5h.01M15 10.5h.01M18 10.5h.01M6 13.5h.01M9 13.5h.01M12 13.5h.01M15 13.5h.01M18 13.5h.01" />
-            <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-    );
-}
+// Fix: Added missing PROCESS_STEPS constant for ProcessSection.
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    icon: <SubscribeIcon />,
+    title: '1. Subscribe to a Plan',
+    description: 'Choose a flexible package that fits your business needs and goals. No long-term contracts, just results.'
+  },
+  {
+    icon: <RequestIcon />,
+    title: '2. Submit Unlimited Requests',
+    description: 'Delegate tasks, projects, and ideas to your dedicated assistant. Our streamlined system makes it effortless.'
+  },
+  {
+    icon: <OperationsIcon />,
+    title: '3. We Build Your Solution',
+    description: 'Our AI-powered team gets to work, building automated workflows and systems tailored to your specific requirements.'
+  },
+  {
+    icon: <TestIcon />,
+    title: '4. We Test & Optimize',
+    description: 'We rigorously test every solution to ensure it\'s robust and efficient. Continuous optimization is key to our process.'
+  },
+  {
+    icon: <CmoIcon />,
+    title: '5. Become an Industry Leader',
+    description: 'With your operations on autopilot, you can focus on strategic growth, innovation, and dominating your market.'
+  }
+];

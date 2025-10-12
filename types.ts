@@ -8,13 +8,6 @@ export interface Service {
   description: string;
 }
 
-export interface ProcessStep {
-  // Fix: Replaced JSX.Element with React.ReactElement to resolve namespace error in .ts file.
-  icon: React.ReactElement;
-  title: string;
-  description: string;
-}
-
 export interface Testimonial {
   quote: string;
   name: string;
@@ -32,4 +25,11 @@ export interface ChatMessage {
 export interface FAQ {
   question: string;
   answer: string;
+}
+
+// Fix: Added missing ProcessStep interface.
+export interface ProcessStep {
+  icon: React.ReactElement;
+  title: string;
+  description: string;
 }

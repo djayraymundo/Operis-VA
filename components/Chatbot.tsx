@@ -2,6 +2,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import type { ChatMessage } from '../types';
 import { getBotResponse } from '../services/geminiService';
+import { FAQS } from '../constants';
 
 const Chatbot: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -10,28 +11,44 @@ const Chatbot: React.FC = () => {
   ]);
   const [userInput, setUserInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [showFaqs, setShowFaqs] = useState(true);
   const chatMessagesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (chatMessagesRef.current) {
       chatMessagesRef.current.scrollTop = chatMessagesRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, isLoading, showFaqs]);
 
-  const handleSendMessage = async () => {
-    if (!userInput.trim()) return;
+  // Reset the chatbot state when it is opened to ensure a fresh start.
+  useEffect(() => {
+    if (isOpen) {
+      setMessages([
+        { sender: 'bot', text: "Hello! How can I help you with your virtual needs today?" }
+      ]);
+      setShowFaqs(true);
+      setUserInput('');
+      setIsLoading(false);
+    }
+  }, [isOpen]);
 
-    const newMessages: ChatMessage[] = [...messages, { sender: 'user', text: userInput }];
-    setMessages(newMessages);
-    setUserInput('');
+  const sendMessage = async (messageText: string) => {
+    const trimmedMessage = messageText.trim();
+    if (!trimmedMessage || isLoading) return;
+
+    if (showFaqs) setShowFaqs(false);
+    if (userInput) setUserInput('');
+
+    setMessages(prev => [...prev, { sender: 'user', text: trimmedMessage }]);
     setIsLoading(true);
 
     try {
-      const botResponse = await getBotResponse(userInput);
-      setMessages([...newMessages, { sender: 'bot', text: botResponse }]);
-    } catch (error) {
+      const botResponse = await getBotResponse(trimmedMessage);
+      setMessages(prev => [...prev, { sender: 'bot', text: botResponse }]);
+    } catch (error)
+      {
       console.error("Error getting bot response:", error);
-      setMessages([...newMessages, { sender: 'bot', text: "Sorry, I'm having trouble connecting. Please try again later." }]);
+      setMessages(prev => [...prev, { sender: 'bot', text: "Sorry, I'm having trouble connecting. Please try again later." }]);
     } finally {
       setIsLoading(false);
     }
@@ -39,7 +56,7 @@ const Chatbot: React.FC = () => {
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
-      handleSendMessage();
+      sendMessage(userInput);
     }
   };
 
@@ -78,6 +95,24 @@ const Chatbot: React.FC = () => {
               </div>
             </div>
           ))}
+
+          {showFaqs && !isLoading && (
+            <div className="pt-2">
+              <p className="text-sm text-gray-400 mb-3 ml-1">Or choose a common question:</p>
+              <div className="flex flex-col items-start gap-2">
+                {FAQS.map((faq, index) => (
+                  <button
+                    key={index}
+                    onClick={() => sendMessage(faq.question)}
+                    className="w-full text-left px-4 py-2 text-sm text-gray-300 bg-oxford-blue/60 border border-oxford-blue rounded-lg hover:bg-oxford-blue hover:border-baby-blue/50 transition-colors"
+                  >
+                    {faq.question}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {isLoading && (
             <div className="flex justify-start">
                <div className="max-w-xs lg:max-w-md px-4 py-2 rounded-2xl bg-oxford-blue text-gray-200 rounded-bl-none">
@@ -102,7 +137,7 @@ const Chatbot: React.FC = () => {
               className="flex-1 bg-oxford-blue/80 border border-oxford-blue rounded-full px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-baby-blue"
               disabled={isLoading}
             />
-            <button onClick={handleSendMessage} className="ml-3 bg-french-bistre text-white rounded-full p-2 hover:bg-french-bistre/90 disabled:opacity-50" disabled={isLoading}>
+            <button onClick={() => sendMessage(userInput)} className="ml-3 bg-french-bistre text-white rounded-full p-2 hover:bg-french-bistre/90 disabled:opacity-50" disabled={isLoading}>
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 transform rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
               </svg>
