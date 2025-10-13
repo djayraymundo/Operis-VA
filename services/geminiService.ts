@@ -80,20 +80,29 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
 
 const FALLBACK_ANSWER = "I'm not sure I understand. Can you please rephrase your question? For more detailed inquiries, feel free to fill out the contact form on our website to speak with an expert.";
 
-// The function signature is kept the same (async Promise) to avoid breaking the component logic.
 export const getBotResponse = async (userMessage: string): Promise<string> => {
   return new Promise(resolve => {
-    // Simulate a small delay for a better user experience, like the bot is "thinking".
     setTimeout(() => {
-      const lowerCaseMessage = userMessage.toLowerCase();
+      // Sanitize the user message for more reliable matching by removing punctuation
+      // and converting to lowercase. This helps match "cost?" with the keyword "cost".
+      const sanitizedMessage = userMessage.toLowerCase().replace(/[^\w\s-]/g, '');
+
       const entry = KNOWLEDGE_BASE.find(entry =>
         entry.keywords.some(keyword => {
-          // Use a regular expression with word boundaries to match whole words/phrases.
-          // This prevents "hi" from matching inside "hired" or "which".
-          const regex = new RegExp(`\\b${keyword}\\b`);
-          return regex.test(lowerCaseMessage);
+          // It's good practice to sanitize the keyword in the same way,
+          // although our current keywords are already clean.
+          const sanitizedKeyword = keyword.toLowerCase().replace(/[^\w\s-]/g, '');
+          
+          // Escape any special regex characters from the keyword to be safe.
+          const escapedKeyword = sanitizedKeyword.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+          
+          // Use word boundaries to ensure we match whole words/phrases.
+          const regex = new RegExp(`\\b${escapedKeyword}\\b`);
+          
+          return regex.test(sanitizedMessage);
         })
       );
+      
       resolve(entry ? entry.answer : FALLBACK_ANSWER);
     }, 500);
   });
