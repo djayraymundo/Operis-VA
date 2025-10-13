@@ -15,6 +15,9 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
   return (
     <>
       <section ref={ref} id="home" className="relative min-h-screen flex items-center justify-center text-center bg-transparent">
+        {/* Gradient blurry circle */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[25rem] h-[25rem] md:w-[35rem] md:h-[35rem] bg-gradient-to-tr from-red-500/30 via-green-500/20 to-french-bistre/30 rounded-full filter blur-3xl opacity-40 animate-spin-slow"></div>
+        
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <h1 className="font-montserrat text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-extrabold text-gray-50 leading-tight tracking-tight">
             operis

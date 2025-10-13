@@ -33,6 +33,7 @@
               marquee: 'marquee 90s linear infinite',
               'float': 'float 3s ease-in-out infinite',
               'spin-globe': 'spin-globe 25s linear infinite',
+              'spin-slow': 'spin-slow 30s linear infinite',
               'pulse-border': 'pulse-border 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
               'fade-in-group': 'fade-in 1s ease-out forwards',
               'karaoke-loader': 'fill-bar 1.5s ease-in-out 1s forwards',
@@ -78,6 +79,10 @@
                 '50%': { transform: 'translateY(-10px)' },
               },
               'spin-globe': {
+                'from': { transform: 'rotate(0deg)' },
+                'to': { transform: 'rotate(360deg)' },
+              },
+              'spin-slow': {
                 'from': { transform: 'rotate(0deg)' },
                 'to': { transform: 'rotate(360deg)' },
               },
