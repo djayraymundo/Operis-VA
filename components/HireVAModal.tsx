@@ -139,9 +139,11 @@ const HireVAModal: React.FC<HireVAModalProps> = ({ isOpen, onClose }) => {
       console.error("Fetch error (expected with no-cors to Google Apps Script):", error);
     } 
     
-    // Assume success and show the thank you message immediately.
-    setIsProcessing(false);
-    setSubmitted(true);
+    // Simulate a network delay for a better UX, then show success message.
+    setTimeout(() => {
+        setIsProcessing(false);
+        setSubmitted(true);
+    }, 2500);
   };
 
 
@@ -179,8 +181,9 @@ const HireVAModal: React.FC<HireVAModalProps> = ({ isOpen, onClose }) => {
         }
       `}</style>
       <div 
-        className="bg-oxford-blue/90 border border-baby-blue/20 rounded-2xl shadow-2xl p-8 w-full max-w-3xl max-h-[90vh] overflow-y-auto m-4 relative animate-[scale-up_0.3s_ease-out]"
+        className="bg-oxford-blue/90 border border-baby-blue/20 rounded-2xl shadow-2xl p-8 w-full max-w-3xl max-h-[90vh] overflow-y-auto m-4 relative animate-[scale-up_0.3s_ease-out] transition-all duration-300"
         onClick={e => e.stopPropagation()}
+        style={{ minHeight: '400px' }}
       >
         <button 
           onClick={onClose} 
@@ -192,8 +195,17 @@ const HireVAModal: React.FC<HireVAModalProps> = ({ isOpen, onClose }) => {
           </svg>
         </button>
 
-        {submitted ? (
-          <div className="text-center py-10 px-4 flex flex-col items-center justify-center min-h-[300px]">
+        {isProcessing ? (
+          <div className="text-center py-10 px-4 flex flex-col items-center justify-center h-full">
+            <svg className="animate-spin h-12 w-12 text-baby-blue mb-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <h2 className="font-montserrat text-3xl font-bold text-white mb-2">Processing Request</h2>
+            <p className="text-gray-300 text-lg">Please wait a moment...</p>
+          </div>
+        ) : submitted ? (
+          <div className="text-center py-10 px-4 flex flex-col items-center justify-center h-full">
              <h2 id="hire-va-modal-title" className="font-montserrat text-3xl font-bold text-white mb-4">Thank You!</h2>
              <p className="text-gray-300 text-lg leading-relaxed">
                Your request has been successfully submitted. A member of our team will review your information and reach out to you at{' '}
