@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef, forwardRef } from 'react';
 
 // --- Icon Components ---
@@ -69,6 +68,37 @@ const GoogleDriveIcon = ({ className }: { className?: string }) => (
         <path d="M5.25002 2.83L0.820023 9.5H9.53002L5.25002 2.83Z" fill="#EA4335"/>
     </svg>
 );
+const GoogleIcon = ({ className }: { className?: string }) => (
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+        <path d="M21.545 11.227h-9.545v3.546h5.455c-.273 1.182-1.091 2.182-2.364 2.91v2.273h2.91c1.727-1.545 2.727-3.818 2.727-6.545 0-.636-.091-1.273-.182-1.818z" fill="#4285F4"/>
+        <path d="M12 22c2.636 0 4.818-0.818 6.455-2.273l-2.91-2.273c-.818.545-1.909.909-3.545.909-2.727 0-5.091-1.818-5.909-4.273H3.091v2.364C4.727 19.909 8.091 22 12 22z" fill="#34A853"/>
+        <path d="M6.091 13.727c-.182-.545-.273-1.182-.273-1.727s.091-1.182.273-1.727V7.909H3.091c-.636 1.273-1 2.727-1 4.273s.364 3 .909 4.273l3.091-2.364z" fill="#FBBC05"/>
+        <path d="M12 5.545c1.455 0 2.727.545 3.727 1.545l2.545-2.545C16.818 2.909 14.636 2 12 2 8.091 2 4.727 4.091 3.091 7.909l3.091 2.364c.818-2.455 3.182-4.273 5.818-4.273z" fill="#EA4335"/>
+    </svg>
+);
+const OutlookIcon = ({ className }: { className?: string }) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className={className}>
+        <path d="M20,6H12L12,18H20A2,2 0 0,0 22,16V8A2,2 0 0,0 20,6M11,6V18H4A2,2 0 0,1 2,16V8A2,2 0 0,1 4,6H11M13,8.5A1.5,1.5 0 0,1 14.5,7A1.5,1.5 0 0,1 16,8.5A1.5,1.5 0 0,1 14.5,10A1.5,1.5 0 0,1 13,8.5Z" />
+    </svg>
+);
+const N8nIcon = ({ className }: { className?: string }) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className={className}>
+        <path d="M4 4h3l8 8V4h3v16h-3l-8-8v8H4V4z" />
+    </svg>
+);
+const QuickbooksIcon = ({ className }: { className?: string }) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className={className}>
+        <path d="M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm0,15.5A5.5,5.5,0,1,1,17.5,12,5.5,5.5,0,0,1,12,17.5Zm5-6.25a.75.75,0,0,0-.75-.75h-8.5a.75.75,0,0,0,0,1.5h8.5A.75.75,0,0,0,17,11.25Z"/>
+    </svg>
+);
+const ExcelIcon = ({ className }: { className?: string }) => (
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+        <path d="M2 3h12.5a1.5 1.5 0 011.5 1.5v15a1.5 1.5 0 01-1.5 1.5H2V3z" fill="#185C37"/>
+        <path d="M16 3h6v18h-6V3z" fill="#217346"/>
+        <path d="M11.9 8.33H9.42l-1.35 2.22-.06.12-.06-.12-1.35-2.22H4.1l2.67 4.29-2.82 4.61h2.46l1.62-2.88.06-.09.06.09 1.62 2.88h2.46l-2.82-4.61L11.9 8.33z" fill="white"/>
+    </svg>
+);
+
 
 const IntegrationsSection = forwardRef<HTMLElement>((props, ref) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -105,18 +135,24 @@ const IntegrationsSection = forwardRef<HTMLElement>((props, ref) => {
     { component: <ZapierIcon className="w-10 h-10 text-orange-500" />, name: 'Zapier' },
     { component: <NotionIcon className="w-10 h-10 text-white" />, name: 'Notion' },
     { component: <SlackIcon className="w-10 h-10" />, name: 'Slack' },
-    { component: <AsanaIcon className="w-10 h-10 text-pink-500" />, name: 'Asana' },
-    { component: <HubSpotIcon className="w-10 h-10 text-orange-600" />, name: 'HubSpot' },
+    { component: <GoogleIcon className="w-10 h-10" />, name: 'Google' },
+    { component: <OutlookIcon className="w-10 h-10 text-blue-500" />, name: 'Outlook' },
+    { component: <N8nIcon className="w-10 h-10 text-purple-500" />, name: 'n8n' },
+    { component: <QuickbooksIcon className="w-10 h-10 text-green-500" />, name: 'Quickbooks' },
+    { component: <ExcelIcon className="w-10 h-10" />, name: 'Excel' },
   ];
 
   const iconsRow2 = [
+    { component: <AsanaIcon className="w-10 h-10 text-pink-500" />, name: 'Asana' },
+    { component: <HubSpotIcon className="w-10 h-10 text-orange-600" />, name: 'HubSpot' },
     { component: <GmailIcon className="w-10 h-10" />, name: 'Gmail' },
     { component: <GoogleDriveIcon className="w-10 h-10" />, name: 'Google Drive' },
-    { component: <OpenAIIcon className="w-10 h-10" />, name: 'OpenAI' },
     { component: <AirtableIcon className="w-full h-full" />, name: 'Airtable' },
-    { component: <NotionIcon className="w-10 h-10 text-white" />, name: 'Notion' },
     { component: <ZapierIcon className="w-10 h-10 text-orange-500" />, name: 'Zapier' },
+    { component: <NotionIcon className="w-10 h-10 text-white" />, name: 'Notion' },
+    { component: <GoogleIcon className="w-10 h-10" />, name: 'Google' },
     { component: <SlackIcon className="w-10 h-10" />, name: 'Slack' },
+    { component: <OpenAIIcon className="w-10 h-10" />, name: 'OpenAI' },
   ];
 
   const duplicatedIcons1 = [...iconsRow1, ...iconsRow1];

@@ -26,9 +26,66 @@ const RecognitionIcon: React.FC = () => (
     </svg>
 );
 
+const IdealCandidateVisual = ({ hoveredIndex }: { hoveredIndex: number | null }) => {
+    const traits = [
+        { id: 'tech', cx: '25', cy: '25' },
+        { id: 'proactive', cx: '75', cy: '25' },
+        { id: 'communicator', cx: '25', cy: '75' },
+        { id: 'detail', cx: '75', cy: '75' },
+    ];
+
+    return (
+        <svg viewBox="0 0 100 100" className="w-full h-auto max-w-[200px] mx-auto drop-shadow-[0_0_10px_rgba(207,227,254,0.3)]">
+            <defs>
+                <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+                    <stop offset="0%" style={{ stopColor: '#CFE3FE', stopOpacity: 0.8 }} />
+                    <stop offset="100%" style={{ stopColor: '#071839', stopOpacity: 0 }} />
+                </radialGradient>
+                 <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                    <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+            </defs>
+
+            {/* Connecting Lines */}
+            <g>
+                {traits.map((trait, index) => (
+                    <line key={`line-${trait.id}`} x1="50" y1="50" x2={trait.cx} y2={trait.cy} stroke="#CFE3FE" strokeWidth="0.5"
+                        className={`transition-all duration-300 ${hoveredIndex === index ? 'opacity-75' : 'opacity-20'}`} />
+                ))}
+            </g>
+
+            {/* Central Core */}
+            <circle cx="50" cy="50" r="15" fill="url(#coreGlow)" />
+            <circle cx="50" cy="50" r="8" fill="#071839" stroke="#CFE3FE" strokeWidth="0.5" />
+
+            {/* Trait Nodes */}
+            <g>
+                {traits.map((trait, index) => (
+                    <circle key={`node-${trait.id}`} cx={trait.cx} cy={trait.cy} r="7"
+                        fill={hoveredIndex === index ? '#9F8151' : '#071839'} // French Bistre when active
+                        stroke="#CFE3FE" strokeWidth="1"
+                        className="transition-all duration-300 ease-in-out"
+                        style={{
+                            transformOrigin: `${trait.cx}px ${trait.cy}px`,
+                            transform: hoveredIndex === index ? 'scale(1.25)' : 'scale(1)',
+                            filter: hoveredIndex === index ? 'url(#nodeGlow)' : 'none',
+                        }}
+                    />
+                ))}
+            </g>
+        </svg>
+    );
+};
+
+
 const CareersSection = forwardRef<HTMLElement>((props, ref) => {
     const [isVisible, setIsVisible] = useState(false);
     const sectionRef = useRef<HTMLDivElement>(null);
+    const [hoveredTrait, setHoveredTrait] = useState<number | null>(null);
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -112,19 +169,34 @@ const CareersSection = forwardRef<HTMLElement>((props, ref) => {
                 {/* What We Look For */}
                 <div className="mt-24">
                     <h3 className={`font-montserrat text-3xl font-bold text-white mb-12 text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '400ms' }}>
-                        What We Look For
+                        Our Ideal Candidate Profile
                     </h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                        {whatWeLookForItems.map((item, index) => (
-                             <div 
-                                key={index} 
-                                className={`bg-oxford-blue/40 backdrop-blur-sm p-8 rounded-2xl border border-baby-blue/20 transition-all duration-1000 ease-out hover:-translate-y-2 hover:border-baby-blue/80 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-                                style={{ transitionDelay: `${500 + index * 100}ms` }}
-                            >
-                                <h4 className="font-montserrat text-xl font-bold text-white mb-3">{item.title}</h4>
-                                <p className="text-gray-400 text-base">{item.description}</p>
+                    <div
+                        className={`max-w-4xl mx-auto bg-oxford-blue/50 backdrop-blur-sm p-8 md:p-12 rounded-2xl border border-baby-blue/20 transition-all duration-1000 ease-out hover:border-baby-blue/50 hover:shadow-2xl hover:shadow-baby-blue/10 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+                        style={{ transitionDelay: '500ms' }}
+                    >
+                        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                            {/* Left side: Visual */}
+                            <div className="w-full md:w-1/3 flex-shrink-0 animate-float [animation-duration:5s]">
+                                <IdealCandidateVisual hoveredIndex={hoveredTrait} />
                             </div>
-                        ))}
+                            {/* Right side: Traits */}
+                            <div className="w-full md:w-2/3">
+                                <div className="space-y-6">
+                                    {whatWeLookForItems.map((item, index) => (
+                                        <div
+                                            key={index}
+                                            onMouseEnter={() => setHoveredTrait(index)}
+                                            onMouseLeave={() => setHoveredTrait(null)}
+                                            className="p-4 rounded-lg transition-colors duration-300 cursor-pointer -m-4 hover:bg-baby-blue/10"
+                                        >
+                                            <h4 className="font-montserrat text-xl font-bold text-white mb-2 transition-colors duration-300">{item.title}</h4>
+                                            <p className="text-gray-400 text-base">{item.description}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
