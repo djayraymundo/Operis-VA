@@ -86,8 +86,13 @@ export const getBotResponse = async (userMessage: string): Promise<string> => {
     // Simulate a small delay for a better user experience, like the bot is "thinking".
     setTimeout(() => {
       const lowerCaseMessage = userMessage.toLowerCase();
-      const entry = KNOWLEDGE_BASE.find(entry => 
-        entry.keywords.some(keyword => lowerCaseMessage.includes(keyword))
+      const entry = KNOWLEDGE_BASE.find(entry =>
+        entry.keywords.some(keyword => {
+          // Use a regular expression with word boundaries to match whole words/phrases.
+          // This prevents "hi" from matching inside "hired" or "which".
+          const regex = new RegExp(`\\b${keyword}\\b`);
+          return regex.test(lowerCaseMessage);
+        })
       );
       resolve(entry ? entry.answer : FALLBACK_ANSWER);
     }, 500);
