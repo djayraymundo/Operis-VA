@@ -26,62 +26,6 @@ const RecognitionIcon: React.FC = () => (
     </svg>
 );
 
-const IdealCandidateVisual = ({ hoveredIndex }: { hoveredIndex: number | null }) => {
-    const traits = [
-        { id: 'tech', cx: '25', cy: '25' },
-        { id: 'proactive', cx: '75', cy: '25' },
-        { id: 'communicator', cx: '25', cy: '75' },
-        { id: 'detail', cx: '75', cy: '75' },
-    ];
-
-    return (
-        <svg viewBox="0 0 100 100" className="w-full h-auto max-w-[200px] mx-auto drop-shadow-[0_0_10px_rgba(207,227,254,0.3)]">
-            <defs>
-                <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
-                    <stop offset="0%" style={{ stopColor: '#CFE3FE', stopOpacity: 0.8 }} />
-                    <stop offset="100%" style={{ stopColor: '#071839', stopOpacity: 0 }} />
-                </radialGradient>
-                 <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">
-                    <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
-                    <feMerge>
-                        <feMergeNode in="coloredBlur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
-            </defs>
-
-            {/* Connecting Lines */}
-            <g>
-                {traits.map((trait, index) => (
-                    <line key={`line-${trait.id}`} x1="50" y1="50" x2={trait.cx} y2={trait.cy} stroke="#CFE3FE" strokeWidth="0.5"
-                        className={`transition-all duration-300 ${hoveredIndex === index ? 'opacity-75' : 'opacity-20'}`} />
-                ))}
-            </g>
-
-            {/* Central Core */}
-            <circle cx="50" cy="50" r="15" fill="url(#coreGlow)" />
-            <circle cx="50" cy="50" r="8" fill="#071839" stroke="#CFE3FE" strokeWidth="0.5" />
-
-            {/* Trait Nodes */}
-            <g>
-                {traits.map((trait, index) => (
-                    <circle key={`node-${trait.id}`} cx={trait.cx} cy={trait.cy} r="7"
-                        fill={hoveredIndex === index ? '#9F8151' : '#071839'} // French Bistre when active
-                        stroke="#CFE3FE" strokeWidth="1"
-                        className="transition-all duration-300 ease-in-out"
-                        style={{
-                            transformOrigin: `${trait.cx}px ${trait.cy}px`,
-                            transform: hoveredIndex === index ? 'scale(1.25)' : 'scale(1)',
-                            filter: hoveredIndex === index ? 'url(#nodeGlow)' : 'none',
-                        }}
-                    />
-                ))}
-            </g>
-        </svg>
-    );
-};
-
-
 const CareersSection = forwardRef<HTMLElement>((props, ref) => {
     const [isVisible, setIsVisible] = useState(false);
     const sectionRef = useRef<HTMLDivElement>(null);
@@ -124,6 +68,7 @@ const CareersSection = forwardRef<HTMLElement>((props, ref) => {
         { title: 'Proactive & Resourceful', description: "You don't wait for instructions. You anticipate needs, solve problems independently, and take initiative." },
         { title: 'Excellent Communicator', description: "Clear, concise, and professional communication is your strength. You can build rapport and collaborate effectively." },
         { title: 'Detail-Oriented', description: "You have a keen eye for accuracy and quality. Nothing gets past you, from typos to inconsistencies in a report." },
+        { title: 'Adaptable & Resilient', description: "You thrive in a fast-paced environment, embrace change, and view challenges as opportunities for growth." }
     ];
 
     return (
@@ -172,29 +117,56 @@ const CareersSection = forwardRef<HTMLElement>((props, ref) => {
                         Our Ideal Candidate Profile
                     </h3>
                     <div
-                        className={`max-w-4xl mx-auto bg-oxford-blue/50 backdrop-blur-sm p-8 md:p-12 rounded-2xl border border-baby-blue/20 transition-all duration-1000 ease-out hover:border-baby-blue/50 hover:shadow-2xl hover:shadow-baby-blue/10 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+                        className={`max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[100px_1fr] lg:grid-cols-[150px_1fr] gap-8 items-start transition-all duration-1000 ease-out ${isVisible ? 'opacity-100' : 'opacity-0'}`}
                         style={{ transitionDelay: '500ms' }}
                     >
-                        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
-                            {/* Left side: Visual */}
-                            <div className="w-full md:w-1/3 flex-shrink-0 animate-float [animation-duration:5s]">
-                                <IdealCandidateVisual hoveredIndex={hoveredTrait} />
-                            </div>
-                            {/* Right side: Traits */}
-                            <div className="w-full md:w-2/3">
-                                <div className="space-y-6">
-                                    {whatWeLookForItems.map((item, index) => (
-                                        <div
-                                            key={index}
-                                            onMouseEnter={() => setHoveredTrait(index)}
-                                            onMouseLeave={() => setHoveredTrait(null)}
-                                            className="p-4 rounded-lg transition-colors duration-300 cursor-pointer -m-4 hover:bg-baby-blue/10"
-                                        >
-                                            <h4 className="font-montserrat text-xl font-bold text-white mb-2 transition-colors duration-300">{item.title}</h4>
-                                            <p className="text-gray-400 text-base">{item.description}</p>
-                                        </div>
-                                    ))}
-                                </div>
+                        {/* Animation Column */}
+                        <div className="relative h-full hidden md:flex flex-col items-center justify-between self-stretch pt-8 pb-8">
+                             {/* Connecting Line - Starts and ends exactly at the center of the first and last dots */}
+                            <div className="absolute top-11 left-1/2 -translate-x-1/2 w-0.5 h-[calc(100%-5.5rem)] bg-baby-blue/20" />
+                            
+                            {/* Animated Fill Line - Same exact positioning as the background line */}
+                            <div 
+                                className="absolute top-11 left-1/2 -translate-x-1/2 w-0.5 bg-french-bistre transition-all duration-300 ease-out"
+                                style={{ 
+                                    height: hoveredTrait !== null 
+                                        ? `calc(${(hoveredTrait / (whatWeLookForItems.length - 1))} * (100% - 5.5rem))` 
+                                        : '0%',
+                                }}
+                            />
+
+                            {whatWeLookForItems.map((_, index) => {
+                                const isActive = hoveredTrait !== null && index <= hoveredTrait;
+                                const isFire = hoveredTrait === whatWeLookForItems.length - 1 && index === whatWeLookForItems.length - 1;
+                                
+                                return (
+                                    <div 
+                                        key={index}
+                                        className={`relative z-10 w-6 h-6 rounded-full border-2 transition-all duration-300 ease-in-out
+                                            ${isActive ? 'bg-french-bistre border-french-bistre scale-125' : 'bg-oxford-blue border-baby-blue/30'}
+                                            ${isFire ? 'animate-fire' : ''}
+                                        `}
+                                    />
+                                );
+                            })}
+                        </div>
+                        
+                        {/* Text Box Column */}
+                        <div
+                            className={`w-full bg-oxford-blue/50 backdrop-blur-sm p-8 md:p-12 rounded-2xl border border-baby-blue/20 transition-all duration-300 hover:border-baby-blue/50 hover:shadow-2xl hover:shadow-baby-blue/10`}
+                        >
+                            <div className="space-y-8">
+                                {whatWeLookForItems.map((item, index) => (
+                                    <div
+                                        key={index}
+                                        onMouseEnter={() => setHoveredTrait(index)}
+                                        onMouseLeave={() => setHoveredTrait(null)}
+                                        className="p-4 rounded-lg transition-colors duration-300 cursor-default -m-4 hover:bg-baby-blue/10"
+                                    >
+                                        <h4 className="font-montserrat text-xl font-bold text-white mb-2">{item.title}</h4>
+                                        <p className="text-gray-400 text-base">{item.description}</p>
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     </div>

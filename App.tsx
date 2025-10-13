@@ -177,7 +177,7 @@ function App() {
       >
         <Cursor />
         <Header />
-        <main className="pb-80">
+        <main>
           <HeroSection ref={heroRef} />
           <PromoSection ref={promoRef} />
           <ServicesSection ref={servicesRef} />

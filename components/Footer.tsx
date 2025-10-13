@@ -1,16 +1,46 @@
-import React from 'react';
 
-// Fix: Refactored component to use an 'icon' prop instead of 'children' to fix TypeScript error.
+import React, { useState, useEffect, useRef } from 'react';
+
 const SocialIcon = ({ href, icon }: { href: string; icon: React.ReactNode }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-baby-blue transition">
+  <a href={href} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-baby-blue transition-transform duration-200 hover:scale-110">
     {icon}
   </a>
 );
 
 const Footer: React.FC = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const footerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // Set visibility based on whether the footer is intersecting the viewport
+        setIsVisible(entry.isIntersecting);
+      },
+      {
+        root: null, // Check for intersection relative to the viewport
+        rootMargin: '0px',
+        threshold: 0.1, // Trigger when 10% of the footer is visible
+      }
+    );
+
+    const currentRef = footerRef.current;
+    if (currentRef) {
+      observer.observe(currentRef);
+    }
+
+    return () => {
+      if (currentRef) {
+        observer.unobserve(currentRef);
+      }
+    };
+  }, []);
 
   return (
-    <footer className="relative z-20 bg-oxford-blue/80 backdrop-blur-md border-t border-oxford-blue/50">
+    <footer 
+      ref={footerRef}
+      className={`relative bg-oxford-blue/80 backdrop-blur-md border-t border-oxford-blue/50 transition-all duration-700 ease-in-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+    >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="md:flex md:justify-between">
           <div className="mb-6 md:mb-0">
@@ -24,7 +54,7 @@ const Footer: React.FC = () => {
               <h2 className="font-montserrat mb-6 text-sm font-semibold text-gray-200 uppercase">Resources</h2>
               <ul className="text-gray-400 space-y-4 font-raleway">
                 <li><a href="#" className="hover:underline">Blog</a></li>
-                <li><a href="#" className="hover:underline">Case Studies</a></li>
+                <li><a href="#" className="hover:underline">Book a Call</a></li>
               </ul>
             </div>
             <div>
