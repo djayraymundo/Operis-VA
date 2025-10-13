@@ -8,7 +8,7 @@ interface HireVAModalProps {
 }
 
 // IMPORTANT: Replace this with the NEW Web App URL you get after re-deploying your script.
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzni1ThT23Lhhcuxv22SvEzPu5Kv0wv99NoI_uA5EH-0otSsnbQru9Wf-zYz9e4NbVPTw/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbykLpOU-wRTTR-0bQPXOLzN3-ErAywL6WCl7UuJQflJM3wr6TvUO0JPMkSD1zU3EDVz/exec';
 
 const HireVAModal: React.FC<HireVAModalProps> = ({ isOpen, onClose }) => {
   const [formData, setFormData] = useState({
