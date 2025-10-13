@@ -33,3 +33,8 @@ export interface ProcessStep {
   title: string;
   description: string;
 }
+
+export interface KnowledgeEntry {
+  keywords: string[];
+  answer: string;
+}

@@ -1,7 +1,4 @@
-interface KnowledgeEntry {
-  keywords: string[];
-  answer: string;
-}
+import type { KnowledgeEntry } from '../types';
 
 const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   // General Greetings

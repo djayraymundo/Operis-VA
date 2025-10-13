@@ -1,9 +1,16 @@
-
-import React, { forwardRef, useState } from 'react';
+import React, { forwardRef, useState, useCallback } from 'react';
 import HireVAModal from './HireVAModal';
 
 const HeroSection = forwardRef<HTMLElement>((props, ref) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openModal = useCallback(() => {
+    setIsModalOpen(true);
+  }, []);
+
+  const closeModal = useCallback(() => {
+    setIsModalOpen(false);
+  }, []);
 
   return (
     <>
@@ -17,7 +24,7 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
           </p>
           <div className="mt-8">
             <button
-              onClick={() => setIsModalOpen(true)}
+              onClick={openModal}
               className="inline-block bg-french-bistre text-oxford-blue font-bold text-lg px-8 py-4 rounded-lg hover:bg-baby-blue transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-baby-blue/30 focus:outline-none focus:ring-4 focus:ring-french-bistre/50"
             >
               Hire a VA
@@ -25,9 +32,9 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
           </div>
         </div>
       </section>
-      <HireVAModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      <HireVAModal isOpen={isModalOpen} onClose={closeModal} />
     </>
   );
 });
 
-export default HeroSection;
+export default React.memo(HeroSection);
