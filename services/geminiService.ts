@@ -21,6 +21,10 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     answer: "We are a one-stop-shop Virtual Assistant agency designed to buy back your time with trained and skilled remote assistants. Operis provides tech-savvy VAs who build workflows, automate processes, and scale your business with AI, helping you work less and earn more!"
   },
   {
+    keywords: ['what is a virtual assistant', 'what is a va', 'define virtual assistant', 'va meaning'],
+    answer: "A Virtual Assistant, or VA, is a remote professional who provides administrative, technical, or creative assistance to clients. At Operis, our VAs are tech-savvy experts who handle tasks like email management, scheduling, social media, and more, allowing you to focus on growing your business."
+  },
+  {
     keywords: ['what can a va do', 'tasks', 'handle', 'manage', 'assistant do', 'assistant help', 'inbox', 'calendar', 'scheduling', 'admin', 'repetitive work'],
     answer: "Your dedicated Operis Virtual Assistant will seamlessly integrate into your workflow, managing everything from your inbox, calendar, and daily tasks to creative support and research. They are trained to handle repetitive work like email management, data entry, and scheduling, adapting to your unique needs and systems so you can focus on the bigger picture."
   },
