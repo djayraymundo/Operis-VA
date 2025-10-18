@@ -177,6 +177,7 @@ function App() {
         <div className={`absolute top-[25vh] -right-[20rem] w-[60rem] h-[60rem] ${activePalette.blob2} rounded-full filter blur-3xl opacity-20 mix-blend-lighten transition-colors duration-1000 ease-in-out`}></div>
         <div className={`absolute bottom-[5rem] -left-[15rem] w-[45rem] h-[45rem] ${activePalette.blob3} rounded-full filter blur-3xl opacity-30 mix-blend-lighten transition-colors duration-1000 ease-in-out`}></div>
         <div className={`absolute -bottom-[15rem] -right-[15rem] w-[40rem] h-[40rem] ${activePalette.blob4} rounded-full filter blur-3xl opacity-25 mix-blend-lighten transition-colors duration-1000 ease-in-out`}></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/3 -translate-y-2/3 w-[40rem] h-[40rem] bg-amethyst/10 rounded-full filter blur-3xl opacity-30 mix-blend-lighten animate-blob [animation-delay:-4.5s]"></div>
       </div>
 
       <div 

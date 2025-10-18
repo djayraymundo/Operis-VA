@@ -4,7 +4,7 @@ const Loader: React.FC = () => {
   return (
     <div 
       id="loader" 
-      className="fixed inset-0 z-[10000] flex items-center justify-center bg-black animate-loader-fade-out overflow-hidden"
+      className="fixed inset-0 z-[10000] flex items-center justify-center bg-gradient-to-br from-oxford-blue to-black animate-loader-fade-out overflow-hidden"
       aria-busy="true"
       aria-live="polite"
     >
@@ -27,7 +27,7 @@ const Loader: React.FC = () => {
           aria-hidden={false}
         />
 
-        <div className="relative text-7xl md:text-9xl font-extrabold tracking-widest text-transparent leading-none">
+        <div className="relative text-7xl md:text-9xl font-extrabold tracking-widest text-gray-800 leading-none">
           OPERIS
           <div
             className="absolute top-0 left-0 h-full overflow-hidden text-baby-blue animate-karaoke-loader"

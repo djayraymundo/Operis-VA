@@ -37,7 +37,7 @@
               'spin-slow': 'spin-slow 30s linear infinite',
               'pulse-border': 'pulse-border 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
               'fade-in-group': 'fade-in 1s ease-out forwards',
-              'karaoke-loader': 'fill-bar 1.5s ease-in-out 1s forwards',
+              'karaoke-loader': 'fill-bar 2.5s ease-in-out forwards',
               'fire': 'fire-animation 1s ease-in-out infinite',
               'hero-button-glow': 'hero-button-glow-kf 1.5s ease-in-out infinite',
             },
@@ -57,8 +57,8 @@
                 },
               },
               'fill-bar': {
-                'from': { 'clip-path': 'inset(0 100% 0 0)' },
-                'to': { 'clip-path': 'inset(0 0 0 0)' },
+                '0%, 40%': { 'clip-path': 'inset(0 100% 0 0)' },
+                '100%': { 'clip-path': 'inset(0 0 0 0)' },
               },
               'fade-out': {
                 'from': { opacity: '1' },
