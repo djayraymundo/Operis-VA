@@ -28,7 +28,7 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
           <div className="mt-8">
             <button
               onClick={openModal}
-              className="inline-block bg-french-bistre text-oxford-blue font-bold text-lg px-8 py-4 rounded-lg hover:bg-baby-blue transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-baby-blue/30 focus:outline-none focus:ring-4 focus:ring-french-bistre/50"
+              className="inline-block bg-french-bistre text-oxford-blue font-bold text-lg px-8 py-4 rounded-lg transition-all duration-300 transform hover:scale-110 shadow-lg focus:outline-none focus:ring-4 focus:ring-french-bistre/50 hover:animate-hero-button-glow"
             >
               Hire a VA
             </button>

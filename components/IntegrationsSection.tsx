@@ -103,12 +103,10 @@ const IntegrationsSection = forwardRef<HTMLElement>((props, ref) => {
     <section id="integrations" ref={ref} className="py-20 sm:py-28 scroll-mt-20 overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
         <div className={`text-center mb-16 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h2 className="font-playfair text-4xl md:text-5xl font-bold">
+          <h2 className="font-playfair text-5xl md:text-6xl font-bold">
             <span className="text-white">Integrate</span> <span className="text-[#76c4c9]">Everything</span>
           </h2>
-          <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">
-            We connect the tools you already love to create powerful, automated workflows that amplify your efficiency.
-          </p>
+          
         </div>
         
         <div className={`space-y-8 transition-opacity duration-1000 ease-out ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{ transitionDelay: '300ms' }}>

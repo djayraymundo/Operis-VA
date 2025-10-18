@@ -51,12 +51,10 @@ const ServicesSection = forwardRef<HTMLElement>((props, ref) => {
     <section id="services" ref={ref} className="py-20 sm:py-28 scroll-mt-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
         <div className={`text-center mb-16 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h2 className="font-playfair text-4xl md:text-5xl font-bold">
+          <h2 className="font-playfair text-5xl md:text-6xl font-bold">
             <span className="text-white">Our</span> <span className="text-[#76c4c9]">services</span>
           </h2>
-          <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">
-            We provide a suite of services to automate, innovate, and elevate your business.
-          </p>
+          
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {SERVICES.map((service, index) => (

@@ -75,24 +75,18 @@ const CareersSection = forwardRef<HTMLElement>((props, ref) => {
         <section id="careers" ref={ref} className="py-20 sm:py-28 scroll-mt-20 overflow-hidden">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
                 <div className={`max-w-3xl mx-auto text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-                    <h2 className="font-playfair text-4xl md:text-5xl font-bold">
+                    <h2 className="font-playfair text-5xl md:text-6xl font-bold">
                         <span className="text-white">Grow Your Career with</span> <span className="text-[#76c4c9]">Operis</span>
                     </h2>
-                    <p className="mt-4 text-lg text-gray-400">
-                        We don’t just find you clients — we help you build a long-term career.
-                    </p>
                     <div className="mt-8">
                         <button className="inline-block bg-french-bistre text-oxford-blue font-bold text-lg px-8 py-4 rounded-lg hover:bg-baby-blue transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-baby-blue/30 focus:outline-none focus:ring-4 focus:ring-french-bistre/50">
                             Apply Now!
                         </button>
                     </div>
-                </div>
+                    
 
                 {/* Why Join Operis */}
                 <div className="mt-24">
-                    <h3 className={`font-montserrat text-3xl font-bold text-white mb-12 text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '200ms' }}>
-                        Why Join Operis?
-                    </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
                         {whyJoinItems.map((item, index) => (
                             <div 
@@ -110,7 +104,8 @@ const CareersSection = forwardRef<HTMLElement>((props, ref) => {
                         ))}
                     </div>
                 </div>
-
+                    
+                </div>  
                 {/* What We Look For */}
                 <div className="mt-24">
                     <h3 className={`font-montserrat text-3xl font-bold text-white mb-12 text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '400ms' }}>
