@@ -9,9 +9,7 @@ import ProcessSection from './components/ProcessSection';
 import DelegationHubSection from './components/DelegationHubSection';
 import IntegrationsSection from './components/IntegrationsSection';
 import TestimonialsSection from './components/TestimonialsSection';
-import FAQSection from './components/FAQSection';
 import CareersSection from './components/CareersSection';
-import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import Chatbot from './components/Chatbot';
 import Cursor from './components/Cursor';
@@ -61,23 +59,11 @@ const PALETTES = {
     blob3: 'bg-platinum/20',
     blob4: 'bg-french-bistre/15',
   },
-  faq: {
-    blob1: 'bg-baby-blue/20',
-    blob2: 'bg-platinum/10',
-    blob3: 'bg-french-bistre/15',
-    blob4: 'bg-baby-blue/10',
-  },
   careers: {
     blob1: 'bg-platinum/25',
     blob2: 'bg-french-bistre/20',
     blob3: 'bg-baby-blue/15',
     blob4: 'bg-platinum/20',
-  },
-  contact: {
-    blob1: 'bg-french-bistre/15',
-    blob2: 'bg-baby-blue/10',
-    blob3: 'bg-platinum/10',
-    blob4: 'bg-french-bistre/20',
   },
 };
 
@@ -95,9 +81,7 @@ function App() {
   const integrationsRef = useRef<HTMLElement>(null);
   const delegationRef = useRef<HTMLElement>(null);
   const testimonialsRef = useRef<HTMLElement>(null);
-  const faqRef = useRef<HTMLElement>(null);
   const careersRef = useRef<HTMLElement>(null);
-  const contactRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     // Start fading in the main content after the loader's animations are complete
@@ -144,14 +128,8 @@ function App() {
             case 'testimonials':
               setActivePalette(PALETTES.testimonials);
               break;
-            case 'faq':
-              setActivePalette(PALETTES.faq);
-              break;
             case 'careers':
               setActivePalette(PALETTES.careers);
-              break;
-            case 'contact':
-              setActivePalette(PALETTES.contact);
               break;
             default:
               break;
@@ -168,7 +146,7 @@ function App() {
 
     const sections = [
       heroRef, promoRef, servicesRef, advantageRef, processRef, integrationsRef, 
-      delegationRef, testimonialsRef, faqRef, careersRef, contactRef
+      delegationRef, testimonialsRef, careersRef
     ];
     
     sections.forEach(ref => {
@@ -216,12 +194,10 @@ function App() {
           <ServicesSection ref={servicesRef} />
           <OperisAdvantageSection ref={advantageRef} />
           <ProcessSection ref={processRef} />
-          <DelegationHubSection ref={delegationRef} />
           <IntegrationsSection ref={integrationsRef} />
+          <DelegationHubSection ref={delegationRef} />
           <TestimonialsSection ref={testimonialsRef} />
-          <FAQSection ref={faqRef} />
           <CareersSection ref={careersRef} />
-          <ContactSection ref={contactRef} />
         </main>
         <Footer />
         <Chatbot />
