@@ -41,18 +41,18 @@ const PromoSection = forwardRef<HTMLElement>((props, ref) => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center" ref={sectionRef}>
         {/* 
           The container now serves as the background text layer.
-          - `whitespace-nowrap` is added to ensure the text layout is consistent
-            and prevents wrapping, which is the likely cause of misalignment.
+          - `whitespace-nowrap` is removed to allow the text to wrap,
+            improving responsiveness on mobile and tablet views.
+          - Font size is now responsive across breakpoints.
         */}
-        <div className="relative inline-block font-playfair text-4xl md:text-6xl text-gray-700 whitespace-nowrap">
+        <div className="relative inline-block font-playfair text-4xl sm:text-5xl lg:text-6xl text-gray-700">
           {/* Background text content */}
           Allow us to do the hard work for you! ✨🚀
           {/* 
             The animating foreground layer. It overlays the parent's text content.
-            The `span` has been removed for a simpler and more robust structure.
           */}
           <div
-            className={`absolute top-0 left-0 h-full w-full text-gray-50 whitespace-nowrap ${isVisible ? 'animate-karaoke-fill' : ''}`}
+            className={`absolute top-0 left-0 h-full w-full text-gray-50 ${isVisible ? 'animate-karaoke-fill' : ''}`}
             aria-hidden="true"
           >
             Allow us to do the hard work for you! ✨🚀
