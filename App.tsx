@@ -15,6 +15,7 @@ import Chatbot from './components/Chatbot';
 import Cursor from './components/Cursor';
 import Loader from './components/Loader';
 import ParticleCanvas from './components/ParticleCanvas';
+import BlogPage from './components/BlogPage';
 
 const PALETTES = {
   home: {
@@ -72,6 +73,7 @@ function App() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
   const [activePalette, setActivePalette] = useState(PALETTES.home);
+  const [currentPage, setCurrentPage] = useState<'home' | 'blog'>('home');
 
   const heroRef = useRef<HTMLElement>(null);
   const promoRef = useRef<HTMLElement>(null);
@@ -82,6 +84,35 @@ function App() {
   const delegationRef = useRef<HTMLElement>(null);
   const testimonialsRef = useRef<HTMLElement>(null);
   const careersRef = useRef<HTMLElement>(null);
+
+  const handleNavigateToPage = (page: 'home' | 'blog') => {
+    if (page !== currentPage) {
+      setCurrentPage(page);
+    }
+    // Smoothly scroll to the top of the page on any navigation.
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  
+  const handleNavigateToSection = (selector: string) => {
+    // If we're not on the home page, switch to it first.
+    if (currentPage !== 'home') {
+      setCurrentPage('home');
+      // Use a brief timeout to allow React to render the home page sections
+      // before attempting to scroll to one of them.
+      setTimeout(() => {
+        const element = document.querySelector(selector);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+    } else {
+      // If we're already on the home page, just scroll.
+      const element = document.querySelector(selector);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
 
   useEffect(() => {
     // Start fading in the main content after the loader's animations are complete
@@ -101,6 +132,12 @@ function App() {
   }, []);
 
   useEffect(() => {
+    // This effect is for changing blob colors based on scroll position.
+    // It should only run when the home page is active.
+    if (currentPage !== 'home') {
+      return;
+    }
+
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -162,7 +199,7 @@ function App() {
         }
       });
     };
-  }, []);
+  }, [currentPage]); // Re-run this effect if the current page changes.
 
 
   return (
@@ -188,19 +225,25 @@ function App() {
         }}
       >
         <Cursor />
-        <Header />
+        <Header onNavigateToPage={handleNavigateToPage} onNavigateToSection={handleNavigateToSection} />
         <main>
-          <HeroSection ref={heroRef} />
-          <PromoSection ref={promoRef} />
-          <ServicesSection ref={servicesRef} />
-          <OperisAdvantageSection ref={advantageRef} />
-          <ProcessSection ref={processRef} />
-          <IntegrationsSection ref={integrationsRef} />
-          <DelegationHubSection ref={delegationRef} />
-          <TestimonialsSection ref={testimonialsRef} />
-          <CareersSection ref={careersRef} />
+          {currentPage === 'home' ? (
+            <>
+              <HeroSection ref={heroRef} />
+              <PromoSection ref={promoRef} />
+              <ServicesSection ref={servicesRef} />
+              <OperisAdvantageSection ref={advantageRef} />
+              <ProcessSection ref={processRef} />
+              <IntegrationsSection ref={integrationsRef} />
+              <DelegationHubSection ref={delegationRef} />
+              <TestimonialsSection ref={testimonialsRef} />
+              <CareersSection ref={careersRef} />
+            </>
+          ) : (
+            <BlogPage />
+          )}
         </main>
-        <Footer />
+        <Footer onNavigateToPage={handleNavigateToPage} />
         <Chatbot />
       </div>
     </div>

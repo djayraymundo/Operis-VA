@@ -1,7 +1,9 @@
-
 import React, { useState, useEffect } from 'react';
 
-const Header: React.FC = () => {
+const Header: React.FC<{
+  onNavigateToPage: (page: 'home' | 'blog') => void;
+  onNavigateToSection: (selector: string) => void;
+}> = ({ onNavigateToPage, onNavigateToSection }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -28,20 +30,24 @@ const Header: React.FC = () => {
     };
   }, [isMenuOpen]);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, type: 'section' | 'page', target: string) => {
     e.preventDefault();
-    const targetId = e.currentTarget.getAttribute('href');
-    const targetElement = targetId ? document.querySelector(targetId) : null;
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (type === 'page') {
+      onNavigateToPage(target as 'blog');
+    } else {
+      onNavigateToSection(target);
+    }
+    // Close mobile menu on click
+    if (isMenuOpen) {
+      setIsMenuOpen(false);
     }
   };
 
   const navLinks = [
-    { name: 'Services', href: '#services' },
-    { name: 'Advantage', href: '#advantage' },
-    { name: 'Delegation', href: '#delegation' },
-    { name: 'Careers', href: '#careers' },
+    { name: 'Services', href: '#services', type: 'section' as const },
+    { name: 'Advantage', href: '#advantage', type: 'section' as const },
+    { name: 'Delegation', href: '#delegation', type: 'section' as const },
+    { name: 'Careers', href: '#careers', type: 'section' as const },
   ];
   
   const headerClasses = `fixed top-0 w-full z-50 transition-all duration-200`;
@@ -64,7 +70,7 @@ const Header: React.FC = () => {
           
           <a 
             href="#home"
-            onClick={handleNavClick}
+            onClick={(e) => handleLinkClick(e, 'section', '#home')}
             className={`flex items-center gap-2 transition-opacity duration-300 ${isScrolled ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
             aria-hidden={isScrolled}
             tabIndex={isScrolled ? -1 : 0}
@@ -82,7 +88,7 @@ const Header: React.FC = () => {
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={handleNavClick}
+                  onClick={(e) => handleLinkClick(e, link.type, link.href)}
                   className={`group px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
                     isScrolled 
                     ? 'text-gray-300 hover:text-white' 
@@ -127,10 +133,7 @@ const Header: React.FC = () => {
               <a
                 key={link.name}
                 href={link.href}
-                onClick={(e) => {
-                  handleNavClick(e);
-                  setIsMenuOpen(false);
-                }}
+                onClick={(e) => handleLinkClick(e, link.type, link.href)}
                 className="text-gray-300 hover:bg-black/20 hover:text-white block px-3 py-2 rounded-md text-base font-medium transition"
               >
                 {link.name}

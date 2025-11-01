@@ -1,7 +1,7 @@
 
 import React from 'react';
-// Fix: Add ProcessStep to the type import to support the new PROCESS_STEPS constant.
-import type { Service, Testimonial, FAQ, ProcessStep } from './types';
+// Fix: Add ProcessStep and BlogPost to the type import to support the new constants.
+import type { Service, Testimonial, FAQ, ProcessStep, BlogPost } from './types';
 
 // Helper Icon Components for Services
 function SocialMediaIcon() {
@@ -294,5 +294,68 @@ export const FAQS: FAQ[] = [
   {
     question: "What if I’ve never hired or worked with a VA before?",
     answer: "No worries! Our team guides you through the entire process—from hiring to delegation. We even include guides and checklists inside the Delegation Hub to make onboarding easy."
+  }
+];
+
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    id: 1,
+    title: '5 AI Tools That Will 10x Your Productivity in 2024',
+    excerpt: 'Stop wasting time on manual tasks. We break down the top 5 AI-powered tools that can automate your workflow, from content creation to project management.',
+    imageUrl: 'https://images.unsplash.com/photo-1677756119517-756a188d2d94?q=80&w=1000&auto=format&fit=crop',
+    author: 'Jane Doe',
+    authorImageUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=48&h=48&q=80',
+    date: 'July 15, 2024',
+    category: 'AI & Automation',
+  },
+  {
+    id: 2,
+    title: 'The Art of Delegation: How to Effectively Outsource to a VA',
+    excerpt: 'Hiring a Virtual Assistant is the first step. The next is mastering delegation. Learn our proven framework for assigning tasks, providing feedback, and building a seamless partnership.',
+    imageUrl: 'https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1000&auto=format&fit=crop',
+    author: 'John Smith',
+    authorImageUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=48&h=48&q=80',
+    date: 'July 10, 2024',
+    category: 'Virtual Assistants',
+  },
+  {
+    id: 3,
+    title: 'Is Your Business Ready for a Fractional CMO?',
+    excerpt: "Explore the benefits of hiring a high-level marketing expert on a part-time basis. We'll cover the signs your business is ready and the ROI you can expect.",
+    imageUrl: 'https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?q=80&w=1000&auto=format&fit=crop',
+    author: 'Emily White',
+    authorImageUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=48&h=48&q=80',
+    date: 'July 1, 2024',
+    category: 'Marketing Strategy',
+  },
+   {
+    id: 4,
+    title: 'Building Your First Online Course: A Step-by-Step Guide',
+    excerpt: 'Turn your expertise into a revenue stream. This guide covers everything from platform selection and curriculum design to marketing your finished course.',
+    imageUrl: 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1000&auto=format&fit=crop',
+    author: 'Michael Brown',
+    authorImageUrl: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=48&h=48&q=80',
+    date: 'June 25, 2024',
+    category: 'Digital Products',
+  },
+  {
+    id: 5,
+    title: 'Zapier vs. n8n: Which Automation Platform is Right for You?',
+    excerpt: 'A deep dive into two of the most popular automation tools. We compare features, pricing, and use cases to help you make an informed decision for your business.',
+    imageUrl: 'https://images.unsplash.com/photo-1611175691384-297b86940395?q=80&w=1000&auto=format&fit=crop',
+    author: 'Jane Doe',
+    authorImageUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=48&h=48&q=80',
+    date: 'June 18, 2024',
+    category: 'AI & Automation',
+  },
+  {
+    id: 6,
+    title: 'Beyond the Inbox: Unlocking the Full Potential of Your VA',
+    excerpt: "Your Virtual Assistant can do more than just manage emails. Discover how to leverage their skills for project management, content creation, and strategic planning.",
+    imageUrl: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1000&auto=format&fit=crop',
+    author: 'Aegean Ral Aquino',
+    authorImageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=48&h=48&q=80',
+    date: 'June 12, 2024',
+    category: 'Virtual Assistants',
   }
 ];

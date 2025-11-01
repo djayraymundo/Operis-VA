@@ -38,3 +38,14 @@ export interface KnowledgeEntry {
   keywords: string[];
   answer: string;
 }
+
+export interface BlogPost {
+  id: number;
+  title: string;
+  excerpt: string;
+  imageUrl: string;
+  author: string;
+  authorImageUrl: string;
+  date: string;
+  category: string;
+}
