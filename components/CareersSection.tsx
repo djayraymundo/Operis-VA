@@ -76,7 +76,7 @@ const CareersSection = forwardRef<HTMLElement>((props, ref) => {
             <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
                 <div className={`max-w-3xl mx-auto text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
                     <h2 className="font-playfair text-5xl md:text-6xl font-bold">
-                        <span className="text-white">Grow Your </span> <span className="text-[#76c4c9]">Career</span>
+                        <span className="text-white">Grow Your </span> <span className="text-[#9F8151]">Career</span>
                     </h2>
                     <div className="mt-8">
                         <button className="inline-block bg-french-bistre text-oxford-blue font-bold text-lg px-8 py-4 rounded-lg hover:bg-baby-blue transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-baby-blue/30 focus:outline-none focus:ring-4 focus:ring-french-bistre/50">

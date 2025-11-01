@@ -77,8 +77,8 @@ const Header: React.FC<{
             aria-label="Operis Home"
           >
             <img src="https://github.com/djayraymundo/opeislogos/blob/cbf020b5027de58fa4cc6a952a85e3e61dd4aca2/2White.png?raw=true" alt="Operis Logo" className="h-9" />
-            <h1 className="font-script text-4xl text-gray-50">
-              Operis
+            <h1 className="font-playfair text-3xl text-gray-50">
+              OPERIS
             </h1>
           </a>
 

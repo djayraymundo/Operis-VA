@@ -61,7 +61,7 @@ const TestimonialsSection = forwardRef<HTMLElement>((props, ref) => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
         <div className={`text-center mb-16 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <h2 className="font-playfair text-5xl md:text-6xl font-bold">
-            <span className="text-white">What</span> <span className="text-[#76c4c9]">Our Clients Say</span>
+            <span className="text-white">What</span> <span className="text-[#9F8151]">Our Clients Say</span>
           </h2>
           
         </div>
