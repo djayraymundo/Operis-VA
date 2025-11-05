@@ -37,25 +37,25 @@ const PromoSection = forwardRef<HTMLElement>((props, ref) => {
   }, []);
 
   return (
-    <section id="promo" ref={ref} className="py-20 sm:py-24 bg-transparent">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center" ref={sectionRef}>
-        {/* 
-          The container now serves as the background text layer.
-          - `whitespace-nowrap` is removed to allow the text to wrap,
-            improving responsiveness on mobile and tablet views.
-          - Font size is now responsive across breakpoints.
-        */}
+    <section 
+      id="promo" 
+      ref={ref} 
+      className="relative py-28 sm:py-36 text-center overflow-hidden"
+    >
+      {/* The container for the text needs to be lifted above the pseudo-element gradients */}
+      <div ref={sectionRef} className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+        {/* Animated text container */}
         <div className="relative inline-block font-playfair text-4xl sm:text-5xl lg:text-6xl text-gray-700">
-          {/* Background text content */}
-          Allow us to do the hard work for you! ✨🚀
-          {/* 
-            The animating foreground layer. It overlays the parent's text content.
-          */}
+          {/* Background static text */}
+          Automate the noise. <br />
+          Amplify your signal.
+          
+          {/* Animating foreground layer */}
           <div
             className={`absolute top-0 left-0 h-full w-full text-gray-50 ${isVisible ? 'animate-karaoke-fill' : ''}`}
             aria-hidden="true"
           >
-            Allow us to do the hard work for you! ✨🚀
+            Automate the noise. Amplify your signal.
           </div>
         </div>
       </div>

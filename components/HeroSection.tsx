@@ -20,7 +20,9 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
         
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <h1 className="font-montserrat text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-extrabold text-gray-50 leading-tight tracking-tight">
-            operis
+            More time.<br />
+            Less stress.<br />
+            Greater growth.
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-lg sm:text-xl md:text-2xl text-platinum tracking-wider">
             AI-powered virtual assistants, delivered at scale

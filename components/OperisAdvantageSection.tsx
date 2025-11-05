@@ -55,7 +55,7 @@ const LowRiskVisual = ({ isVisible }: { isVisible: boolean }) => (
 const AdvantageCard = ({ advantage, index, isVisible }: { advantage: any, index: number, isVisible: boolean }) => {
   return (
     <div className="group h-full flex flex-col transition-transform duration-300 ease-out hover:-translate-y-2">
-      <div className="flex-grow h-56 md:h-64 mb-8 flex items-center justify-center bg-black/20 rounded-lg p-4 border border-oxford-blue/30 overflow-hidden transition-all duration-300 group-hover:border-baby-blue/50 group-hover:shadow-2xl group-hover:shadow-baby-blue/10">
+      <div className="h-56 md:h-64 mb-8 flex items-center justify-center bg-black/20 rounded-lg p-4 border border-oxford-blue/30 overflow-hidden transition-all duration-300 group-hover:border-baby-blue/50 group-hover:shadow-2xl group-hover:shadow-baby-blue/10">
         {React.cloneElement(advantage.visual, { isVisible })}
       </div>
       <h3 className="font-playfair text-3xl md:text-4xl text-white mb-4">
