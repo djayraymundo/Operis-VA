@@ -1,70 +1,65 @@
-
 import React, { useState, useEffect, useRef, forwardRef } from 'react';
 
-// --- Icon Components ---
+// Custom hook for counting animation
+const useCountUp = (end: number, duration: number = 2, isVisible: boolean) => {
+  const [count, setCount] = useState(0);
+  const frameRate = 1000 / 60;
+  const totalFrames = Math.round(duration * 1000 / frameRate);
+  
+  useEffect(() => {
+    if (!isVisible) return;
+    
+    let frame = 0;
+    const counter = setInterval(() => {
+      frame++;
+      const progress = frame / totalFrames;
+      // Using ease-out function for a smoother animation
+      const easeOutProgress = 1 - Math.pow(1 - progress, 3); 
+      setCount(Math.round(end * easeOutProgress));
 
-const RedXIcon: React.FC = () => (
-    <svg className="w-6 h-6 text-red-500 flex-shrink-0 mr-4 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-    </svg>
-);
+      if (frame === totalFrames) {
+        clearInterval(counter);
+        setCount(end); // Ensure it ends on the exact number
+      }
+    }, frameRate);
 
-const GreenCheckIcon: React.FC = () => (
-    <div className="w-6 h-6 bg-green-500 rounded-full flex-shrink-0 mr-4 mt-0.5 flex items-center justify-center">
-        <svg className="w-4 h-4 text-oxford-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={4}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-        </svg>
+    return () => clearInterval(counter);
+  }, [end, duration, isVisible]);
+
+  return count;
+};
+
+// Stat Card Component
+const StatCard: React.FC<{
+  value: number;
+  label: string;
+  prefix?: string;
+  suffix?: string;
+  isVisible: boolean;
+}> = ({ value, label, prefix = '', suffix = '', isVisible }) => {
+  const count = useCountUp(value, 2, isVisible);
+  
+  return (
+    <div className="text-center">
+      <p className="font-montserrat text-5xl md:text-6xl font-bold text-white tracking-tighter">
+        {prefix}
+        {count.toLocaleString()}
+        {suffix}
+      </p>
+      <p className="mt-2 text-base text-gray-400 uppercase tracking-widest">{label}</p>
     </div>
-);
+  );
+};
 
-// New, thicker, smarter arrow
-const ArrowIcon: React.FC = () => (
-    <svg className="w-28 h-28 text-white group" viewBox="0 0 64 64" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-            <linearGradient id="arrowGradient" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#CFE3FE" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="#76c4c9" />
-            </linearGradient>
-            <filter id="arrowGlow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-                <feMerge>
-                    <feMergeNode in="coloredBlur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-            </filter>
-        </defs>
-        <path d="M22,19.33V11.2a1.2,1.2,0,0,1,1.8-1L48.2,25.4a1.2,1.2,0,0,1,0,2L23.8,42.6a1.2,1.2,0,0,1-1.8-1V33.47a1.2,1.2,0,0,1,.6-.92L35.8,26.4a1.2,1.2,0,0,0,0-2L22.6,18.41A1.2,1.2,0,0,1,22,19.33Z" 
-            fill="url(#arrowGradient)" 
-            className="transition-transform duration-300 group-hover:translate-x-2" 
-            filter="url(#arrowGlow)"
-        />
-    </svg>
-);
-
-// New, thicker, smarter down arrow for mobile
-const DownArrowIcon: React.FC = () => (
-    <svg className="w-20 h-20 text-white my-4 group" viewBox="0 0 64 64" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-            <linearGradient id="arrowGradientDown" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#CFE3FE" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="#76c4c9" />
-            </linearGradient>
-            <filter id="arrowGlowDown" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-                <feMerge>
-                    <feMergeNode in="coloredBlur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-            </filter>
-        </defs>
-        <g className="transition-transform duration-300 group-hover:translate-y-2">
-            <path transform="rotate(90 32 32)" d="M22,19.33V11.2a1.2,1.2,0,0,1,1.8-1L48.2,25.4a1.2,1.2,0,0,1,0,2L23.8,42.6a1.2,1.2,0,0,1-1.8-1V33.47a1.2,1.2,0,0,1,.6-.92L35.8,26.4a1.2,1.2,0,0,0,0-2L22.6,18.41A1.2,1.2,0,0,1,22,19.33Z" 
-                fill="url(#arrowGradientDown)" 
-                filter="url(#arrowGlowDown)"
-            />
-        </g>
-    </svg>
-);
+// Trust Logos
+const trustLogos = [
+  { src: 'https://logo.clearbit.com/google.com', name: 'Google' },
+  { src: 'https://logo.clearbit.com/meta.com', name: 'Meta' },
+  { src: 'https://logo.clearbit.com/amazon.com', name: 'Amazon' },
+  { src: 'https://logo.clearbit.com/shopify.com', name: 'Shopify' },
+  { src: 'https://logo.clearbit.com/salesforce.com', name: 'Salesforce' },
+  { src: 'https://logo.clearbit.com/hubspot.com', name: 'HubSpot' },
+];
 
 
 const DelegationHubSection = forwardRef<HTMLElement>((props, ref) => {
@@ -81,7 +76,7 @@ const DelegationHubSection = forwardRef<HTMLElement>((props, ref) => {
                     }
                 }
             },
-            { threshold: 0.1 }
+            { threshold: 0.2 } // Trigger when 20% is visible
         );
 
         const currentRef = sectionRef.current;
@@ -96,73 +91,50 @@ const DelegationHubSection = forwardRef<HTMLElement>((props, ref) => {
         };
     }, []);
 
-    const overwhelmedPoints = [
-        "Wearing all the hats — CEO, admin, marketer, customer support.",
-        "Working 12+ hours a day, still feeling behind.",
-        "Inbox overflowing with unread messages.",
-        "Missed deadlines, forgotten tasks, and zero white space.",
-        "Burnout creeping in — creativity drained."
-    ];
-
-    const thrivingPoints = [
-        "Focused on high-level decisions, not to-do lists.",
-        "Gained back 10+ hours a week.",
-        "Inbox managed, calendar organized.",
-        "Systems in place — team knows what to do, when to do it.",
-        "Clarity, confidence, and space to grow your business (and breathe)."
-    ];
-
     return (
-        <section id="delegation" ref={ref} className="py-20 sm:py-28 scroll-mt-20 overflow-hidden">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
-                <div className={`text-center mb-16 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-                    <h2 className="font-playfair text-5xl md:text-6xl font-bold">
-                        <span className="text-white">Delegate</span> <span className="text-[#9F8151]">to Dominate</span>
+        <section id="delegation" ref={ref} className="relative py-20 sm:py-28 scroll-mt-20 overflow-hidden">
+            {/* Background AI/Tech pattern */}
+            <div className="absolute inset-0 z-0 opacity-10 pointer-events-none" style={{
+                backgroundImage: 'radial-gradient(#CFE3FE 0.5px, transparent 0.5px)',
+                backgroundSize: '20px 20px',
+            }}></div>
+            <div className="absolute inset-0 z-0 bg-gradient-to-t from-black via-black/80 to-black pointer-events-none"></div>
+
+
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10" ref={sectionRef}>
+                <div className={`max-w-3xl mx-auto text-center mb-16 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+                    <h2 className="font-playfair text-5xl md:text-6xl font-bold leading-tight">
+                        <span className="text-white">Delegate 80% of </span> <span className="text-[#9F8151]">Your Workload</span>
                     </h2>
-                
+                    <p className="mt-6 text-lg text-gray-300">
+                        Free up your time to focus on what matters most—scaling your business with elite, AI-powered virtual talent.
+                    </p>
                 </div>
 
-                <div className="flex flex-col md:grid md:grid-cols-[1fr_auto_1fr] md:gap-8 items-center justify-items-center">
-                    {/* Before Card */}
-                    <div className={`w-full max-w-md bg-oxford-blue/60 backdrop-blur-sm border border-oxford-blue/50 rounded-xl shadow-lg overflow-hidden transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`} style={{ transitionDelay: '200ms' }}>
-                        <img src="https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?q=80&w=800&auto=format&fit=crop" alt="A stressed entrepreneur with her head in her hands at her desk" className="w-full h-56 object-cover" />
-                        <div className="p-8">
-                            <h3 className="text-xl font-bold text-center text-white mb-6">The Life of an Overwhelmed Entrepreneur</h3>
-                            <ul className="space-y-4">
-                                {overwhelmedPoints.map((point, index) => (
-                                    <li key={index} className="flex items-start text-gray-300">
-                                        <RedXIcon />
-                                        <span>{point}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
+                {/* Stats Section */}
+                <div className={`grid grid-cols-1 md:grid-cols-3 gap-12 mb-20 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '200ms' }}>
+                    <StatCard isVisible={isVisible} value={8500} suffix="+" label="Clients Served Since 2008" />
+                    <StatCard isVisible={isVisible} value={140000000} prefix="$" suffix="+" label="Saved by Clients in 2024" />
+                    <StatCard isVisible={isVisible} value={26} label="Sectors Provided With Talent" />
+                </div>
 
-                    {/* Arrow Icons */}
-                    <div className={`transition-opacity duration-1000 ease-out ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-75'}`} style={{ transitionDelay: '400ms' }}>
-                        <div className="hidden md:block">
-                            <ArrowIcon />
-                        </div>
-                        <div className="md:hidden">
-                            <DownArrowIcon />
-                        </div>
-                    </div>
-
-                     {/* After Card */}
-                     <div className={`w-full max-w-md bg-oxford-blue/60 backdrop-blur-sm border border-oxford-blue/50 rounded-xl shadow-lg overflow-hidden transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`} style={{ transitionDelay: '600ms' }}>
-                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop" alt="Focused, thriving CEO with their team" className="w-full h-56 object-cover" />
-                        <div className="p-8">
-                            <h3 className="text-xl font-bold text-center text-white mb-6">The Life of a Focused, Thriving CEO</h3>
-                            <ul className="space-y-4">
-                                {thrivingPoints.map((point, index) => (
-                                    <li key={index} className="flex items-start text-gray-300">
-                                        <GreenCheckIcon />
-                                        <span>{point}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                {/* Trust Signals */}
+                <div className={`max-w-5xl mx-auto transition-all duration-1000 ease-out ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{ transitionDelay: '400ms' }}>
+                    <p className="text-center text-gray-400 text-sm uppercase tracking-widest mb-8">Trusted by Industry Leaders & High-Growth Startups</p>
+                    <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
+                        {trustLogos.map((logo, index) => (
+                            <div 
+                                key={index} 
+                                className={`transition-all duration-500 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`} 
+                                style={{ transitionDelay: `${500 + index * 100}ms` }}
+                            >
+                                <img 
+                                    src={logo.src} 
+                                    alt={logo.name} 
+                                    className="h-8 w-auto filter grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+                                />
+                            </div>
+                        ))}
                     </div>
                 </div>
             </div>
