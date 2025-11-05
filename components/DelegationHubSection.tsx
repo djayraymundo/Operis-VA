@@ -113,9 +113,9 @@ const DelegationHubSection = forwardRef<HTMLElement>((props, ref) => {
 
                 {/* Stats Section */}
                 <div className={`grid grid-cols-1 md:grid-cols-3 gap-12 mb-20 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '200ms' }}>
-                    <StatCard isVisible={isVisible} value={8500} suffix="+" label="Clients Served Since 2008" />
-                    <StatCard isVisible={isVisible} value={140000000} prefix="$" suffix="+" label="Saved by Clients in 2024" />
-                    <StatCard isVisible={isVisible} value={26} label="Sectors Provided With Talent" />
+                    <StatCard isVisible={isVisible} value={150} suffix="+" label="Clients Served" />
+                    <StatCard isVisible={isVisible} value={50000} suffix="+" label="Hours Saved for Clients" />
+                    <StatCard isVisible={isVisible} value={12} label="Industries Served" />
                 </div>
 
                 {/* Trust Signals */}

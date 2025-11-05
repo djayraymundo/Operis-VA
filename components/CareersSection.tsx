@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef, forwardRef } from 'react';
+import React, { useState, useEffect, useRef, forwardRef, useCallback } from 'react';
+import ApplyModal from './ApplyModal';
 
 // --- Icon Components ---
 
@@ -30,6 +31,15 @@ const CareersSection = forwardRef<HTMLElement>((props, ref) => {
     const [isVisible, setIsVisible] = useState(false);
     const sectionRef = useRef<HTMLDivElement>(null);
     const [hoveredTrait, setHoveredTrait] = useState<number | null>(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
+    const openModal = useCallback(() => {
+        setIsModalOpen(true);
+    }, []);
+
+    const closeModal = useCallback(() => {
+        setIsModalOpen(false);
+    }, []);
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -72,102 +82,107 @@ const CareersSection = forwardRef<HTMLElement>((props, ref) => {
     ];
 
     return (
-        <section id="careers" ref={ref} className="py-20 sm:py-28 scroll-mt-20 overflow-hidden">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
-                <div className={`max-w-3xl mx-auto text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-                    <h2 className="font-playfair text-5xl md:text-6xl font-bold">
-                        <span className="text-white">Grow Your </span> <span className="text-[#9F8151]">Career</span>
-                    </h2>
-                    <div className="mt-8">
-                        <button className="inline-block bg-french-bistre text-oxford-blue font-bold text-lg px-8 py-4 rounded-lg hover:bg-baby-blue transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-baby-blue/30 focus:outline-none focus:ring-4 focus:ring-french-bistre/50">
-                            Apply Now!
-                        </button>
-                    </div>
-                    
-
-                {/* Why Join Operis */}
-                <div className="mt-24">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
-                        {whyJoinItems.map((item, index) => (
-                            <div 
-                                key={index} 
-                                className={`group relative bg-oxford-blue/40 backdrop-blur-sm p-8 rounded-2xl border border-baby-blue/20 text-center flex flex-col items-center transition-all duration-1000 ease-out hover:-translate-y-2 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-                                style={{ transitionDelay: `${200 + (index + 1) * 100}ms` }}
-                            >
-                                <div className="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-baby-blue transition-all duration-300 pointer-events-none -z-10 [mask-image:linear-gradient(black,transparent)] opacity-0 group-hover:opacity-100">
-                                    <div className="absolute inset-0 bg-gradient-to-br from-baby-blue/30 to-transparent blur-md"></div>
-                                </div>
-                                <div className="mb-6">{item.icon}</div>
-                                <h4 className="font-semibold text-white text-xl mb-3">{item.title}</h4>
-                                <p className="text-gray-400 text-base">{item.description}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-                    
-                </div>  
-                {/* What We Look For */}
-                <div className="mt-24">
-                    <h3 className={`font-montserrat text-3xl font-bold text-white mb-12 text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '400ms' }}>
-                        Our Ideal Candidate Profile
-                    </h3>
-                    <div
-                        className={`max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[100px_1fr] lg:grid-cols-[150px_1fr] gap-8 items-start transition-all duration-1000 ease-out ${isVisible ? 'opacity-100' : 'opacity-0'}`}
-                        style={{ transitionDelay: '500ms' }}
-                    >
-                        {/* Animation Column */}
-                        <div className="relative h-full hidden md:flex flex-col items-center justify-between self-stretch pt-8 pb-8">
-                             {/* Connecting Line - Starts and ends exactly at the center of the first and last dots */}
-                            <div className="absolute top-11 left-1/2 -translate-x-1/2 w-0.5 h-[calc(100%-5.5rem)] bg-baby-blue/20" />
-                            
-                            {/* Animated Fill Line - Same exact positioning as the background line */}
-                            <div 
-                                className="absolute top-11 left-1/2 -translate-x-1/2 w-0.5 bg-french-bistre transition-all duration-300 ease-out"
-                                style={{ 
-                                    height: hoveredTrait !== null 
-                                        ? `calc(${(hoveredTrait / (whatWeLookForItems.length - 1))} * (100% - 5.5rem))` 
-                                        : '0%',
-                                }}
-                            />
-
-                            {whatWeLookForItems.map((_, index) => {
-                                const isActive = hoveredTrait !== null && index <= hoveredTrait;
-                                const isFire = hoveredTrait === whatWeLookForItems.length - 1 && index === whatWeLookForItems.length - 1;
-                                
-                                return (
-                                    <div 
-                                        key={index}
-                                        className={`relative z-10 w-6 h-6 rounded-full border-2 transition-all duration-300 ease-in-out
-                                            ${isActive ? 'bg-french-bistre border-french-bistre scale-125' : 'bg-oxford-blue border-baby-blue/30'}
-                                            ${isFire ? 'animate-fire' : ''}
-                                        `}
-                                    />
-                                );
-                            })}
+        <>
+            <section id="careers" ref={ref} className="py-20 sm:py-28 scroll-mt-20 overflow-hidden">
+                <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
+                    <div className={`max-w-3xl mx-auto text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+                        <h2 className="font-playfair text-5xl md:text-6xl font-bold">
+                            <span className="text-white">Grow Your </span> <span className="text-[#9F8151]">Career</span>
+                        </h2>
+                        <div className="mt-8">
+                            <button 
+                                onClick={openModal}
+                                className="inline-block bg-french-bistre text-oxford-blue font-bold text-lg px-8 py-4 rounded-lg hover:bg-baby-blue transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-baby-blue/30 focus:outline-none focus:ring-4 focus:ring-french-bistre/50">
+                                Apply Now!
+                            </button>
                         </div>
                         
-                        {/* Text Box Column */}
-                        <div
-                            className={`w-full bg-oxford-blue/50 backdrop-blur-sm p-8 md:p-12 rounded-2xl border border-baby-blue/20 transition-all duration-300 hover:border-baby-blue/50 hover:shadow-2xl hover:shadow-baby-blue/10`}
-                        >
-                            <div className="space-y-8">
-                                {whatWeLookForItems.map((item, index) => (
-                                    <div
-                                        key={index}
-                                        onMouseEnter={() => setHoveredTrait(index)}
-                                        onMouseLeave={() => setHoveredTrait(null)}
-                                        className="p-4 rounded-lg transition-colors duration-300 cursor-default -m-4 hover:bg-baby-blue/10"
-                                    >
-                                        <h4 className="font-montserrat text-xl font-bold text-white mb-2">{item.title}</h4>
-                                        <p className="text-gray-400 text-base">{item.description}</p>
+
+                    {/* Why Join Operis */}
+                    <div className="mt-24">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                            {whyJoinItems.map((item, index) => (
+                                <div 
+                                    key={index} 
+                                    className={`group relative bg-oxford-blue/40 backdrop-blur-sm p-8 rounded-2xl border border-baby-blue/20 text-center flex flex-col items-center transition-all duration-1000 ease-out hover:-translate-y-2 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+                                    style={{ transitionDelay: `${200 + (index + 1) * 100}ms` }}
+                                >
+                                    <div className="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-baby-blue transition-all duration-300 pointer-events-none -z-10 [mask-image:linear-gradient(black,transparent)] opacity-0 group-hover:opacity-100">
+                                        <div className="absolute inset-0 bg-gradient-to-br from-baby-blue/30 to-transparent blur-md"></div>
                                     </div>
-                                ))}
+                                    <div className="mb-6">{item.icon}</div>
+                                    <h4 className="font-semibold text-white text-xl mb-3">{item.title}</h4>
+                                    <p className="text-gray-400 text-base">{item.description}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                        
+                    </div>  
+                    {/* What We Look For */}
+                    <div className="mt-24">
+                        <h3 className={`font-montserrat text-3xl font-bold text-white mb-12 text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '400ms' }}>
+                            Our Ideal Candidate Profile
+                        </h3>
+                        <div
+                            className={`max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[100px_1fr] lg:grid-cols-[150px_1fr] gap-8 items-start transition-all duration-1000 ease-out ${isVisible ? 'opacity-100' : 'opacity-0'}`}
+                            style={{ transitionDelay: '500ms' }}
+                        >
+                            {/* Animation Column */}
+                            <div className="relative h-full hidden md:flex flex-col items-center justify-between self-stretch pt-8 pb-8">
+                                 {/* Connecting Line - Starts and ends exactly at the center of the first and last dots */}
+                                <div className="absolute top-11 left-1/2 -translate-x-1/2 w-0.5 h-[calc(100%-5.5rem)] bg-baby-blue/20" />
+                                
+                                {/* Animated Fill Line - Same exact positioning as the background line */}
+                                <div 
+                                    className="absolute top-11 left-1/2 -translate-x-1/2 w-0.5 bg-french-bistre transition-all duration-300 ease-out"
+                                    style={{ 
+                                        height: hoveredTrait !== null 
+                                            ? `calc(${(hoveredTrait / (whatWeLookForItems.length - 1))} * (100% - 5.5rem))` 
+                                            : '0%',
+                                    }}
+                                />
+
+                                {whatWeLookForItems.map((_, index) => {
+                                    const isActive = hoveredTrait !== null && index <= hoveredTrait;
+                                    const isFire = hoveredTrait === whatWeLookForItems.length - 1 && index === whatWeLookForItems.length - 1;
+                                    
+                                    return (
+                                        <div 
+                                            key={index}
+                                            className={`relative z-10 w-6 h-6 rounded-full border-2 transition-all duration-300 ease-in-out
+                                                ${isActive ? 'bg-french-bistre border-french-bistre scale-125' : 'bg-oxford-blue border-baby-blue/30'}
+                                                ${isFire ? 'animate-fire' : ''}
+                                            `}
+                                        />
+                                    );
+                                })}
+                            </div>
+                            
+                            {/* Text Box Column */}
+                            <div
+                                className={`w-full bg-oxford-blue/50 backdrop-blur-sm p-8 md:p-12 rounded-2xl border border-baby-blue/20 transition-all duration-300 hover:border-baby-blue/50 hover:shadow-2xl hover:shadow-baby-blue/10`}
+                            >
+                                <div className="space-y-8">
+                                    {whatWeLookForItems.map((item, index) => (
+                                        <div
+                                            key={index}
+                                            onMouseEnter={() => setHoveredTrait(index)}
+                                            onMouseLeave={() => setHoveredTrait(null)}
+                                            className="p-4 rounded-lg transition-colors duration-300 cursor-default -m-4 hover:bg-baby-blue/10"
+                                        >
+                                            <h4 className="font-montserrat text-xl font-bold text-white mb-2">{item.title}</h4>
+                                            <p className="text-gray-400 text-base">{item.description}</p>
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+            <ApplyModal isOpen={isModalOpen} onClose={closeModal} />
+        </>
     );
 });
 
