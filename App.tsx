@@ -16,6 +16,7 @@ import Cursor from './components/Cursor';
 import Loader from './components/Loader';
 import ParticleCanvas from './components/ParticleCanvas';
 import BlogPage from './components/BlogPage';
+import BlogPostDetail from './components/BlogPostDetail';
 
 const PALETTES = {
   home: {
@@ -73,7 +74,7 @@ function App() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
   const [activePalette, setActivePalette] = useState(PALETTES.home);
-  const [currentPage, setCurrentPage] = useState<'home' | 'blog'>('home');
+  const [activeView, setActiveView] = useState<{ page: 'home' | 'blog'; postId: number | null }>({ page: 'home', postId: null });
 
   const heroRef = useRef<HTMLElement>(null);
   const promoRef = useRef<HTMLElement>(null);
@@ -85,18 +86,24 @@ function App() {
   const testimonialsRef = useRef<HTMLElement>(null);
   const careersRef = useRef<HTMLElement>(null);
 
-  const handleNavigateToPage = (page: 'home' | 'blog') => {
-    if (page !== currentPage) {
-      setCurrentPage(page);
-    }
-    // Smoothly scroll to the top of the page on any navigation.
+  const navigate = (page: 'home' | 'blog', postId: number | null = null) => {
+    setActiveView({ page, postId });
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavigateToPage = (page: 'home' | 'blog') => {
+    if (activeView.page !== page || activeView.postId !== null) {
+      navigate(page);
+    } else {
+      // If already on the page, just scroll to top.
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
   
   const handleNavigateToSection = (selector: string) => {
     // If we're not on the home page, switch to it first.
-    if (currentPage !== 'home') {
-      setCurrentPage('home');
+    if (activeView.page !== 'home') {
+      navigate('home');
       // Use a brief timeout to allow React to render the home page sections
       // before attempting to scroll to one of them.
       setTimeout(() => {
@@ -134,7 +141,7 @@ function App() {
   useEffect(() => {
     // This effect is for changing blob colors based on scroll position.
     // It should only run when the home page is active.
-    if (currentPage !== 'home') {
+    if (activeView.page !== 'home') {
       return;
     }
 
@@ -199,7 +206,7 @@ function App() {
         }
       });
     };
-  }, [currentPage]); // Re-run this effect if the current page changes.
+  }, [activeView.page]); // Re-run this effect if the active page changes.
 
 
   return (
@@ -227,7 +234,7 @@ function App() {
         <Cursor />
         <Header onNavigateToPage={handleNavigateToPage} onNavigateToSection={handleNavigateToSection} />
         <main>
-          {currentPage === 'home' ? (
+          {activeView.page === 'home' ? (
             <>
               <HeroSection ref={heroRef} />
               <PromoSection ref={promoRef} />
@@ -239,8 +246,10 @@ function App() {
               <TestimonialsSection ref={testimonialsRef} />
               <CareersSection ref={careersRef} />
             </>
+          ) : activeView.postId ? (
+             <BlogPostDetail postId={activeView.postId} onBack={() => navigate('blog')} />
           ) : (
-            <BlogPage />
+            <BlogPage onPostSelect={(id) => navigate('blog', id)} />
           )}
         </main>
         <Footer onNavigateToPage={handleNavigateToPage} />

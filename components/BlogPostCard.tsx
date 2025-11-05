@@ -1,9 +1,13 @@
 import React from 'react';
 import type { BlogPost } from '../types';
 
-const BlogPostCard: React.FC<{ post: BlogPost }> = ({ post }) => {
+const BlogPostCard: React.FC<{ post: BlogPost; onPostSelect: (id: number) => void; }> = ({ post, onPostSelect }) => {
   return (
-    <div className="group relative bg-gradient-to-br from-oxford-blue/80 to-oxford-blue/60 rounded-2xl border border-oxford-blue/50 shadow-lg transition-all duration-300 ease-in-out hover:border-baby-blue/80 hover:-translate-y-2 hover:scale-[1.03] hover:shadow-2xl hover:shadow-baby-blue/20 flex flex-col overflow-hidden h-full">
+    <button 
+      onClick={() => onPostSelect(post.id)}
+      className="group relative bg-gradient-to-br from-oxford-blue/80 to-oxford-blue/60 rounded-2xl border border-oxford-blue/50 shadow-lg transition-all duration-300 ease-in-out hover:border-baby-blue/80 hover:-translate-y-2 hover:scale-[1.03] hover:shadow-2xl hover:shadow-baby-blue/20 flex flex-col overflow-hidden h-full w-full text-left"
+      aria-label={`Read more about ${post.title}`}
+    >
       <div className="relative">
         <img src={post.imageUrl} alt={post.title} className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105" />
         <div className="absolute inset-0 bg-black/30"></div>
@@ -20,7 +24,7 @@ const BlogPostCard: React.FC<{ post: BlogPost }> = ({ post }) => {
           </div>
         </div>
       </div>
-    </div>
+    </button>
   );
 };
 

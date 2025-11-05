@@ -33,7 +33,9 @@ const Header: React.FC<{
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, type: 'section' | 'page', target: string) => {
     e.preventDefault();
     if (type === 'page') {
-      onNavigateToPage(target as 'blog');
+      if (target === 'blog' || target === 'home') {
+        onNavigateToPage(target);
+      }
     } else {
       onNavigateToSection(target);
     }
@@ -48,6 +50,7 @@ const Header: React.FC<{
     { name: 'Advantage', href: '#advantage', type: 'section' as const },
     { name: 'Delegation', href: '#delegation', type: 'section' as const },
     { name: 'Careers', href: '#careers', type: 'section' as const },
+    { name: 'Blog', href: 'blog', type: 'page' as const },
   ];
   
   const headerClasses = `fixed top-0 w-full z-50 transition-all duration-200`;

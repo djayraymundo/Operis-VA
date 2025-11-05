@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { BLOG_POSTS } from '../constants';
 import BlogPostCard from './BlogPostCard';
 
-const BlogPage: React.FC = () => {
+const BlogPage: React.FC<{ onPostSelect: (id: number) => void; }> = ({ onPostSelect }) => {
   useEffect(() => {
     // This component is rendered based on state, this ensures view starts at the top
     window.scrollTo(0, 0);
@@ -27,7 +27,7 @@ const BlogPage: React.FC = () => {
               className={`transition-all duration-700 ease-out opacity-0 translate-y-10 animate-fade-in-group`}
               style={{ animationDelay: `${index * 100}ms` }}
             >
-              <BlogPostCard post={post} />
+              <BlogPostCard post={post} onPostSelect={onPostSelect} />
             </div>
           ))}
         </div>
