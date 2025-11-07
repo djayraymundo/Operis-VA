@@ -56,7 +56,6 @@ const Footer: React.FC<{
               <h2 className="font-montserrat mb-6 text-sm font-semibold text-gray-200 uppercase">Resources</h2>
               <ul className="text-gray-400 space-y-4 font-raleway">
                 <li><a href="#" onClick={(e) => { e.preventDefault(); onNavigateToPage('blog'); }} className="hover:underline">Blog</a></li>
-                <li><a href="#" className="hover:underline">Case Studies</a></li>
               </ul>
             </div>
             <div>
