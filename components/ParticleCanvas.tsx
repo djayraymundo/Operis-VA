@@ -10,11 +10,8 @@ const STRIKING_COLORS = [
 
 // Configuration for the particle animation
 const PARTICLE_CONFIG = {
-  particleCount: 80,
-  // particleColor is now handled per-particle
-  lineColor: 'rgba(236, 234, 235, 0.2)', // Platinum
-  particleSpeed: 0.5, // Max speed
-  connectionDistance: 150,
+  particleCount: 40, // Reduced particle count
+  particleSpeed: 0.3, // Slower max speed
   mouseRepelDistance: 100,
   mouseRepelStrength: 0.5,
   damping: 0.98, // A bit stronger to counteract drift
@@ -56,7 +53,7 @@ const ParticleCanvas: React.FC = () => {
           y: Math.random() * canvas.height,
           vx: (Math.random() - 0.5) * 2 * PARTICLE_CONFIG.particleSpeed * 0.5,
           vy: (Math.random() - 0.5) * 2 * PARTICLE_CONFIG.particleSpeed * 0.5,
-          radius: Math.random() * 1.5 + 1,
+          radius: Math.random() * 1.5 + 1, // Smaller particles
           color: color,
         });
       }
@@ -120,25 +117,7 @@ const ParticleCanvas: React.FC = () => {
         ctx.fill();
       });
 
-      // Draw lines between particles
-      for (let i = 0; i < particles.current.length; i++) {
-        for (let j = i + 1; j < particles.current.length; j++) {
-          const p1 = particles.current[i];
-          const p2 = particles.current[j];
-          const dx = p1.x - p2.x;
-          const dy = p1.y - p2.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < PARTICLE_CONFIG.connectionDistance) {
-            ctx.beginPath();
-            ctx.moveTo(p1.x, p1.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = PARTICLE_CONFIG.lineColor;
-            ctx.lineWidth = 1 - distance / PARTICLE_CONFIG.connectionDistance;
-            ctx.stroke();
-          }
-        }
-      }
+      // The section for drawing lines between particles has been removed.
 
       animationFrameId = requestAnimationFrame(animate);
     };

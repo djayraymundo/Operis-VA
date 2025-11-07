@@ -40,6 +40,9 @@
               'karaoke-loader': 'fill-bar 2.5s ease-in-out forwards',
               'fire': 'fire-animation 1s ease-in-out infinite',
               'hero-button-glow': 'hero-button-glow-kf 1.5s ease-in-out infinite',
+              'pulse-gentle': 'pulse-gentle 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'spin-globe-slow': 'spin-globe-slow 40s linear infinite',
+              'halo-rotate-pulse': 'halo-rotate-pulse 12s linear infinite',
             },
             keyframes: {
               blob: {
@@ -109,6 +112,28 @@
                 },
                 '50%': {
                   'box-shadow': '0 0 10px #CFE3FE, 0 0 20px #CFE3FE, 0 0 30px #9F8151, 0 0 40px #9F8151',
+                },
+              },
+              'pulse-gentle': {
+                '0%, 100%': { transform: 'scale(1)' },
+                '50%': { transform: 'scale(1.1)' }
+              },
+              'spin-globe-slow': {
+                'from': { transform: 'rotateY(0deg) rotateX(10deg)' },
+                'to': { transform: 'rotateY(360deg) rotateX(10deg)' },
+              },
+              'halo-rotate-pulse': {
+                '0%': {
+                  transform: 'scale(1) rotate(0deg)',
+                  opacity: '0.6',
+                },
+                '50%': {
+                  transform: 'scale(1.15) rotate(180deg)',
+                  opacity: '0.9',
+                },
+                '100%': {
+                  transform: 'scale(1) rotate(360deg)',
+                  opacity: '0.6',
                 },
               },
             },
