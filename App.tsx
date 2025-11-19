@@ -9,13 +9,13 @@ import ProcessSection from './components/ProcessSection';
 import DelegationHubSection from './components/DelegationHubSection';
 import IntegrationsSection from './components/IntegrationsSection';
 import TestimonialsSection from './components/TestimonialsSection';
-import CareersSection from './components/CareersSection';
 import Footer from './components/Footer';
 import Chatbot from './components/Chatbot';
 import Cursor from './components/Cursor';
 import Loader from './components/Loader';
 import BlogPage from './components/BlogPage';
 import BlogPostDetail from './components/BlogPostDetail';
+import CareersPage from './components/CareersPage';
 
 const PALETTES = {
   home: {
@@ -73,7 +73,7 @@ function App() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
   const [activePalette, setActivePalette] = useState(PALETTES.home);
-  const [activeView, setActiveView] = useState<{ page: 'home' | 'blog'; postId: number | null }>({ page: 'home', postId: null });
+  const [activeView, setActiveView] = useState<{ page: 'home' | 'blog' | 'careers'; postId: number | null }>({ page: 'home', postId: null });
 
   const heroRef = useRef<HTMLElement>(null);
   const promoRef = useRef<HTMLElement>(null);
@@ -83,14 +83,13 @@ function App() {
   const integrationsRef = useRef<HTMLElement>(null);
   const delegationRef = useRef<HTMLElement>(null);
   const testimonialsRef = useRef<HTMLElement>(null);
-  const careersRef = useRef<HTMLElement>(null);
 
-  const navigate = (page: 'home' | 'blog', postId: number | null = null) => {
+  const navigate = (page: 'home' | 'blog' | 'careers', postId: number | null = null) => {
     setActiveView({ page, postId });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleNavigateToPage = (page: 'home' | 'blog') => {
+  const handleNavigateToPage = (page: 'home' | 'blog' | 'careers') => {
     if (activeView.page !== page || activeView.postId !== null) {
       navigate(page);
     } else {
@@ -137,6 +136,15 @@ function App() {
     };
   }, []);
 
+  // Effect to handle palette changes for non-home pages
+  useEffect(() => {
+    if (activeView.page === 'careers') {
+      setActivePalette(PALETTES.careers);
+    } else if (activeView.page === 'blog') {
+      setActivePalette(PALETTES.home); // Default for blog
+    }
+  }, [activeView.page]);
+
   useEffect(() => {
     // This effect is for changing blob colors based on scroll position.
     // It should only run when the home page is active.
@@ -171,9 +179,6 @@ function App() {
             case 'testimonials':
               setActivePalette(PALETTES.testimonials);
               break;
-            case 'careers':
-              setActivePalette(PALETTES.careers);
-              break;
             default:
               break;
           }
@@ -189,7 +194,7 @@ function App() {
 
     const sections = [
       heroRef, promoRef, servicesRef, advantageRef, processRef, integrationsRef, 
-      delegationRef, testimonialsRef, careersRef
+      delegationRef, testimonialsRef
     ];
     
     sections.forEach(ref => {
@@ -253,8 +258,9 @@ function App() {
               <IntegrationsSection ref={integrationsRef} />
               <DelegationHubSection ref={delegationRef} />
               <TestimonialsSection ref={testimonialsRef} />
-              <CareersSection ref={careersRef} />
             </>
+          ) : activeView.page === 'careers' ? (
+             <CareersPage />
           ) : activeView.postId ? (
              <BlogPostDetail postId={activeView.postId} onBack={() => navigate('blog')} />
           ) : (

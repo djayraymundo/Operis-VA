@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 
 interface SocialIconProps {
@@ -35,7 +36,7 @@ const socialLinks = [
 ];
 
 const Header: React.FC<{
-  onNavigateToPage: (page: 'home' | 'blog') => void;
+  onNavigateToPage: (page: 'home' | 'blog' | 'careers') => void;
   onNavigateToSection: (selector: string) => void;
 }> = ({ onNavigateToPage, onNavigateToSection }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -67,8 +68,8 @@ const Header: React.FC<{
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, type: 'section' | 'page', target: string) => {
     e.preventDefault();
     if (type === 'page') {
-      if (target === 'blog' || target === 'home') {
-        onNavigateToPage(target);
+      if (target === 'blog' || target === 'home' || target === 'careers') {
+        onNavigateToPage(target as any);
       }
     } else {
       onNavigateToSection(target);
@@ -83,7 +84,7 @@ const Header: React.FC<{
     { name: 'Services', href: '#services', type: 'section' as const },
     { name: 'Advantage', href: '#advantage', type: 'section' as const },
     { name: 'Delegation', href: '#delegation', type: 'section' as const },
-    { name: 'Careers', href: '#careers', type: 'section' as const },
+    { name: 'Careers', href: 'careers', type: 'page' as const },
     { name: 'Blog', href: 'blog', type: 'page' as const },
   ];
   

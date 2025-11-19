@@ -8,7 +8,7 @@ const SocialIcon = ({ href, icon }: { href: string; icon: React.ReactNode }) => 
 );
 
 const Footer: React.FC<{
-  onNavigateToPage: (page: 'home' | 'blog') => void;
+  onNavigateToPage: (page: 'home' | 'blog' | 'careers') => void;
 }> = ({ onNavigateToPage }) => {
   const [isVisible, setIsVisible] = useState(false);
   const footerRef = useRef<HTMLElement>(null);
@@ -56,6 +56,7 @@ const Footer: React.FC<{
               <h2 className="font-montserrat mb-6 text-sm font-semibold text-gray-200 uppercase">Resources</h2>
               <ul className="text-gray-400 space-y-4 font-raleway">
                 <li><a href="#" onClick={(e) => { e.preventDefault(); onNavigateToPage('blog'); }} className="hover:underline">Blog</a></li>
+                <li><a href="#" onClick={(e) => { e.preventDefault(); onNavigateToPage('careers'); }} className="hover:underline">Careers</a></li>
               </ul>
             </div>
             <div>
