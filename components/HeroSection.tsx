@@ -4,19 +4,19 @@ import HireVAModal from './HireVAModal';
 
 const HERO_IMAGES = [
   {
-    src: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    src: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
     alt: "AI technology concept"
   },
   {
-    src: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    src: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
     alt: "Professional working at computer"
   },
   {
-    src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
     alt: "Digital dashboard analytics"
   },
   {
-    src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
     alt: "Business team collaborating"
   },
 ];
@@ -93,6 +93,56 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
 
   const subDelay = delay7 + line3_3.length * typeSpeed + 0.8; // Longer pause before subheadline
 
+  // Function to calculate card styles for the shuffle effect
+  const getCardStyle = (index: number) => {
+    const totalImages = HERO_IMAGES.length;
+    // Calculate relative position in the stack (0 is front, 1 is second, etc.)
+    const offset = (index - currentImageIndex + totalImages) % totalImages;
+
+    // Base transition
+    const transition = 'all 800ms cubic-bezier(0.4, 0, 0.2, 1)';
+
+    if (offset === 0) {
+      // Front Card (Active)
+      return {
+        zIndex: 30,
+        opacity: 1,
+        transform: 'scale(1) translateX(0) translateY(0) rotate(0deg)',
+        filter: 'brightness(1) drop-shadow(0 20px 50px rgba(0,0,0,0.5))',
+        transition
+      };
+    } else if (offset === 1) {
+      // Second Card (Waiting)
+      return {
+        zIndex: 20,
+        opacity: 0.9,
+        transform: 'scale(0.95) translateX(40px) translateY(-10px) rotate(4deg)',
+        filter: 'brightness(0.6) drop-shadow(0 10px 20px rgba(0,0,0,0.3))',
+        transition
+      };
+    } else if (offset === 2) {
+      // Third Card (Deep Stack)
+      return {
+        zIndex: 10,
+        opacity: 0.6,
+        transform: 'scale(0.90) translateX(80px) translateY(-20px) rotate(8deg)',
+        filter: 'brightness(0.4)',
+        transition
+      };
+    } else {
+      // Exiting/Recycling Card (The one that just left the front)
+      return {
+        zIndex: 40, // Briefly on top while exiting
+        opacity: 0,
+        // Mimic flying off to the side
+        transform: 'scale(1.1) translateX(150px) translateY(80px) rotate(15deg)',
+        filter: 'brightness(1)',
+        transition,
+        pointerEvents: 'none'
+      };
+    }
+  };
+
   return (
     <>
       <section ref={ref} id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-12 lg:pt-0 lg:pb-0">
@@ -151,30 +201,35 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
               </div>
             </div>
 
-            {/* Right Column: Hero Graphic / Animated Carousel */}
-            <div className="w-full lg:w-1/2 relative z-10 flex justify-center lg:justify-end">
-               <div className="relative w-full max-w-2xl aspect-[4/3] lg:aspect-square rounded-3xl overflow-hidden shadow-2xl border border-white/10 animate-slide-in-bounce-right transform transition-all hover:scale-[1.02]">
-                  
-                  {/* Images Carousel */}
-                  {HERO_IMAGES.map((img, index) => (
-                    <div 
-                      key={index}
-                      className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === currentImageIndex ? 'opacity-100' : 'opacity-0'}`}
-                    >
-                       <img
-                         src={img.src}
-                         alt={img.alt}
-                         className="w-full h-full object-cover"
-                       />
-                       {/* Subtle gradient overlay to blend image with theme */}
-                       <div className="absolute inset-0 bg-gradient-to-tr from-oxford-blue/30 via-transparent to-transparent"></div>
-                    </div>
-                  ))}
+            {/* Right Column: Animated Card Stack */}
+            <div className="w-full lg:w-1/2 relative z-10 flex items-center justify-center lg:justify-end perspective-1000 mt-12 lg:mt-0">
+               {/* Updated container dimensions for much larger cards on big screens */}
+               <div className="relative w-[280px] h-[380px] sm:w-[340px] sm:h-[460px] md:w-[420px] md:h-[560px] lg:w-[480px] lg:h-[640px] xl:w-[550px] xl:h-[730px] transition-all duration-300">
+                  {HERO_IMAGES.map((img, index) => {
+                    const style = getCardStyle(index);
+                    return (
+                      <div 
+                        key={index}
+                        className="absolute top-0 left-0 w-full h-full rounded-3xl overflow-hidden border border-white/10 bg-oxford-blue"
+                        style={style as React.CSSProperties}
+                      >
+                         <img
+                           src={img.src}
+                           alt={img.alt}
+                           className="w-full h-full object-cover"
+                         />
+                         {/* Gradient Overlay for depth */}
+                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                         
+                         {/* Card Shine Effect */}
+                         <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-transparent opacity-50 pointer-events-none"></div>
+                      </div>
+                    );
+                  })}
                </div>
                
                {/* Decorative blurred blobs behind the image to ground it */}
-               <div className="absolute -top-10 -right-10 w-40 h-40 bg-baby-blue/20 rounded-full filter blur-3xl -z-10"></div>
-               <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-french-bistre/20 rounded-full filter blur-3xl -z-10"></div>
+               <div className="absolute top-1/2 right-0 md:right-10 w-64 h-64 bg-baby-blue/20 rounded-full filter blur-[80px] -z-10 -translate-y-1/2 animate-pulse-gentle"></div>
             </div>
 
           </div>
