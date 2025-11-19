@@ -8,8 +8,8 @@ const ProcessStepCard: React.FC<{ step: ProcessStep; index: number }> = ({ step,
   const isLeaderStep = index === 4;
 
   return (
-    <div className="w-full h-full p-4 md:p-0">
-        <div className={`relative w-full h-full bg-gradient-to-br from-oxford-blue/90 via-[#0a1f4d] to-black/90 backdrop-blur-xl p-8 md:p-12 flex flex-col items-center justify-center rounded-3xl border border-white/10 shadow-2xl transition-all duration-500 text-center overflow-hidden group hover:border-baby-blue/30`}>
+    <div className="w-full h-full flex items-center justify-center p-4 md:p-8">
+        <div className={`relative w-full max-w-3xl aspect-[3/4] md:aspect-[16/9] bg-gradient-to-br from-oxford-blue/90 via-[#0a1f4d]/80 to-oxford-blue/90 backdrop-blur-xl p-8 md:p-10 flex flex-col items-center justify-center rounded-[2rem] border border-white/10 shadow-2xl transition-all duration-500 text-center overflow-hidden group hover:border-baby-blue/30`}>
           
           {/* Background accent */}
           <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
@@ -18,7 +18,7 @@ const ProcessStepCard: React.FC<{ step: ProcessStep; index: number }> = ({ step,
 
           <div className="relative mb-8 flex-shrink-0">
              {/* Icon Container */}
-            <div className={`relative flex items-center justify-center w-32 h-32 md:w-40 md:h-40 bg-oxford-blue/50 rounded-full border border-white/10 group-hover:border-baby-blue/50 transition-colors duration-500 shadow-lg shadow-black/50`}>
+            <div className={`relative flex items-center justify-center w-24 h-24 md:w-32 md:h-32 bg-oxford-blue/50 rounded-full border border-white/10 group-hover:border-baby-blue/50 transition-colors duration-500 shadow-lg shadow-black/50`}>
               {isLeaderStep && (
                   <div className="absolute inset-0 z-0">
                     <div className="w-full h-full rounded-full border border-dashed border-french-bistre/60 animate-spin-globe [animation-duration:20s]"></div>
@@ -28,19 +28,19 @@ const ProcessStepCard: React.FC<{ step: ProcessStep; index: number }> = ({ step,
               {/* Icon Glow */}
               <div className="absolute inset-0 bg-baby-blue/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               
-              {/* Icon with scale transform to increase size without modifying constants */}
-              <div className="relative z-10 text-baby-blue transform scale-110 md:scale-125 transition-transform duration-500 group-hover:scale-[1.4] group-hover:text-white">
+              {/* Icon */}
+              <div className="relative z-10 text-baby-blue transform scale-90 md:scale-110 transition-transform duration-500 group-hover:scale-125 group-hover:text-white">
                 {step.icon}
               </div>
             </div>
-            <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-oxford-blue px-4 py-1 rounded-full border border-white/10 text-xs font-mono text-gray-400 tracking-widest uppercase">
+            <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-oxford-blue px-3 py-1 rounded-full border border-white/10 text-[10px] md:text-xs font-mono text-gray-400 tracking-widest uppercase shadow-md z-20">
                 Step 0{index + 1}
             </div>
           </div>
           
-          <div className="flex flex-col items-center max-w-2xl">
-            <h3 className="font-playfair text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">{step.title}</h3>
-            <p className="font-sans text-gray-300 text-lg md:text-xl leading-relaxed font-light">{step.description}</p>
+          <div className="flex flex-col items-center max-w-xl z-10">
+            <h3 className="font-playfair text-2xl md:text-4xl font-bold text-white mb-4 tracking-tight leading-tight">{step.title}</h3>
+            <p className="font-sans text-gray-300 text-base md:text-lg leading-relaxed font-light">{step.description}</p>
           </div>
           
         </div>
@@ -69,6 +69,7 @@ const ProcessSection = forwardRef<HTMLElement>((props, ref) => {
         const rect = sectionEl.getBoundingClientRect();
         
         // Determine progress based on position of the container relative to viewport
+        // We want the cards to switch as the user scrolls through the tall container
         const offsetTop = -rect.top;
         const scrollHeight = rect.height - window.innerHeight;
         
@@ -78,8 +79,7 @@ const ProcessSection = forwardRef<HTMLElement>((props, ref) => {
         }
 
         const cardCount = PROCESS_STEPS.length;
-        // Map progress to card index with a small buffer for the last card
-        const newActiveIndex = Math.min(cardCount - 1, Math.floor(progress * (cardCount + 0.5)));
+        const newActiveIndex = Math.min(cardCount - 1, Math.floor(progress * (cardCount + 0.2)));
         
         if (newActiveIndex !== activeCardIndex) {
              setActiveCardIndex(newActiveIndex);
@@ -98,12 +98,12 @@ const ProcessSection = forwardRef<HTMLElement>((props, ref) => {
   const getCardStyle = (index: number): React.CSSProperties => {
     const isPast = index < activeCardIndex;
     const isActive = index === activeCardIndex;
-    // const isFuture = index > activeCardIndex;
     
     let transform = '';
     let opacity = 0;
     let filter = 'none';
-    const zIndex = index;
+    const zIndex = 10 + index; // Ensure proper stacking order
+    const pointerEvents = isActive ? 'auto' : 'none';
 
     if (isActive) {
         transform = 'translate3d(0, 0, 0) scale(1)';
@@ -111,15 +111,17 @@ const ProcessSection = forwardRef<HTMLElement>((props, ref) => {
         filter = 'blur(0px)';
     } else if (isPast) {
         const distance = activeCardIndex - index;
-        // Stack them slightly visible behind the main card with a blur
-        const translateY = -20 * distance; // move up 20px per step
-        const scale = 1 - (distance * 0.05); // scale down 5% per step
-        transform = `translate3d(0, ${translateY}px, -${distance * 50}px) scale(${scale})`;
-        opacity = Math.max(0, 1 - (distance * 0.3)); // fade out
-        filter = `blur(${distance * 4}px) brightness(${1 - distance * 0.1})`;
+        // Cards stack upwards and backwards
+        const translateY = -30 * distance; // Move up 30px per step
+        const scale = 1 - (distance * 0.08); // Scale down 8% per step
+        transform = `translate3d(0, ${translateY}px, -${distance * 100}px) scale(${scale})`;
+        opacity = Math.max(0, 1 - (distance * 0.4)); // Fade out
+        filter = `blur(${distance * 4}px) brightness(${1 - distance * 0.2})`;
     } else { // Future
-        transform = 'translate3d(0, 120vh, 0) scale(0.9)';
+        // Cards enter from the bottom
+        transform = 'translate3d(0, 100%, 0) scale(0.9)';
         opacity = 0;
+        filter = 'blur(10px)';
     }
 
     return {
@@ -127,12 +129,16 @@ const ProcessSection = forwardRef<HTMLElement>((props, ref) => {
       opacity,
       zIndex,
       filter,
-      transition: 'all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)', // Smooth easing
+      pointerEvents,
+      transition: 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)', // Sophisticated easing
       position: 'absolute',
       width: '100%',
       height: '100%',
       top: 0,
       left: 0,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
     };
   };
 
@@ -147,26 +153,29 @@ const ProcessSection = forwardRef<HTMLElement>((props, ref) => {
   };
 
   return (
-    <div ref={handleSectionRef} id="process" className="relative w-full bg-black" style={{ height: '400vh' }}>
+    <div ref={handleSectionRef} id="process" className="relative w-full" style={{ height: '350vh' }}>
       <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden">
         
-        {/* Background Ambience */}
+        {/* Background Ambience - Removed bg-black, relying on global background or subtle local gradients */}
         <div className="absolute inset-0 pointer-events-none">
-             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] bg-oxford-blue/20 rounded-full filter blur-[100px] opacity-50"></div>
+             {/* A subtle local glow to ensure text readability if global bg is busy */}
+             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] h-[90vw] max-w-[800px] max-h-[800px] bg-oxford-blue/30 rounded-full filter blur-[120px] opacity-60"></div>
         </div>
 
-        <div className="relative z-10 w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col h-full py-8 sm:py-12">
+        <div className="relative z-10 w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col h-full py-12 sm:py-16">
           
           {/* Header Section */}
-          <div className={`text-center mb-4 md:mb-8 transition-all duration-500 ${activeCardIndex > 0 ? 'opacity-50 scale-95' : 'opacity-100 scale-100'}`}>
-             <h2 className="font-playfair text-4xl md:text-6xl font-bold text-white mb-2">
-               From Vision to <span className="text-french-bistre italic">Victory</span>
+          <div className={`text-center mb-8 md:mb-12 transition-all duration-700 ease-out ${activeCardIndex > 0 ? 'opacity-0 -translate-y-10 pointer-events-none' : 'opacity-100 translate-y-0'}`} style={{ position: activeCardIndex > 0 ? 'absolute' : 'relative', width: '100%', zIndex: 20 }}>
+             <h2 className="font-playfair text-4xl md:text-6xl font-bold text-white mb-3">
+               From Vision to <span className="text-[#9F8151]">Victory</span>
              </h2>
-             <p className="text-gray-400 text-sm md:text-base font-raleway tracking-widest uppercase">Your Journey to Automation</p>
+             <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+                A streamlined journey to effortless scaling.
+             </p>
           </div>
 
           {/* Cards Container */}
-          <div className="relative w-full max-w-4xl mx-auto flex-grow max-h-[500px] md:max-h-[600px] [perspective:1000px]">
+          <div className="relative w-full mx-auto flex-grow perspective-[1000px]">
             {PROCESS_STEPS.map((step, index) => (
               <div key={index} style={getCardStyle(index)} className="will-change-transform">
                 <ProcessStepCard step={step} index={index} />
@@ -175,11 +184,17 @@ const ProcessSection = forwardRef<HTMLElement>((props, ref) => {
           </div>
           
           {/* Progress Indicators */}
-           <div className="absolute right-8 top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-4">
+           <div className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-3 z-30">
               {PROCESS_STEPS.map((_, i) => (
-                  <div 
+                  <button
                     key={i} 
-                    className={`w-2 h-2 rounded-full transition-all duration-300 ${i === activeCardIndex ? 'bg-baby-blue h-8' : 'bg-gray-700'}`}
+                    onClick={() => {
+                       // Optional: clicking dots could scroll to that section, 
+                       // but scrolling logic with sticky position is complex without a library.
+                       // For now just visual.
+                    }}
+                    className={`w-2 rounded-full transition-all duration-500 ${i === activeCardIndex ? 'bg-baby-blue h-8 opacity-100' : 'bg-gray-600 h-2 opacity-50 hover:opacity-80'}`}
+                    aria-label={`Go to step ${i + 1}`}
                   />
               ))}
            </div>

@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useRef, forwardRef, useCallback } from 'react';
 import ApplyModal from './ApplyModal';
 
@@ -27,10 +28,41 @@ const RecognitionIcon: React.FC = () => (
     </svg>
 );
 
+// --- New Icons for Candidate Profile ---
+
+const TechIcon: React.FC = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+  </svg>
+);
+
+const ProactiveIcon: React.FC = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+     <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+  </svg>
+);
+
+const CommIcon: React.FC = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+  </svg>
+);
+
+const DetailIcon: React.FC = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+  </svg>
+);
+
+const AdaptIcon: React.FC = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+  </svg>
+);
+
 const CareersSection = forwardRef<HTMLElement>((props, ref) => {
     const [isVisible, setIsVisible] = useState(false);
     const sectionRef = useRef<HTMLDivElement>(null);
-    const [hoveredTrait, setHoveredTrait] = useState<number | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     const openModal = useCallback(() => {
@@ -74,11 +106,11 @@ const CareersSection = forwardRef<HTMLElement>((props, ref) => {
     ];
 
     const whatWeLookForItems = [
-        { title: 'Tech-Savvy', description: "Proficient with modern digital tools, from project management software to AI-powered platforms. You love learning new tech." },
-        { title: 'Proactive & Resourceful', description: "You don't wait for instructions. You anticipate needs, solve problems independently, and take initiative." },
-        { title: 'Excellent Communicator', description: "Clear, concise, and professional communication is your strength. You can build rapport and collaborate effectively." },
-        { title: 'Detail-Oriented', description: "You have a keen eye for accuracy and quality. Nothing gets past you, from typos to inconsistencies in a report." },
-        { title: 'Adaptable & Resilient', description: "You thrive in a fast-paced environment, embrace change, and view challenges as opportunities for growth." }
+        { icon: <TechIcon />, title: 'Tech-Savvy', description: "Proficient with modern digital tools, from project management software to AI-powered platforms. You love learning new tech." },
+        { icon: <ProactiveIcon />, title: 'Proactive & Resourceful', description: "You don't wait for instructions. You anticipate needs, solve problems independently, and take initiative." },
+        { icon: <CommIcon />, title: 'Excellent Communicator', description: "Clear, concise, and professional communication is your strength. You can build rapport and collaborate effectively." },
+        { icon: <DetailIcon />, title: 'Detail-Oriented', description: "You have a keen eye for accuracy and quality. Nothing gets past you, from typos to inconsistencies in a report." },
+        { icon: <AdaptIcon />, title: 'Adaptable & Resilient', description: "You thrive in a fast-paced environment, embrace change, and view challenges as opportunities for growth." }
     ];
 
     return (
@@ -119,64 +151,28 @@ const CareersSection = forwardRef<HTMLElement>((props, ref) => {
                     </div>
                         
                     </div>  
-                    {/* What We Look For */}
+                    
+                    {/* What We Look For - Refined Layout */}
                     <div className="mt-24">
-                        <h3 className={`font-montserrat text-3xl font-bold text-white mb-12 text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '400ms' }}>
+                        <h3 className={`font-montserrat text-3xl font-bold text-white mb-16 text-center transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '400ms' }}>
                             Our Ideal Candidate Profile
                         </h3>
-                        <div
-                            className={`max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[100px_1fr] lg:grid-cols-[150px_1fr] gap-8 items-start transition-all duration-1000 ease-out ${isVisible ? 'opacity-100' : 'opacity-0'}`}
+                        <div 
+                            className={`flex flex-wrap justify-center gap-6 max-w-6xl mx-auto transition-all duration-1000 ease-out ${isVisible ? 'opacity-100' : 'opacity-0'}`}
                             style={{ transitionDelay: '500ms' }}
                         >
-                            {/* Animation Column */}
-                            <div className="relative h-full hidden md:flex flex-col items-center justify-between self-stretch pt-8 pb-8">
-                                 {/* Connecting Line - Starts and ends exactly at the center of the first and last dots */}
-                                <div className="absolute top-11 left-1/2 -translate-x-1/2 w-0.5 h-[calc(100%-5.5rem)] bg-baby-blue/20" />
-                                
-                                {/* Animated Fill Line - Same exact positioning as the background line */}
+                            {whatWeLookForItems.map((item, index) => (
                                 <div 
-                                    className="absolute top-11 left-1/2 -translate-x-1/2 w-0.5 bg-french-bistre transition-all duration-300 ease-out"
-                                    style={{ 
-                                        height: hoveredTrait !== null 
-                                            ? `calc(${(hoveredTrait / (whatWeLookForItems.length - 1))} * (100% - 5.5rem))` 
-                                            : '0%',
-                                    }}
-                                />
-
-                                {whatWeLookForItems.map((_, index) => {
-                                    const isActive = hoveredTrait !== null && index <= hoveredTrait;
-                                    const isFire = hoveredTrait === whatWeLookForItems.length - 1 && index === whatWeLookForItems.length - 1;
-                                    
-                                    return (
-                                        <div 
-                                            key={index}
-                                            className={`relative z-10 w-6 h-6 rounded-full border-2 transition-all duration-300 ease-in-out
-                                                ${isActive ? 'bg-french-bistre border-french-bistre scale-125' : 'bg-oxford-blue border-baby-blue/30'}
-                                                ${isFire ? 'animate-fire' : ''}
-                                            `}
-                                        />
-                                    );
-                                })}
-                            </div>
-                            
-                            {/* Text Box Column */}
-                            <div
-                                className={`w-full bg-oxford-blue/50 backdrop-blur-sm p-8 md:p-12 rounded-2xl border border-baby-blue/20 transition-all duration-300 hover:border-baby-blue/50 hover:shadow-2xl hover:shadow-baby-blue/10`}
-                            >
-                                <div className="space-y-8">
-                                    {whatWeLookForItems.map((item, index) => (
-                                        <div
-                                            key={index}
-                                            onMouseEnter={() => setHoveredTrait(index)}
-                                            onMouseLeave={() => setHoveredTrait(null)}
-                                            className="p-4 rounded-lg transition-colors duration-300 cursor-default -m-4 hover:bg-baby-blue/10"
-                                        >
-                                            <h4 className="font-montserrat text-xl font-bold text-white mb-2">{item.title}</h4>
-                                            <p className="text-gray-400 text-base">{item.description}</p>
-                                        </div>
-                                    ))}
+                                    key={index}
+                                    className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] group bg-oxford-blue/30 backdrop-blur-md p-8 rounded-2xl border border-white/5 hover:border-baby-blue/30 transition-all duration-500 hover:bg-oxford-blue/50 hover:-translate-y-2 hover:shadow-xl hover:shadow-black/20 flex flex-col items-start text-left"
+                                >
+                                    <div className="w-12 h-12 rounded-xl bg-french-bistre/10 border border-french-bistre/20 flex items-center justify-center mb-6 text-baby-blue group-hover:text-white group-hover:bg-french-bistre group-hover:border-french-bistre transition-all duration-300 shadow-inner">
+                                        {item.icon}
+                                    </div>
+                                    <h4 className="font-playfair text-xl font-bold text-white mb-3 group-hover:text-baby-blue transition-colors">{item.title}</h4>
+                                    <p className="text-gray-400 text-sm leading-relaxed">{item.description}</p>
                                 </div>
-                            </div>
+                            ))}
                         </div>
                     </div>
                 </div>
