@@ -58,7 +58,7 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % HERO_IMAGES.length);
-    }, 7000); // Change image every 7 seconds (Slowed down from 4s)
+    }, 7000); // Change image every 7 seconds
     return () => clearInterval(interval);
   }, []);
 
@@ -108,7 +108,7 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
         zIndex: 30,
         opacity: 1,
         transform: 'scale(1) translateX(0) translateY(0) rotate(0deg)',
-        filter: 'brightness(1) drop-shadow(0 20px 50px rgba(0,0,0,0.5))',
+        filter: 'brightness(1)',
         transition
       };
     } else if (offset === 1) {
@@ -117,7 +117,7 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
         zIndex: 20,
         opacity: 0.9,
         transform: 'scale(0.95) translateX(40px) translateY(-10px) rotate(4deg)',
-        filter: 'brightness(0.6) drop-shadow(0 10px 20px rgba(0,0,0,0.3))',
+        filter: 'brightness(0.6)',
         transition
       };
     } else if (offset === 2) {
@@ -210,7 +210,7 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
                     return (
                       <div 
                         key={index}
-                        className="absolute top-0 left-0 w-full h-full rounded-3xl overflow-hidden border border-white/10 bg-oxford-blue"
+                        className="absolute top-0 left-0 w-full h-full rounded-3xl overflow-hidden bg-oxford-blue"
                         style={style as React.CSSProperties}
                       >
                          <img
