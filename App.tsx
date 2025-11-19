@@ -14,7 +14,6 @@ import Footer from './components/Footer';
 import Chatbot from './components/Chatbot';
 import Cursor from './components/Cursor';
 import Loader from './components/Loader';
-import ParticleCanvas from './components/ParticleCanvas';
 import BlogPage from './components/BlogPage';
 import BlogPostDetail from './components/BlogPostDetail';
 
@@ -216,7 +215,7 @@ function App() {
       {/* Background Animations */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_20%_80%,rgba(7,24,57,0.6),transparent)]"></div>
-        <ParticleCanvas />
+        
         <div className={`absolute -top-[10rem] -left-[25rem] w-[50rem] h-[50rem] ${activePalette.blob1} rounded-full filter blur-3xl opacity-30 mix-blend-lighten transition-colors duration-1000 ease-in-out`}></div>
         <div className={`absolute top-[25vh] -right-[20rem] w-[60rem] h-[60rem] ${activePalette.blob2} rounded-full filter blur-3xl opacity-20 mix-blend-lighten transition-colors duration-1000 ease-in-out`}></div>
         <div className={`absolute bottom-[5rem] -left-[15rem] w-[45rem] h-[45rem] ${activePalette.blob3} rounded-full filter blur-3xl opacity-30 mix-blend-lighten transition-colors duration-1000 ease-in-out`}></div>

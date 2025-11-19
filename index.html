@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
   <head>
@@ -8,6 +9,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=Raleway:wght@400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+      /* Explicit keyframes to ensure availability */
+      @keyframes typing-reveal {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+    </style>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -43,6 +51,7 @@
               'pulse-gentle': 'pulse-gentle 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
               'spin-globe-slow': 'spin-globe-slow 40s linear infinite',
               'halo-rotate-pulse': 'halo-rotate-pulse 12s linear infinite',
+              'slide-in-bounce-right': 'slide-in-bounce-right 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards',
             },
             keyframes: {
               blob: {
@@ -135,6 +144,12 @@
                   transform: 'scale(1) rotate(360deg)',
                   opacity: '0.6',
                 },
+              },
+              'slide-in-bounce-right': {
+                '0%': { transform: 'translateX(100%)', opacity: '0' },
+                '60%': { transform: 'translateX(-15%)', opacity: '1' },
+                '80%': { transform: 'translateX(5%)' },
+                '100%': { transform: 'translateX(0)' },
               },
             },
           }

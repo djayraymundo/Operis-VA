@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from 'react';
 
-const SocialIcon = ({ href, icon }: { href: string; icon: React.ReactNode }) => (
+interface SocialIconProps {
+  href: string;
+  icon: React.ReactNode;
+}
+
+const SocialIcon: React.FC<SocialIconProps> = ({ href, icon }) => (
   <a href={href} target="_blank" rel="noopener noreferrer" className="text-gray-200 hover:text-baby-blue transition-all duration-200 hover:scale-110">
     {icon}
   </a>
