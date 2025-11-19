@@ -31,7 +31,7 @@ const AnimatedText = ({ text, className = "", delay = 0, speed = 0.05 }: { text:
           style={{
             opacity: 0,
             animationName: 'typing-reveal',
-            animationDuration: '0.05s',
+            animationDuration: '0.10s',
             animationFillMode: 'forwards',
             animationDelay: `${delay + index * speed}s`,
           }}
@@ -58,7 +58,7 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % HERO_IMAGES.length);
-    }, 4000); // Change image every 4 seconds
+    }, 7000); // Change image every 7 seconds (Slowed down from 4s)
     return () => clearInterval(interval);
   }, []);
 
