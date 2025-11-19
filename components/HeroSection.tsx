@@ -102,16 +102,6 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
             backgroundSize: '20px 20px',
         }}></div>
         
-        {/* Main Halo - updated with theme colors and rotation */}
-        <div className="absolute inset-0 z-0 flex items-center justify-center overflow-hidden [perspective:1000px]">
-          <div 
-            className="absolute w-[75vmin] h-[75vmin] rounded-full animate-halo-rotate-pulse filter blur-3xl"
-            style={{
-              background: 'conic-gradient(from 0deg at 50% 50%, rgba(7, 24, 57, 0.4) 0%, rgba(159, 129, 81, 0.5) 30%, rgba(207, 227, 254, 0.4) 60%, rgba(7, 24, 57, 0.4) 100%)'
-            }}
-          ></div>
-        </div>
-
         {/* Additional Gradient "Bits" for Atmosphere */}
         <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-baby-blue/10 rounded-full filter blur-3xl opacity-50 animate-blob [animation-delay:-2s] pointer-events-none"></div>
         <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-french-bistre/10 rounded-full filter blur-3xl opacity-40 animate-blob [animation-delay:-4s] pointer-events-none"></div>

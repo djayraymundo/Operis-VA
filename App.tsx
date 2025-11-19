@@ -235,6 +235,16 @@ function App() {
         <main>
           {activeView.page === 'home' ? (
             <>
+              {/* Global Hero Halo - Positioned here to flow through Hero and Promo sections */}
+              <div className="absolute top-0 left-0 w-full h-[150vh] overflow-visible z-0 pointer-events-none flex justify-center">
+                 <div 
+                   className="sticky top-[50vh] w-[100vmin] h-[100vmin] -translate-y-1/2 rounded-full animate-halo-rotate-pulse filter blur-[80px] opacity-80"
+                   style={{
+                     background: 'conic-gradient(from 0deg at 50% 50%, rgba(7, 24, 57, 0.5) 0%, rgba(159, 129, 81, 0.6) 30%, rgba(207, 227, 254, 0.5) 60%, rgba(7, 24, 57, 0.5) 100%)'
+                   }}
+                 ></div>
+              </div>
+
               <HeroSection ref={heroRef} />
               <PromoSection ref={promoRef} />
               <ServicesSection ref={servicesRef} />
