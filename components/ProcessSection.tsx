@@ -169,9 +169,6 @@ const ProcessSection = forwardRef<HTMLElement>((props, ref) => {
              <h2 className="font-playfair text-4xl md:text-6xl font-bold text-white mb-3">
                From Vision to <span className="text-[#9F8151]">Victory</span>
              </h2>
-             <p className="text-gray-300 text-lg max-w-2xl mx-auto">
-                A streamlined journey to effortless scaling.
-             </p>
           </div>
 
           {/* Cards Container */}
