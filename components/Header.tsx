@@ -1,4 +1,6 @@
 
+
+
 import React, { useState, useEffect } from 'react';
 
 interface SocialIconProps {
@@ -82,8 +84,9 @@ const Header: React.FC<{
 
   const navLinks = [
     { name: 'Services', href: '#services', type: 'section' as const },
-    { name: 'Advantage', href: '#advantage', type: 'section' as const },
+    // Advantage link removed as requested
     { name: 'Delegation', href: '#delegation', type: 'section' as const },
+    { name: 'Pricing', href: '#pricing', type: 'section' as const },
     { name: 'Careers', href: 'careers', type: 'page' as const },
     { name: 'Blog', href: 'blog', type: 'page' as const },
   ];

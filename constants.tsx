@@ -1,8 +1,9 @@
 
 
+
 import React from 'react';
 // Fix: Add ProcessStep and BlogPost to the type import to support the new constants.
-import type { Service, Testimonial, FAQ, ProcessStep, BlogPost } from './types';
+import type { Service, Testimonial, FAQ, ProcessStep, BlogPost, PricingPlan } from './types';
 
 // Helper Icon Components for Services
 function SocialMediaIcon() {
@@ -377,5 +378,45 @@ export const BLOG_POSTS: BlogPost[] = [
     authorImageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=48&h=48&q=80',
     date: 'June 12, 2024',
     category: 'Virtual Assistants',
+  }
+];
+
+export const PRICING_PLANS: PricingPlan[] = [
+  {
+    name: "Essential Support",
+    description: "Perfect for busy entrepreneurs needing to offload daily administrative chaos.",
+    features: [
+      "Dedicated Virtual Assistant",
+      "Email & Calendar Management",
+      "Data Entry & Internet Research",
+      "Travel & Itinerary Planning",
+      "Basic Customer Support",
+      "Weekly Progress Reports"
+    ]
+  },
+  {
+    name: "Growth Partner",
+    description: "Designed for growing businesses requiring specialized support and content management.",
+    features: [
+      "Includes Essential Support Features",
+      "Social Media Management",
+      "Basic Graphic Design (Canva)",
+      "CRM & Lead Management",
+      "Newsletter & Email Marketing",
+      "Bi-Weekly Strategy Calls"
+    ],
+    isPopular: true
+  },
+  {
+    name: "Ultimate Scale",
+    description: "Comprehensive support with specialized skills for businesses ready to dominate.",
+    features: [
+      "Includes Growth Partner Features",
+      "Advanced AI & Automation Setup",
+      "Video Editing & Multimedia",
+      "Project Management",
+      "Website Updates & Maintenance",
+      "Priority Support & Success Manager"
+    ]
   }
 ];

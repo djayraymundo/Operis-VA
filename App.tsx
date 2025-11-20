@@ -1,4 +1,6 @@
 
+
+
 import React, { useState, useEffect, useRef } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
@@ -9,6 +11,7 @@ import ProcessSection from './components/ProcessSection';
 import DelegationHubSection from './components/DelegationHubSection';
 import IntegrationsSection from './components/IntegrationsSection';
 import TestimonialsSection from './components/TestimonialsSection';
+import PricingSection from './components/PricingSection';
 import Footer from './components/Footer';
 import Chatbot from './components/Chatbot';
 import Cursor from './components/Cursor';
@@ -60,6 +63,12 @@ const PALETTES = {
     blob3: 'bg-platinum/20',
     blob4: 'bg-french-bistre/15',
   },
+  pricing: {
+    blob1: 'bg-baby-blue/20',
+    blob2: 'bg-french-bistre/15',
+    blob3: 'bg-platinum/15',
+    blob4: 'bg-baby-blue/10',
+  },
   careers: {
     blob1: 'bg-platinum/25',
     blob2: 'bg-french-bistre/20',
@@ -83,6 +92,7 @@ function App() {
   const integrationsRef = useRef<HTMLElement>(null);
   const delegationRef = useRef<HTMLElement>(null);
   const testimonialsRef = useRef<HTMLElement>(null);
+  const pricingRef = useRef<HTMLElement>(null);
 
   const navigate = (page: 'home' | 'blog' | 'careers', postId: number | null = null) => {
     setActiveView({ page, postId });
@@ -179,6 +189,9 @@ function App() {
             case 'testimonials':
               setActivePalette(PALETTES.testimonials);
               break;
+             case 'pricing':
+              setActivePalette(PALETTES.pricing);
+              break;
             default:
               break;
           }
@@ -194,7 +207,7 @@ function App() {
 
     const sections = [
       heroRef, promoRef, servicesRef, advantageRef, processRef, integrationsRef, 
-      delegationRef, testimonialsRef
+      delegationRef, testimonialsRef, pricingRef
     ];
     
     sections.forEach(ref => {
@@ -258,6 +271,7 @@ function App() {
               <IntegrationsSection ref={integrationsRef} />
               <DelegationHubSection ref={delegationRef} />
               <TestimonialsSection ref={testimonialsRef} />
+              <PricingSection ref={pricingRef} />
             </>
           ) : activeView.page === 'careers' ? (
              <CareersPage />

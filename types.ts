@@ -1,3 +1,4 @@
+
 // Fix: Import React types to make React.ReactElement available.
 import type React from 'react';
 
@@ -32,6 +33,13 @@ export interface ProcessStep {
   icon: React.ReactElement;
   title: string;
   description: string;
+}
+
+export interface PricingPlan {
+  name: string;
+  description: string;
+  features: string[];
+  isPopular?: boolean;
 }
 
 export interface KnowledgeEntry {
