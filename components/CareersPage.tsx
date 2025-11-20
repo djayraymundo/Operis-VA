@@ -222,9 +222,9 @@ const CareersPage: React.FC = () => {
                       </div>
                   </div>
 
-                
+                </div>
           </section>
-    
+          <ApplyModal isOpen={isModalOpen} onClose={closeModal} />
       </>
   );
 };

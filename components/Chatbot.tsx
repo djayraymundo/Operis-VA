@@ -45,8 +45,7 @@ const Chatbot: React.FC = () => {
     try {
       const botResponse = await getBotResponse(trimmedMessage);
       setMessages(prev => [...prev, { sender: 'bot', text: botResponse }]);
-    } catch (error)
-      {
+    } catch (error) {
       console.error("Error getting bot response:", error);
       setMessages(prev => [...prev, { sender: 'bot', text: "Sorry, I'm having trouble connecting. Please try again later." }]);
     } finally {

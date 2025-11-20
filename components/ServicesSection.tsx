@@ -12,7 +12,7 @@ const ServiceCard: React.FC<{ service: Service }> = ({ service }) => (
       <div className="mb-6 transition-transform duration-300 ease-in-out group-hover:-translate-y-1.5 flex-shrink-0">
           {service.icon}
       </div>
-      <h3 className="font-montserrat text-2xl font-bold text-white mb-4">{service.title}</h3>
+      <h3 className="font-montserrat text-2xl font-bold text-white mb-4 min-h-[4rem] flex items-center">{service.title}</h3>
       <p className="text-gray-400 leading-relaxed flex-grow">{service.description}</p>
     </div>
   </div>

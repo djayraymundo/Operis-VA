@@ -82,7 +82,6 @@ const Header: React.FC<{
 
   const navLinks = [
     { name: 'Services', href: '#services', type: 'section' as const },
-    // Advantage link removed as requested
     { name: 'Delegation', href: '#delegation', type: 'section' as const },
     { name: 'Pricing', href: '#pricing', type: 'section' as const },
     { name: 'Careers', href: 'careers', type: 'page' as const },
@@ -199,4 +198,4 @@ const Header: React.FC<{
   );
 };
 
-export default Header;
+export default React.memo(Header);
