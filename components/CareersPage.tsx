@@ -24,7 +24,7 @@ const CommunityIcon: React.FC = () => (
 
 const RecognitionIcon: React.FC = () => (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-baby-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 013.138-3.138z" />
     </svg>
 );
 
@@ -162,12 +162,12 @@ const CareersPage: React.FC = () => {
                       {expertiseAreas.map((area, index) => (
                         <div 
                           key={index}
-                          className="bg-oxford-blue/30 backdrop-blur-sm p-6 rounded-xl border border-baby-blue/10 hover:border-baby-blue/30 transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
+                          className="bg-oxford-blue/30 backdrop-blur-sm p-6 rounded-xl border border-baby-blue/10 hover:border-baby-blue/30 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 h-full flex flex-col"
                         >
-                          <h3 className="font-playfair text-xl font-bold text-baby-blue mb-4 min-h-[3rem] flex items-center">
+                          <h3 className="font-playfair text-xl font-bold text-baby-blue mb-4 min-h-[3.5rem] flex items-center">
                             {area.title}
                           </h3>
-                          <ul className="space-y-3">
+                          <ul className="space-y-3 flex-grow">
                             {area.skills.map((skill, skillIndex) => (
                               <li key={skillIndex} className="flex items-start text-gray-300 text-sm">
                                 <svg className="w-4 h-4 text-french-bistre mt-0.5 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
