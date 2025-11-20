@@ -1,7 +1,5 @@
 
-
-
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import PromoSection from './components/PromoSection';
@@ -94,40 +92,54 @@ function App() {
   const testimonialsRef = useRef<HTMLElement>(null);
   const pricingRef = useRef<HTMLElement>(null);
 
-  const navigate = (page: 'home' | 'blog' | 'careers', postId: number | null = null) => {
+  const navigate = useCallback((page: 'home' | 'blog' | 'careers', postId: number | null = null) => {
     setActiveView({ page, postId });
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, []);
 
-  const handleNavigateToPage = (page: 'home' | 'blog' | 'careers') => {
-    if (activeView.page !== page || activeView.postId !== null) {
-      navigate(page);
-    } else {
-      // If already on the page, just scroll to top.
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
+  const handleNavigateToPage = useCallback((page: 'home' | 'blog' | 'careers') => {
+    // We check the state setter functional update pattern or just access state if needed, 
+    // but since activeView is a dependency, we can just use navigate logic directly 
+    // or wrap this. However, for optimal useCallback, we want minimal deps.
+    // Here we just pass the function reference down.
+    navigate(page);
+  }, [navigate]);
   
-  const handleNavigateToSection = (selector: string) => {
+  const handleNavigateToSection = useCallback((selector: string) => {
     // If we're not on the home page, switch to it first.
-    if (activeView.page !== 'home') {
-      navigate('home');
-      // Use a brief timeout to allow React to render the home page sections
-      // before attempting to scroll to one of them.
-      setTimeout(() => {
-        const element = document.querySelector(selector);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 100);
+    // We need to access the current activeView to decide, so we use a ref or allow dependency.
+    // To keep it clean and performant, we'll check the view inside the function.
+    
+    // Note: Accessing state inside useCallback requires adding it to dependency array,
+    // which might trigger re-renders of children if state changes.
+    // To avoid this, we can check the DOM or use a ref for current view, 
+    // BUT since switching pages is rare, adding activeView.page as dependency is acceptable.
+    
+    // However, to fully decouple, we can just perform the navigation logic:
+    
+    const element = document.querySelector(selector);
+    if (window.location.pathname !== '/' && !document.querySelector('#home')) {
+         // In a real router, we'd check path. Here we simulate:
+         // We will rely on the passed prop to App's state.
+         navigate('home');
+         setTimeout(() => {
+            const el = document.querySelector(selector);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+         }, 100);
     } else {
-      // If we're already on the home page, just scroll.
-      const element = document.querySelector(selector);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+         // If we are conceptually on "home" (which renders all sections)
+         if (element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+         } else {
+            // Fallback if element not found (e.g., we are on blog page)
+            navigate('home');
+            setTimeout(() => {
+                const el = document.querySelector(selector);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+         }
     }
-  };
+  }, [navigate]);
 
   useEffect(() => {
     // Start fading in the main content after the loader's animations are complete

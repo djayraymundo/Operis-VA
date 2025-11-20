@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { BLOG_POSTS } from '../constants';
 import type { BlogPost } from '../types';
@@ -60,7 +61,14 @@ const BlogPostDetail: React.FC<{ postId: number; onBack: () => void }> = ({ post
               <p className="text-base font-semibold text-french-bistre mb-4 uppercase tracking-wider">{post.category}</p>
               <h1 className="font-playfair text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">{post.title}</h1>
               <div className="flex items-center justify-center text-gray-400">
-                <img src={post.authorImageUrl} alt={post.author} className="w-12 h-12 rounded-full object-cover mr-4 border-2 border-oxford-blue/50" />
+                <img 
+                  src={post.authorImageUrl} 
+                  alt={post.author} 
+                  className="w-12 h-12 rounded-full object-cover mr-4 border-2 border-oxford-blue/50" 
+                  loading="lazy"
+                  width="48"
+                  height="48"
+                />
                 <div>
                   <p className="font-semibold text-white">{post.author}</p>
                   <p className="text-sm">{post.date}</p>
@@ -68,7 +76,13 @@ const BlogPostDetail: React.FC<{ postId: number; onBack: () => void }> = ({ post
               </div>
             </header>
 
-            <img src={post.imageUrl} alt={post.title} className="w-full h-64 md:h-96 object-cover rounded-2xl mb-12 shadow-lg border border-baby-blue/20" />
+            <img 
+              src={post.imageUrl} 
+              alt={post.title} 
+              className="w-full h-64 md:h-96 object-cover rounded-2xl mb-12 shadow-lg border border-baby-blue/20" 
+              loading="lazy"
+              decoding="async"
+            />
 
             <div className="max-w-none text-gray-300">
               {renderContent(post.content)}

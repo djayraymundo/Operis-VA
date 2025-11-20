@@ -1,6 +1,4 @@
 
-
-
 import React, { useState, useEffect } from 'react';
 
 interface SocialIconProps {
@@ -117,7 +115,13 @@ const Header: React.FC<{
             tabIndex={isScrolled ? -1 : 0}
             aria-label="Operis Home"
           >
-            <img src="https://github.com/djayraymundo/opeislogos/blob/cbf020b5027de58fa4cc6a952a85e3e61dd4aca2/2White.png?raw=true" alt="Operis Logo" className="h-9" />
+            <img 
+              src="https://github.com/djayraymundo/opeislogos/blob/cbf020b5027de58fa4cc6a952a85e3e61dd4aca2/2White.png?raw=true" 
+              alt="Operis Logo" 
+              className="h-9 w-auto"
+              width="36"
+              height="36"
+            />
             <h1 className="font-playfair text-3xl text-gray-50">
               OPERIS
             </h1>

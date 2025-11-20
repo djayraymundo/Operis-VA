@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useRef, forwardRef } from 'react';
 
 // Custom hook for counting animation
@@ -132,6 +133,9 @@ const DelegationHubSection = forwardRef<HTMLElement>((props, ref) => {
                                     src={logo.src} 
                                     alt={logo.name} 
                                     className="h-8 w-auto filter grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+                                    loading="lazy"
+                                    width="100"
+                                    height="32"
                                 />
                             </div>
                         ))}

@@ -1,5 +1,4 @@
 
-
 import React, { useState, useEffect, useRef, forwardRef } from 'react';
 
 // Fix: Define a type for our icon objects to ensure type consistency.
@@ -120,6 +119,8 @@ const IntegrationsSection = forwardRef<HTMLElement>((props, ref) => {
                          src={icon.src} 
                          alt={`${icon.name} logo`} 
                          className={`w-full h-full object-contain ${icon.isSvg ? 'invert' : ''}`} 
+                         loading="lazy"
+                         decoding="async"
                        />
                    </div>
                 </div>
@@ -137,6 +138,8 @@ const IntegrationsSection = forwardRef<HTMLElement>((props, ref) => {
                          src={icon.src} 
                          alt={`${icon.name} logo`} 
                          className={`w-full h-full object-contain ${icon.isSvg ? 'invert' : ''}`} 
+                         loading="lazy"
+                         decoding="async"
                        />
                    </div>
                 </div>

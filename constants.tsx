@@ -1,6 +1,4 @@
 
-
-
 import React from 'react';
 // Fix: Add ProcessStep and BlogPost to the type import to support the new constants.
 import type { Service, Testimonial, FAQ, ProcessStep, BlogPost, PricingPlan } from './types';
@@ -211,7 +209,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Jane Doe',
     title: 'CEO',
     company: 'Innovate Inc.',
-    profilePic: <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=64&h=64&q=80" alt="Profile picture of Jane Doe" className="w-16 h-16 rounded-full object-cover" />,
+    profilePic: <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=64&h=64&q=80" alt="Profile picture of Jane Doe" className="w-16 h-16 rounded-full object-cover" loading="lazy" width="64" height="64" />,
     // Fix: Updated component usage to pass the SVG via the 'icon' prop.
     companyLogo: (
       <CompanyLogo icon={
@@ -226,7 +224,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Aegean Ral Aquino',
     title: 'Manager',
     company: 'Synergy Solutions',
-    profilePic: <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=64&h=64&q=80" alt="Profile picture of Aegean Ral Aquino" className="w-16 h-16 rounded-full object-cover" />,
+    profilePic: <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=64&h=64&q=80" alt="Profile picture of Aegean Ral Aquino" className="w-16 h-16 rounded-full object-cover" loading="lazy" width="64" height="64" />,
     companyLogo: (
       <CompanyLogo icon={
         <svg className="w-10 h-10 text-platinum" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -241,7 +239,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'John Smith',
     title: 'CTO',
     company: 'DataDriven Co.',
-    profilePic: <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=64&h=64&q=80" alt="Profile picture of John Smith" className="w-16 h-16 rounded-full object-cover" />,
+    profilePic: <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=64&h=64&q=80" alt="Profile picture of John Smith" className="w-16 h-16 rounded-full object-cover" loading="lazy" width="64" height="64" />,
     // Fix: Updated component usage to pass the SVG via the 'icon' prop.
     companyLogo: (
       <CompanyLogo icon={
@@ -258,7 +256,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Emily White',
     title: 'Head of Customer Support',
     company: 'SupportFirst',
-    profilePic: <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=64&h=64&q=80" alt="Profile picture of Emily White" className="w-16 h-16 rounded-full object-cover" />,
+    profilePic: <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=64&h=64&q=80" alt="Profile picture of Emily White" className="w-16 h-16 rounded-full object-cover" loading="lazy" width="64" height="64" />,
     // Fix: Updated component usage to pass the SVG via the 'icon' prop.
     companyLogo: (
       <CompanyLogo icon={
@@ -273,7 +271,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Michael Brown',
     title: 'COO',
     company: 'ScaleUp Solutions',
-    profilePic: <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=64&h=64&q=80" alt="Profile picture of Michael Brown" className="w-16 h-16 rounded-full object-cover" />,
+    profilePic: <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=64&h=64&q=80" alt="Profile picture of Michael Brown" className="w-16 h-16 rounded-full object-cover" loading="lazy" width="64" height="64" />,
     // Fix: Updated component usage to pass the SVG via the 'icon' prop.
     companyLogo: (
       <CompanyLogo icon={

@@ -217,6 +217,8 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
                            src={img.src}
                            alt={img.alt}
                            className="w-full h-full object-cover"
+                           loading="eager"
+                           decoding="async"
                          />
                          {/* Gradient Overlay for depth */}
                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
