@@ -1,11 +1,13 @@
 
+
 import React, { useState, useEffect, useRef, forwardRef } from 'react';
 import { PROCESS_STEPS } from '../constants';
 import type { ProcessStep } from '../types';
 
 
 const ProcessStepCard: React.FC<{ step: ProcessStep; index: number }> = ({ step, index }) => {
-  const isLeaderStep = index === 4;
+  // Special styling for the final "Success" step to make it pop
+  const isFinalStep = index === PROCESS_STEPS.length - 1;
 
   return (
     <div className="w-full h-full flex items-center justify-center p-4 md:p-8">
@@ -19,7 +21,7 @@ const ProcessStepCard: React.FC<{ step: ProcessStep; index: number }> = ({ step,
           <div className="relative mb-8 flex-shrink-0">
              {/* Icon Container */}
             <div className={`relative flex items-center justify-center w-24 h-24 md:w-32 md:h-32 bg-oxford-blue/50 rounded-full border border-white/10 group-hover:border-baby-blue/50 transition-colors duration-500 shadow-lg shadow-black/50`}>
-              {isLeaderStep && (
+              {isFinalStep && (
                   <div className="absolute inset-0 z-0">
                     <div className="w-full h-full rounded-full border border-dashed border-french-bistre/60 animate-spin-globe [animation-duration:20s]"></div>
                     <div className="absolute inset-3 w-[calc(100%-1.5rem)] h-[calc(100%-1.5rem)] rounded-full border border-dotted border-baby-blue/40 animate-spin-globe [animation-direction:reverse] [animation-duration:15s]"></div>
@@ -153,7 +155,8 @@ const ProcessSection = forwardRef<HTMLElement>((props, ref) => {
   };
 
   return (
-    <div ref={handleSectionRef} id="process" className="relative w-full" style={{ height: '350vh' }}>
+    // Increased height to 450vh to accommodate 6 steps comfortably
+    <div ref={handleSectionRef} id="process" className="relative w-full" style={{ height: '450vh' }}>
       <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden">
         
         {/* Background Ambience - Removed bg-black, relying on global background or subtle local gradients */}
@@ -167,7 +170,7 @@ const ProcessSection = forwardRef<HTMLElement>((props, ref) => {
           {/* Header Section */}
           <div className={`text-center mb-8 md:mb-12 transition-all duration-700 ease-out ${activeCardIndex > 0 ? 'opacity-0 -translate-y-10 pointer-events-none' : 'opacity-100 translate-y-0'}`} style={{ position: activeCardIndex > 0 ? 'absolute' : 'relative', width: '100%', zIndex: 20 }}>
              <h2 className="font-playfair text-4xl md:text-6xl font-bold text-white mb-3">
-               From Vision to <span className="text-[#9F8151]">Victory</span>
+               Your Journey to <span className="text-[#9F8151]">Freedom</span>
              </h2>
           </div>
 
@@ -186,9 +189,7 @@ const ProcessSection = forwardRef<HTMLElement>((props, ref) => {
                   <button
                     key={i} 
                     onClick={() => {
-                       // Optional: clicking dots could scroll to that section, 
-                       // but scrolling logic with sticky position is complex without a library.
-                       // For now just visual.
+                       // Optional: visual indicator only
                     }}
                     className={`w-2 rounded-full transition-all duration-500 ${i === activeCardIndex ? 'bg-baby-blue h-8 opacity-100' : 'bg-gray-600 h-2 opacity-50 hover:opacity-80'}`}
                     aria-label={`Go to step ${i + 1}`}

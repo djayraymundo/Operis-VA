@@ -70,74 +70,88 @@ function NoCodeIcon() {
   );
 }
 
-// Fix: Add icon components for process steps to be used in PROCESS_STEPS constant.
-// Helper Icon Components for Process Steps
-function SubscribeIcon() {
+// --- New Process Icons ---
+
+function DiscoveryIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
     </svg>
   );
 }
 
-function RequestIcon() {
+function OnboardingIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
     </svg>
   );
 }
 
-function BuildIcon() {
+function ContractIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-14L4 7m0 10l8 4m0-14v10" />
+       <path strokeLinecap="round" strokeLinejoin="round" d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+       <path strokeLinecap="round" strokeLinejoin="round" d="M8.5 11a4 4 0 100-8 4 4 0 000 8z" />
+       <path strokeLinecap="round" strokeLinejoin="round" d="M20 8v6M23 11h-6" />
     </svg>
   );
 }
 
-function TestIcon() {
+function MatchingIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
     </svg>
   );
 }
 
-function LeaderIcon() {
+function KickoffIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
     </svg>
   );
 }
 
-// Fix: Add PROCESS_STEPS constant to resolve import error in ProcessSection.tsx.
+function SuccessIcon() {
+  return (
+     <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+    </svg>
+  );
+}
+
 export const PROCESS_STEPS: ProcessStep[] = [
   {
-    icon: <SubscribeIcon />,
-    title: 'Subscribe to a Plan',
-    description: "Choose a plan that fits your business needs and get ready to delegate. Our onboarding is quick and seamless."
+    icon: <DiscoveryIcon />,
+    title: 'Discovery Call',
+    description: "We dive deep into your business goals, pain points, and operational challenges to understand exactly what you need to scale."
   },
   {
-    icon: <RequestIcon />,
-    title: 'Submit Unlimited Requests',
-    description: "Once subscribed, you can submit as many tasks as you need. Our system is designed for flexibility and scale."
+    icon: <OnboardingIcon />,
+    title: 'Onboarding Form',
+    description: "You share the details—tools you use, time zone preferences, and specific skills required—so we can pinpoint your perfect match."
   },
   {
-    icon: <BuildIcon />,
-    title: 'We Build Your Solution',
-    description: "Your dedicated VA gets to work, implementing workflows, automating processes, and managing your tasks with precision."
+    icon: <ContractIcon />,
+    title: 'Contract + Invoice',
+    description: "Simple, transparent agreements with no hidden fees. We handle the paperwork quickly so we can focus on the work."
   },
   {
-    icon: <TestIcon />,
-    title: 'We Test & Optimize',
-    description: "We continuously test and refine the solutions we build, ensuring they are efficient, effective, and perfectly aligned with your goals."
+    icon: <MatchingIcon />,
+    title: 'VA Matching',
+    description: "Our AI-enhanced recruitment system identifies and screens the ideal candidate for your specific needs within 24-48 hours."
   },
   {
-    icon: <LeaderIcon />,
-    title: 'Become an Industry Leader',
-    description: "With your operations streamlined and automated, you're free to focus on high-level strategy and lead your industry."
+    icon: <KickoffIcon />,
+    title: 'Kickoff Call',
+    description: "Meet your new dedicated VA. We facilitate the introduction, set expectations, and establish communication protocols for a smooth start."
+  },
+  {
+    icon: <SuccessIcon />,
+    title: 'Weekly Success Call',
+    description: "We don't just set it and forget it. We provide ongoing monitoring, optimization, and support to ensure long-term success."
   }
 ];
 
