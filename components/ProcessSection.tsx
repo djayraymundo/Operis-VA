@@ -170,8 +170,11 @@ const ProcessSection = forwardRef<HTMLElement>((props, ref) => {
           {/* Header Section */}
           <div className={`text-center mb-8 md:mb-12 transition-all duration-700 ease-out ${activeCardIndex > 0 ? 'opacity-0 -translate-y-10 pointer-events-none' : 'opacity-100 translate-y-0'}`} style={{ position: activeCardIndex > 0 ? 'absolute' : 'relative', width: '100%', zIndex: 20 }}>
              <h2 className="font-playfair text-4xl md:text-6xl font-bold text-white mb-3">
-               Your Journey to <span className="text-[#9F8151]">Freedom</span>
+               The <span className="text-[#9F8151]">Operis System</span>
              </h2>
+             <p className="text-gray-400 text-lg md:text-xl font-light mt-2 max-w-2xl mx-auto">
+               What happens after you pay. A simple 4-step model to scale your operations.
+             </p>
           </div>
 
           {/* Cards Container */}

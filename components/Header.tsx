@@ -36,7 +36,7 @@ const socialLinks = [
 ];
 
 const Header: React.FC<{
-  onNavigateToPage: (page: 'home' | 'blog' | 'careers') => void;
+  onNavigateToPage: (page: 'home' | 'blog' | 'careers' | 'faq') => void;
   onNavigateToSection: (selector: string) => void;
 }> = ({ onNavigateToPage, onNavigateToSection }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -68,7 +68,7 @@ const Header: React.FC<{
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, type: 'section' | 'page', target: string) => {
     e.preventDefault();
     if (type === 'page') {
-      if (target === 'blog' || target === 'home' || target === 'careers') {
+      if (target === 'blog' || target === 'home' || target === 'careers' || target === 'faq') {
         onNavigateToPage(target as any);
       }
     } else {
@@ -81,11 +81,11 @@ const Header: React.FC<{
   };
 
   const navLinks = [
-    { name: 'Services', href: '#services', type: 'section' as const },
-    { name: 'Delegation', href: '#delegation', type: 'section' as const },
+    { name: 'The Edge', href: '#difference', type: 'section' as const },
     { name: 'Pricing', href: '#pricing', type: 'section' as const },
     { name: 'Careers', href: 'careers', type: 'page' as const },
     { name: 'Blog', href: 'blog', type: 'page' as const },
+    { name: 'FAQ', href: 'faq', type: 'page' as const },
   ];
   
   const headerClasses = `fixed top-0 w-full z-50 transition-all duration-200`;

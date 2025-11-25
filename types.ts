@@ -40,6 +40,7 @@ export interface PricingPlan {
   description: string;
   features: string[];
   isPopular?: boolean;
+  cta?: string;
 }
 
 export interface KnowledgeEntry {

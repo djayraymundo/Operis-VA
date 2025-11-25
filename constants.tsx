@@ -69,7 +69,7 @@ function NoCodeIcon() {
   );
 }
 
-// --- New Process Icons ---
+// --- Process Icons ---
 
 function DiscoveryIcon() {
   return (
@@ -79,25 +79,15 @@ function DiscoveryIcon() {
   );
 }
 
-function OnboardingIcon() {
+function SystemsCheckIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+       <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
     </svg>
   );
 }
 
-function ContractIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-       <path strokeLinecap="round" strokeLinejoin="round" d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-       <path strokeLinecap="round" strokeLinejoin="round" d="M8.5 11a4 4 0 100-8 4 4 0 000 8z" />
-       <path strokeLinecap="round" strokeLinejoin="round" d="M20 8v6M23 11h-6" />
-    </svg>
-  );
-}
-
-function MatchingIcon() {
+function MatchingOnboardingIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -105,19 +95,11 @@ function MatchingIcon() {
   );
 }
 
-function KickoffIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-    </svg>
-  );
-}
-
-function SuccessIcon() {
+function StrategyIcon() {
   return (
      <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-    </svg>
+       <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+     </svg>
   );
 }
 
@@ -125,32 +107,22 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     icon: <DiscoveryIcon />,
     title: 'Discovery Call',
-    description: "We dive deep into your business goals, pain points, and operational challenges to understand exactly what you need to scale."
+    description: "We clarify your goals, pain points, and the specific role you need to fill to ensure a perfect strategic alignment."
   },
   {
-    icon: <OnboardingIcon />,
-    title: 'Onboarding Form',
-    description: "You share the details—tools you use, time zone preferences, and specific skills required—so we can pinpoint your perfect match."
+    icon: <SystemsCheckIcon />,
+    title: 'Needs Assessment + Systems Check',
+    description: "We audit your current tools and workflows (SOPs), identifying automation opportunities to prepare your business for seamless delegation."
   },
   {
-    icon: <ContractIcon />,
-    title: 'Contract + Invoice',
-    description: "Simple, transparent agreements with no hidden fees. We handle the paperwork quickly so we can focus on the work."
+    icon: <MatchingOnboardingIcon />,
+    title: 'VA Matching + Onboarding',
+    description: "We select the top 1% talent for your needs and handle the contracts, setup, and initial training so they are ready to perform."
   },
   {
-    icon: <MatchingIcon />,
-    title: 'VA Matching',
-    description: "Our AI-enhanced recruitment system identifies and screens the ideal candidate for your specific needs within 24-48 hours."
-  },
-  {
-    icon: <KickoffIcon />,
-    title: 'Kickoff Call',
-    description: "Meet your new dedicated VA. We facilitate the introduction, set expectations, and establish communication protocols for a smooth start."
-  },
-  {
-    icon: <SuccessIcon />,
-    title: 'Weekly Success Call',
-    description: "We don't just set it and forget it. We provide ongoing monitoring, optimization, and support to ensure long-term success."
+    icon: <StrategyIcon />,
+    title: 'Weekly Reporting + Monthly Strategy Alignment',
+    description: "Receive consistent progress updates and join monthly strategy calls to optimize performance and scale your operations."
   }
 ];
 
@@ -307,6 +279,26 @@ export const FAQS: FAQ[] = [
   {
     question: "What if I’ve never hired or worked with a VA before?",
     answer: "No worries! Our team guides you through the entire process—from hiring to delegation. We even include guides and checklists inside the Delegation Hub to make onboarding easy."
+  },
+  {
+     question: "What exactly is a Virtual Assistant?",
+     answer: "A Virtual Assistant (VA) is a remote professional who provides administrative, technical, or creative assistance. At Operis, our VAs are tech-savvy experts who integrate into your workflow to handle tasks like email management, scheduling, social media, and more, allowing you to focus on growing your business."
+  },
+  {
+      question: "What specific tasks can I delegate to an Operis VA?",
+      answer: "You can delegate a wide range of tasks including inbox and calendar management, data entry, social media content creation and scheduling, research, customer support, and basic bookkeeping. We also have specialized VAs for higher-level operations, marketing leadership, and automation setups."
+  },
+  {
+      question: "What is Operis's mission?",
+      answer: "Our mission is to empower businesses by providing top-tier virtual assistant services that enhance productivity, streamline operations, and foster professional growth. We aim to help you work less and earn more by scaling your business with efficient, AI-powered talent."
+  },
+  {
+      question: "Do you offer specific services like Social Media or Website creation?",
+      answer: "Yes! Beyond general admin, we offer specialized services including Social Media Content management, Website & Course Creation, Marketing & Branding strategy, Property Management, Video Editing, and high-level Operations Manager or Fractional CMO support."
+  },
+  {
+      question: "How does the process work?",
+      answer: "It's simple: 1. You book a discovery call. 2. We identify your needs and match you with a VA (usually within 7-10 days). 3. We handle the contracts and onboarding. 4. You start delegating! We also provide ongoing support and weekly success calls to ensure everything runs smoothly."
   }
 ];
 
@@ -337,84 +329,70 @@ export const BLOG_POSTS: BlogPost[] = [
     id: 3,
     title: 'Is Your Business Ready for a Fractional CMO?',
     excerpt: "Explore the benefits of hiring a high-level marketing expert on a part-time basis. We'll cover the signs your business is ready and the ROI you can expect.",
-    content: "As a business owner, you're constantly juggling roles. But when it comes to marketing, there's a point where DIY strategies and random acts of marketing are no longer enough to drive sustainable growth. You need high-level strategy, but you may not be ready for the six-figure salary of a full-time Chief Marketing Officer (CMO). Enter the Fractional CMO.\n\nA Fractional CMO is a seasoned marketing executive who works with your business on a part-time, 'fractional' basis. They provide the same strategic leadership, team management, and data-driven insights as a full-time CMO, but at a fraction of the cost. So, how do you know if you're ready to make the leap?\n\nSigns You're Ready for a Fractional CMO:\n1. You've Hit a Growth Plateau: Your revenue has stagnated, and the marketing tactics that used to work are no longer delivering results. You're stuck and need an expert to identify new growth levers.\n\n2. Your Marketing Lacks a Cohesive Strategy: You're active on social media, sending emails, and maybe running some ads, but there's no overarching strategy connecting these efforts. Your marketing feels disjointed and reactive rather than proactive.\n\n3. You Don't Know Your Numbers: You're spending money on marketing but can't confidently say what your Customer Acquisition Cost (CAC), Lifetime Value (LTV), or channel-specific ROI is. A Fractional CMO lives and breathes these metrics.\n\n4. Your Team Needs Leadership: You might have a marketing coordinator or a few specialists, but they lack the senior leadership to guide their efforts, prioritize initiatives, and develop their skills.\n\n5. You're the Marketing Bottleneck: As the founder, you're still the one trying to approve every ad, write every email, and post on social media. Your time is better spent on vision and product, but you can't let go without a trusted leader in place.\n\nThe ROI of a Fractional CMO:\nThe return on investment comes in many forms. They bring a strategic framework to your marketing, ensuring every dollar spent is aligned with your business goals. They install processes and analytics, giving you clear visibility into what's working. They mentor your existing team, leveling up your in-house capabilities. Most importantly, they free you from the marketing weeds, allowing you to be the visionary CEO your company needs. If any of the signs above resonate with you, it might be time to explore how a Fractional CMO can ignite your next stage of growth.",
-    imageUrl: 'https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?q=80&w=1000&auto=format&fit=crop',
-    author: 'Emily White',
-    authorImageUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=48&h=48&q=80',
-    date: 'July 1, 2024',
-    category: 'Marketing Strategy',
-  },
-   {
-    id: 4,
-    title: 'Building Your First Online Course: A Step-by-Step Guide',
-    excerpt: 'Turn your expertise into a revenue stream. This guide covers everything from platform selection and curriculum design to marketing your finished course.',
-    content: "Creating an online course is a powerful way to monetize your expertise, build a community, and create a scalable revenue stream. But the process can feel daunting. Where do you even start? This step-by-step guide will demystify the process and set you on the path to success.\n\nStep 1: Validate Your Idea. Before you build anything, make sure there's a demand for your course topic. Talk to your audience. Run a poll on social media. Survey your email list. Ask them what they're struggling with. A successful course solves a specific, painful problem for a specific group of people. Your goal is to find the intersection of what you're an expert in and what people are willing to pay to learn.\n\nStep 2: Outline Your Curriculum. Once your idea is validated, map out the learning journey. Start with the end result: what transformation will your students have achieved by the end of the course? Work backward from there. Break down the journey into logical modules, and then break down each module into individual lessons. A good curriculum takes students from A to Z in a clear, organized, and digestible way. Keep lessons short and focused on a single concept.\n\nStep 3: Choose Your Platform. There are many platforms to host your course, each with its own pros and cons. All-in-one platforms like Kajabi or Teachable are user-friendly and handle everything from video hosting to payment processing. Alternatively, you can use a WordPress plugin like LearnDash for more control and lower fees, though it requires more technical setup. Choose the platform that best fits your technical comfort level and budget.\n\nStep 4: Create Your Content. This is the core of the work. For each lesson, you'll need to create the content. This usually involves recording and editing videos (using tools like Loom, Camtasia, or Descript), creating worksheets or PDFs, and writing lesson descriptions. Focus on high-quality audio and clear, engaging visuals. You don't need a Hollywood studio; a good microphone and simple screen-recording software are often enough to get started.\n\nStep 5: Price and Launch Your Course. Research what similar courses are charging. Consider the value and transformation you're providing. When it's time to launch, build excitement! Host a webinar, run a pre-sale to your email list with a special discount, and share behind-the-scenes content on social media. A well-executed launch can make or break your course's success.\n\nBuilding an online course is a marathon, not a sprint. But by following a structured process and focusing on delivering real value to your students, you can create a valuable asset that generates income and impact for years to come.",
-    imageUrl: 'https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1000&auto=format&fit=crop',
+    content: "As a business owner, you're constantly juggling roles. But when it comes to marketing, there's a point where DIY strategies and random acts of marketing are no longer enough to drive sustainable growth. You need high-level strategy, but you may not be ready for the six-figure salary of a full-time Chief Marketing Officer (CMO). Enter the Fractional CMO.\n\nA Fractional CMO is a seasoned marketing executive who works with your business on a part-time, 'fractional' basis. They provide the same strategic leadership, team management, and data-driven insights as a full-time CMO, but at a fraction of the cost. So, how do you know if you're ready to make the leap?\n\nSigns You're Ready for a Fractional CMO:\n- You have a marketing team (or freelancers) but no clear leader.\n- Your marketing efforts feel disjointed and reactive rather than strategic.\n- You're not sure which channels are driving ROI.\n- You need high-level strategy to launch a new product or enter a new market.\n- You want to scale but don't have the budget for a full-time executive.\n\nThe ROI of a Fractional CMO:\nBy hiring a Fractional CMO, you get immediate access to senior-level expertise without the overhead. They can quickly audit your current efforts, identify gaps, and implement a data-driven strategy that aligns with your business goals. They can also mentor your existing team, set up proper tracking and reporting, and ensure your marketing dollars are being spent efficiently.\n\nAt Operis VA Hub, our Fractional CMOs are vetted experts with a proven track record of driving growth. If you're ready to take your marketing to the next level, it might be time to bring in a strategic partner who can guide the ship.",
+    imageUrl: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=1000&auto=format&fit=crop',
     author: 'Michael Brown',
     authorImageUrl: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=48&h=48&q=80',
-    date: 'June 25, 2024',
-    category: 'Digital Products',
-  },
-  {
-    id: 5,
-    title: 'Zapier vs. n8n: Which Automation Platform is Right for You?',
-    excerpt: 'A deep dive into two of the most popular automation tools. We compare features, pricing, and use cases to help you make an informed decision for your business.',
-    content: "In the world of business automation, two names frequently come up: Zapier and n8n. Both are powerful tools that connect your apps and automate workflows, but they cater to slightly different needs and philosophies. Let's break down the key differences to help you choose the right one for your business.\n\nZapier: The King of Simplicity and Connectivity\nZapier is the undisputed market leader, and for good reason. Its biggest strengths are its ease of use and the sheer number of apps it supports (over 5,000). With its intuitive, linear 'trigger-and-action' interface, almost anyone can build a 'Zap' in minutes without writing a single line of code. \n\nWho is Zapier for? \n- Beginners and non-technical users.\n- Businesses that need to connect with a wide variety of niche or mainstream apps.\n- Teams who prioritize speed of implementation over complex logic.\n\nPricing: Zapier operates on a task-based subscription model. The more tasks you automate, the higher the monthly fee. This can become expensive for high-volume workflows.\n\n---\n\nn8n: The Powerhouse of Flexibility and Control\nn8n (pronounced 'n-eight-n') is an open-source, 'fair-code' alternative that offers significantly more power and flexibility. Its visual, node-based canvas allows you to build complex, multi-path workflows with branching logic, merging, and error handling that are difficult or impossible in Zapier. You can also host n8n on your own servers, giving you complete data control and privacy.\n\nWho is n8n for?\n- Users with some technical aptitude (though it's still low-code).\n- Businesses that need complex, multi-step automations.\n- Companies with high-volume workflows looking for a more cost-effective solution.\n- Anyone who needs to process and transform data as part of their automation.\n\nPricing: n8n offers a generous free self-hosted option. Their cloud plans are also generally more affordable than Zapier's for a similar volume of tasks, making it a highly cost-effective choice for scaling companies.\n\n---\n\nThe Verdict:\nChoose Zapier if your priority is a massive app library and getting simple automations up and running as quickly as possible, and you're less sensitive to price.\n\nChoose n8n if you need to build more complex, powerful workflows, want more control over your data, and are looking for a more scalable and cost-effective solution in the long run. \n\nAt Operis, we are experts in both. We often start clients with Zapier for quick wins and then migrate them to n8n as their automation needs become more sophisticated. The best tool is the one that solves your problem, and sometimes, the answer is using both!",
-    imageUrl: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1000&auto=format&fit=crop',
-    author: 'Jane Doe',
-    authorImageUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=48&h=48&q=80',
-    date: 'June 18, 2024',
-    category: 'AI & Automation',
-  },
-  {
-    id: 6,
-    title: 'Beyond the Inbox: Unlocking the Full Potential of Your VA',
-    excerpt: "Your Virtual Assistant can do more than just manage emails. Discover how to leverage their skills for project management, content creation, and strategic planning.",
-    content: "When many entrepreneurs first hire a Virtual Assistant, their primary goal is simple: achieve 'Inbox Zero' and get their chaotic calendar under control. While these are fantastic starting points, limiting your VA to purely administrative tasks means you're leaving a massive amount of value on the table. A truly great VA can evolve into a strategic partner who actively contributes to the growth of your business. Here's how to unlock their full potential.\n\n1. Project & Operations Management: Your VA has a unique, ground-level view of your business operations. Leverage that! Train them to manage projects using tools like Asana, Trello, or ClickUp. They can be responsible for tracking deadlines, following up with team members, and ensuring deliverables are on schedule. This elevates them from a task-doer to a process-owner, freeing up your mental bandwidth significantly.\n\n2. Content Creation & Repurposing: Is your VA a strong writer? Put those skills to use. They can transform your raw ideas or a video you recorded into a blog post, a series of social media updates, or an email newsletter. This content repurposing is an incredibly efficient way to maximize the reach of your core message without creating everything from scratch yourself.\n\n3. Customer Service & Community Management: Your VA can be the friendly front line of your business. They can handle initial customer support inquiries, manage your social media comments and DMs, and help build a thriving community around your brand. This ensures your customers feel heard and supported, which is crucial for retention and loyalty.\n\n4. Research & Reporting: Before your next big decision, have your VA do the legwork. They can research competitors, compile industry data, or create weekly reports on your key business metrics (KPIs). Having this information pre-digested and presented clearly allows you to make faster, more informed strategic decisions.\n\n5. Gatekeeping & Prioritization: Empower your VA to be a proactive gatekeeper. Give them the authority to decline meetings that don't align with your priorities, filter emails so you only see what's truly important, and manage your time to ensure you're always working on your most valuable tasks. A great VA doesn't just manage your calendar; they protect your focus.\n\nTo make this transition, you need to invest in your VA. Provide them with training, give them clear authority, and include them in strategic conversations. When you stop seeing your VA as just an administrative assistant and start viewing them as a key team member, their potential—and your business's potential—becomes limitless.",
-    imageUrl: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1000&auto=format&fit=crop',
-    author: 'Aegean Ral Aquino',
-    authorImageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=48&h=48&q=80',
-    date: 'June 12, 2024',
-    category: 'Virtual Assistants',
+    date: 'June 28, 2024',
+    category: 'Business Strategy',
   }
 ];
 
 export const PRICING_PLANS: PricingPlan[] = [
   {
-    name: "Essential Support",
-    description: "Perfect for busy entrepreneurs needing to offload daily administrative chaos.",
+    name: 'Starter',
+    description: 'Perfect for busy entrepreneurs needing help with daily admin tasks.',
     features: [
-      "Dedicated Virtual Assistant",
-      "Email & Calendar Management",
-      "Data Entry & Internet Research",
-      "Travel & Itinerary Planning",
-      "Basic Customer Support",
-      "Weekly Progress Reports"
-    ]
-  },
-  {
-    name: "Growth Partner",
-    description: "Designed for growing businesses requiring specialized support and content management.",
-    features: [
-      "Includes Essential Support Features",
-      "Social Media Management",
-      "Basic Graphic Design (Canva)",
-      "CRM & Lead Management",
-      "Newsletter & Email Marketing",
-      "Bi-Weekly Strategy Calls"
+      '20 Hours / Month',
+      'Dedicated Virtual Assistant',
+      'Email & Calendar Management',
+      'Data Entry & Research',
+      'Weekly Status Reports',
+      'No Long-Term Contracts'
     ],
-    isPopular: true
+    cta: 'Get Started'
   },
   {
-    name: "Ultimate Scale",
-    description: "Comprehensive support with specialized skills for businesses ready to dominate.",
+    name: 'Growth',
+    description: 'Designed for growing businesses ready to scale operations.',
     features: [
-      "Includes Growth Partner Features",
-      "Advanced AI & Automation Setup",
-      "Video Editing & Multimedia",
-      "Project Management",
-      "Website Updates & Maintenance",
-      "Priority Support & Success Manager"
-    ]
+      '40 Hours / Month',
+      'Dedicated Virtual Assistant',
+      'Social Media Management',
+      'Basic Content Creation',
+      'Customer Support (Email/Chat)',
+      'Bi-Weekly Strategy Calls',
+      'Priority Support'
+    ],
+    isPopular: true,
+    cta: 'Start Growing'
+  },
+  {
+    name: 'Pro',
+    description: 'Full-time support for established teams and executives.',
+    features: [
+      '80 Hours / Month',
+      'Dedicated Pro Virtual Assistant',
+      'Project Management',
+      'Advanced Automation Setup',
+      'CRM Management',
+      'Weekly Strategy Calls',
+      'Slack/Teams Integration'
+    ],
+    cta: 'Go Pro'
+  },
+  {
+    name: 'Enterprise',
+    description: 'Custom solutions for large organizations with complex needs.',
+    features: [
+      'Custom Hours & Team Size',
+      'Dedicated Team Lead / OBM',
+      'Specialized Roles (Video, Web, etc.)',
+      'Full Tech Stack Audit & Setup',
+      '24/7 Coverage Options',
+      'Daily Reporting & KPIs',
+      'White-Glove Onboarding'
+    ],
+    cta: 'Contact Sales'
   }
 ];

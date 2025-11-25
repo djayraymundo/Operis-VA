@@ -3,20 +3,19 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import PromoSection from './components/PromoSection';
-import ServicesSection from './components/ServicesSection';
-import OperisAdvantageSection from './components/OperisAdvantageSection';
+import OperisDifferenceSection from './components/OperisDifferenceSection';
 import ProcessSection from './components/ProcessSection';
 import DelegationHubSection from './components/DelegationHubSection';
 import IntegrationsSection from './components/IntegrationsSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import PricingSection from './components/PricingSection';
 import Footer from './components/Footer';
-import Chatbot from './components/Chatbot';
 import Cursor from './components/Cursor';
 import Loader from './components/Loader';
 import BlogPage from './components/BlogPage';
 import BlogPostDetail from './components/BlogPostDetail';
 import CareersPage from './components/CareersPage';
+import FAQPage from './components/FAQPage';
 
 const PALETTES = {
   home: {
@@ -25,17 +24,11 @@ const PALETTES = {
     blob3: 'bg-platinum/10',
     blob4: 'bg-baby-blue/15',
   },
-  services: {
+  difference: {
     blob1: 'bg-baby-blue/20',
-    blob2: 'bg-platinum/15',
-    blob3: 'bg-french-bistre/10',
-    blob4: 'bg-baby-blue/15',
-  },
-  advantage: {
-    blob1: 'bg-french-bistre/15',
-    blob2: 'bg-platinum/15',
-    blob3: 'bg-baby-blue/10',
-    blob4: 'bg-french-bistre/10',
+    blob2: 'bg-french-bistre/20',
+    blob3: 'bg-oxford-blue/30',
+    blob4: 'bg-platinum/10',
   },
   process: {
     blob1: 'bg-platinum/20',
@@ -73,6 +66,12 @@ const PALETTES = {
     blob3: 'bg-baby-blue/15',
     blob4: 'bg-platinum/20',
   },
+  faq: {
+    blob1: 'bg-baby-blue/20',
+    blob2: 'bg-french-bistre/15',
+    blob3: 'bg-platinum/15',
+    blob4: 'bg-baby-blue/10',
+  }
 };
 
 
@@ -80,58 +79,38 @@ function App() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [showLoader, setShowLoader] = useState(true);
   const [activePalette, setActivePalette] = useState(PALETTES.home);
-  const [activeView, setActiveView] = useState<{ page: 'home' | 'blog' | 'careers'; postId: number | null }>({ page: 'home', postId: null });
+  const [activeView, setActiveView] = useState<{ page: 'home' | 'blog' | 'careers' | 'faq'; postId: number | null }>({ page: 'home', postId: null });
 
   const heroRef = useRef<HTMLElement>(null);
   const promoRef = useRef<HTMLElement>(null);
-  const servicesRef = useRef<HTMLElement>(null);
-  const advantageRef = useRef<HTMLElement>(null);
+  const differenceRef = useRef<HTMLElement>(null);
   const processRef = useRef<HTMLElement>(null);
   const integrationsRef = useRef<HTMLElement>(null);
   const delegationRef = useRef<HTMLElement>(null);
   const testimonialsRef = useRef<HTMLElement>(null);
   const pricingRef = useRef<HTMLElement>(null);
 
-  const navigate = useCallback((page: 'home' | 'blog' | 'careers', postId: number | null = null) => {
+  const navigate = useCallback((page: 'home' | 'blog' | 'careers' | 'faq', postId: number | null = null) => {
     setActiveView({ page, postId });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleNavigateToPage = useCallback((page: 'home' | 'blog' | 'careers') => {
-    // We check the state setter functional update pattern or just access state if needed, 
-    // but since activeView is a dependency, we can just use navigate logic directly 
-    // or wrap this. However, for optimal useCallback, we want minimal deps.
-    // Here we just pass the function reference down.
+  const handleNavigateToPage = useCallback((page: 'home' | 'blog' | 'careers' | 'faq') => {
     navigate(page);
   }, [navigate]);
   
   const handleNavigateToSection = useCallback((selector: string) => {
-    // If we're not on the home page, switch to it first.
-    // We need to access the current activeView to decide, so we use a ref or allow dependency.
-    // To keep it clean and performant, we'll check the view inside the function.
-    
-    // Note: Accessing state inside useCallback requires adding it to dependency array,
-    // which might trigger re-renders of children if state changes.
-    // To avoid this, we can check the DOM or use a ref for current view, 
-    // BUT since switching pages is rare, adding activeView.page as dependency is acceptable.
-    
-    // However, to fully decouple, we can just perform the navigation logic:
-    
     const element = document.querySelector(selector);
     if (window.location.pathname !== '/' && !document.querySelector('#home')) {
-         // In a real router, we'd check path. Here we simulate:
-         // We will rely on the passed prop to App's state.
          navigate('home');
          setTimeout(() => {
             const el = document.querySelector(selector);
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
          }, 100);
     } else {
-         // If we are conceptually on "home" (which renders all sections)
          if (element) {
             element.scrollIntoView({ behavior: 'smooth', block: 'start' });
          } else {
-            // Fallback if element not found (e.g., we are on blog page)
             navigate('home');
             setTimeout(() => {
                 const el = document.querySelector(selector);
@@ -142,15 +121,13 @@ function App() {
   }, [navigate]);
 
   useEffect(() => {
-    // Start fading in the main content after the loader's animations are complete
     const loadTimer = setTimeout(() => {
       setIsLoaded(true);
     }, 2500);
 
-    // Remove the loader from the DOM after its fade-out animation is complete
     const removeLoaderTimer = setTimeout(() => {
       setShowLoader(false);
-    }, 3000); // This matches the 2.5s delay + 0.5s duration of the loader's fade-out animation
+    }, 3000);
 
     return () => {
       clearTimeout(loadTimer);
@@ -158,18 +135,17 @@ function App() {
     };
   }, []);
 
-  // Effect to handle palette changes for non-home pages
   useEffect(() => {
     if (activeView.page === 'careers') {
       setActivePalette(PALETTES.careers);
+    } else if (activeView.page === 'faq') {
+      setActivePalette(PALETTES.faq);
     } else if (activeView.page === 'blog') {
-      setActivePalette(PALETTES.home); // Default for blog
+      setActivePalette(PALETTES.home); 
     }
   }, [activeView.page]);
 
   useEffect(() => {
-    // This effect is for changing blob colors based on scroll position.
-    // It should only run when the home page is active.
     if (activeView.page !== 'home') {
       return;
     }
@@ -183,11 +159,8 @@ function App() {
             case 'promo':
               setActivePalette(PALETTES.home);
               break;
-            case 'services':
-              setActivePalette(PALETTES.services);
-              break;
-            case 'advantage':
-              setActivePalette(PALETTES.advantage);
+            case 'difference':
+              setActivePalette(PALETTES.difference);
               break;
             case 'process':
               setActivePalette(PALETTES.process);
@@ -218,8 +191,8 @@ function App() {
     });
 
     const sections = [
-      heroRef, promoRef, servicesRef, advantageRef, processRef, integrationsRef, 
-      delegationRef, testimonialsRef, pricingRef
+      heroRef, promoRef, differenceRef, processRef, pricingRef, integrationsRef, 
+      delegationRef, testimonialsRef
     ];
     
     sections.forEach(ref => {
@@ -235,7 +208,7 @@ function App() {
         }
       });
     };
-  }, [activeView.page]); // Re-run this effect if the active page changes.
+  }, [activeView.page]);
 
 
   return (
@@ -265,7 +238,7 @@ function App() {
         <main>
           {activeView.page === 'home' ? (
             <>
-              {/* Global Hero Halo - Positioned here to flow through Hero and Promo sections */}
+              {/* Global Hero Halo */}
               <div className="absolute top-0 left-0 w-full h-[150vh] overflow-visible z-0 pointer-events-none flex justify-center">
                  <div 
                    className="sticky top-[50vh] w-[100vmin] h-[100vmin] -translate-y-1/2 rounded-full animate-halo-rotate-pulse filter blur-[80px] opacity-80"
@@ -277,16 +250,18 @@ function App() {
 
               <HeroSection ref={heroRef} />
               <PromoSection ref={promoRef} />
-              <ServicesSection ref={servicesRef} />
-              <OperisAdvantageSection ref={advantageRef} />
+              {/* Combined Services & Advantage into Difference Section */}
+              <OperisDifferenceSection ref={differenceRef} />
               <ProcessSection ref={processRef} />
+              <PricingSection ref={pricingRef} />
               <IntegrationsSection ref={integrationsRef} />
               <DelegationHubSection ref={delegationRef} />
               <TestimonialsSection ref={testimonialsRef} />
-              <PricingSection ref={pricingRef} />
             </>
           ) : activeView.page === 'careers' ? (
              <CareersPage />
+          ) : activeView.page === 'faq' ? (
+             <FAQPage />
           ) : activeView.postId ? (
              <BlogPostDetail postId={activeView.postId} onBack={() => navigate('blog')} />
           ) : (
@@ -294,7 +269,6 @@ function App() {
           )}
         </main>
         <Footer onNavigateToPage={handleNavigateToPage} />
-        <Chatbot />
       </div>
     </div>
   );

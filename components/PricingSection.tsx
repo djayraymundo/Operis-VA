@@ -26,8 +26,8 @@ const PricingCard: React.FC<{ plan: PricingPlan; onSelect: () => void }> = ({ pl
       )}
 
       <div className="mb-6 text-center">
-        <h3 className="font-playfair text-2xl md:text-3xl font-bold text-white mb-3">{plan.name}</h3>
-        <p className="text-gray-400 text-sm leading-relaxed h-10 md:h-12 flex items-center justify-center">
+        <h3 className="font-playfair text-2xl font-bold text-white mb-3 tracking-wide">{plan.name}</h3>
+        <p className="text-gray-400 text-sm leading-relaxed h-16 flex items-center justify-center">
           {plan.description}
         </p>
       </div>
@@ -35,7 +35,7 @@ const PricingCard: React.FC<{ plan: PricingPlan; onSelect: () => void }> = ({ pl
       <div className="flex-grow mb-8">
         <ul className="space-y-4">
           {plan.features.map((feature, idx) => (
-            <li key={idx} className="flex items-start text-gray-300 text-sm md:text-base">
+            <li key={idx} className="flex items-start text-gray-300 text-sm">
               <CheckIcon />
               <span className="leading-tight">{feature}</span>
             </li>
@@ -46,13 +46,13 @@ const PricingCard: React.FC<{ plan: PricingPlan; onSelect: () => void }> = ({ pl
       <div className="mt-auto">
         <button
           onClick={onSelect}
-          className={`w-full py-3 rounded-lg font-bold text-lg transition-all duration-300 ${
+          className={`w-full py-3 rounded-lg font-bold text-sm md:text-base transition-all duration-300 ${
             plan.isPopular
               ? 'bg-baby-blue text-oxford-blue hover:bg-white hover:scale-[1.02]'
               : 'bg-transparent border border-baby-blue text-baby-blue hover:bg-baby-blue hover:text-oxford-blue'
           }`}
         >
-          Get Started
+          {plan.cta || "Get Started"}
         </button>
       </div>
     </div>
@@ -112,11 +112,12 @@ const PricingSection = forwardRef<HTMLElement>((props, ref) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        {/* Updated grid for 4 items: Use lg:grid-cols-2 and xl:grid-cols-4 for better responsiveness */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 max-w-[90rem] mx-auto">
           {PRICING_PLANS.map((plan, index) => (
             <div
               key={index}
-              className={`transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+              className={`transition-all duration-1000 ease-out h-full ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
               style={{ transitionDelay: `${index * 150}ms` }}
             >
               <PricingCard plan={plan} onSelect={openModal} />
