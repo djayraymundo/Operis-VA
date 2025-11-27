@@ -88,13 +88,13 @@ const FreeValueSection = forwardRef<HTMLElement>((props, ref) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
           
           {/* Left Column: Video Placeholder */}
           <div 
-            className={`relative group rounded-3xl overflow-hidden shadow-2xl border border-white/10 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}
+            className={`relative group rounded-3xl overflow-hidden shadow-2xl border border-white/10 transition-all duration-1000 ease-out h-full flex flex-col ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}
           >
-            <div className="aspect-video bg-gray-900 relative">
+            <div className="aspect-video bg-gray-900 relative flex-shrink-0">
               {/* Thumbnail Image */}
               <img 
                 src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
@@ -112,8 +112,8 @@ const FreeValueSection = forwardRef<HTMLElement>((props, ref) => {
               </div>
             </div>
             
-            {/* Bottom Bar */}
-            <div className="bg-oxford-blue/90 p-6 border-t border-white/5 backdrop-blur-md">
+            {/* Bottom Bar - Flex grow ensures it fills height if right side is taller */}
+            <div className="bg-oxford-blue/90 p-8 border-t border-white/5 backdrop-blur-md flex-grow flex items-center">
                 <p className="text-gray-300 text-sm leading-relaxed">
                    <strong>In this video:</strong> We break down the "Time Audit" method used by 7-figure founders to identify low-leverage tasks and hand them off without chaos.
                 </p>
@@ -122,9 +122,9 @@ const FreeValueSection = forwardRef<HTMLElement>((props, ref) => {
 
           {/* Right Column: Interactive Value Tabs */}
           <div 
-             className={`transition-all duration-1000 ease-out delay-200 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}
+             className={`transition-all duration-1000 ease-out delay-200 h-full flex flex-col ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}
           >
-            <div className="bg-oxford-blue/40 rounded-3xl border border-white/10 p-2 flex mb-6">
+            <div className="bg-oxford-blue/40 rounded-3xl border border-white/10 p-2 flex mb-6 flex-shrink-0">
                 <button 
                   onClick={() => setActiveTab('delegation')}
                   className={`flex-1 py-3 text-sm md:text-base font-bold rounded-2xl transition-all duration-300 ${activeTab === 'delegation' ? 'bg-baby-blue text-oxford-blue shadow-lg' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}
@@ -139,7 +139,7 @@ const FreeValueSection = forwardRef<HTMLElement>((props, ref) => {
                 </button>
             </div>
 
-            <div className="bg-oxford-blue/30 rounded-3xl border border-white/5 p-8 min-h-[400px]">
+            <div className="bg-oxford-blue/30 rounded-3xl border border-white/5 p-8 flex-grow flex flex-col justify-center">
                 {activeTab === 'delegation' ? (
                    <div className="animate-[fade-in_0.5s_ease-out]">
                       <h3 className="font-playfair text-2xl text-white mb-2">Clear Your Plate</h3>

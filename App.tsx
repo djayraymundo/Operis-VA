@@ -10,6 +10,7 @@ import IntegrationsSection from './components/IntegrationsSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import PricingSection from './components/PricingSection';
 import FreeValueSection from './components/FreeValueSection';
+import FinalCTASection from './components/FinalCTASection';
 import Footer from './components/Footer';
 import Cursor from './components/Cursor';
 import Loader from './components/Loader';
@@ -67,6 +68,12 @@ const PALETTES = {
     blob3: 'bg-platinum/15',
     blob4: 'bg-baby-blue/10',
   },
+  finalCta: {
+    blob1: 'bg-french-bistre/25',
+    blob2: 'bg-baby-blue/20',
+    blob3: 'bg-oxford-blue/30',
+    blob4: 'bg-platinum/15',
+  },
   careers: {
     blob1: 'bg-platinum/25',
     blob2: 'bg-french-bistre/20',
@@ -97,6 +104,7 @@ function App() {
   const valueRef = useRef<HTMLElement>(null);
   const testimonialsRef = useRef<HTMLElement>(null);
   const pricingRef = useRef<HTMLElement>(null);
+  const finalCtaRef = useRef<HTMLElement>(null);
 
   const navigate = useCallback((page: 'home' | 'blog' | 'careers' | 'faq', postId: number | null = null) => {
     setActiveView({ page, postId });
@@ -185,8 +193,11 @@ function App() {
             case 'testimonials':
               setActivePalette(PALETTES.testimonials);
               break;
-             case 'pricing':
+            case 'pricing':
               setActivePalette(PALETTES.pricing);
+              break;
+            case 'final-cta':
+              setActivePalette(PALETTES.finalCta);
               break;
             default:
               break;
@@ -203,7 +214,7 @@ function App() {
 
     const sections = [
       heroRef, promoRef, differenceRef, processRef, pricingRef, integrationsRef, 
-      delegationRef, valueRef, testimonialsRef
+      delegationRef, valueRef, testimonialsRef, finalCtaRef
     ];
     
     sections.forEach(ref => {
@@ -269,6 +280,7 @@ function App() {
               <DelegationHubSection ref={delegationRef} />
               <FreeValueSection ref={valueRef} />
               <TestimonialsSection ref={testimonialsRef} />
+              <FinalCTASection ref={finalCtaRef} />
             </>
           ) : activeView.page === 'careers' ? (
              <CareersPage />
