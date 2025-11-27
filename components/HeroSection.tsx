@@ -63,35 +63,31 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
   }, []);
 
   // Configuration for Typing Animation
-  const typeSpeed = 0.06;
+  const typeSpeed = 0.05;
   const startDelay = 0.5; // Initial delay before typing starts
 
   // Text segments
-  const line1_1 = "More ";
-  const line1_2 = "time";
+  const line1_1 = "Delegate ";
+  const line1_2 = "smarter";
   const line1_3 = ".";
 
-  const line2 = "Less stress.";
+  const line2_1 = "Scale ";
+  const line2_2 = "faster";
+  const line2_3 = ".";
 
-  const line3_1 = "Greater ";
-  const line3_2 = "growth";
-  const line3_3 = ".";
-
-  const subHeadline = "AI-powered virtual assistants, delivered at scale";
+  const subHeadline = "Operis VAs help you buy back your time with AI-powered systems and world-class executive support";
 
   // Calculate delays
   const delay1 = startDelay;
   const delay2 = delay1 + line1_1.length * typeSpeed;
   const delay3 = delay2 + line1_2.length * typeSpeed;
 
-  const delay4 = delay3 + line1_3.length * typeSpeed + 0.4; // + pause for new line
+  const delay4 = delay3 + line1_3.length * typeSpeed + 0.4; // Pause for new line
 
-  const delay5 = delay4 + line2.length * typeSpeed + 0.4; // + pause for new line
+  const delay5 = delay4 + line2_1.length * typeSpeed;
+  const delay6 = delay5 + line2_2.length * typeSpeed;
   
-  const delay6 = delay5 + line3_1.length * typeSpeed;
-  const delay7 = delay6 + line3_2.length * typeSpeed;
-
-  const subDelay = delay7 + line3_3.length * typeSpeed + 0.8; // Longer pause before subheadline
+  const subDelay = delay6 + line2_3.length * typeSpeed + 0.6; // Longer pause before subheadline
 
   // Function to calculate card styles for the shuffle effect
   const getCardStyle = (index: number) => {
@@ -164,7 +160,7 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
             <div className="w-full lg:w-1/2 text-center lg:text-left z-20">
               <h1 
                 className="font-montserrat text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold text-gray-50 leading-tight tracking-tight mb-6 min-h-[1.2em]"
-                aria-label="More time. Less stress. Greater growth."
+                aria-label="Delegate smarter. Scale faster."
               >
                 <span className="block">
                     <AnimatedText text={line1_1} delay={delay1} speed={typeSpeed} />
@@ -172,32 +168,44 @@ const HeroSection = forwardRef<HTMLElement>((props, ref) => {
                     <AnimatedText text={line1_3} delay={delay3} speed={typeSpeed} />
                 </span>
                 <span className="block">
-                     <AnimatedText text={line2} delay={delay4} speed={typeSpeed} />
-                </span>
-                <span className="block">
-                    <AnimatedText text={line3_1} delay={delay5} speed={typeSpeed} />
-                    <AnimatedText text={line3_2} className="text-french-bistre" delay={delay6} speed={typeSpeed} />
-                    <AnimatedText text={line3_3} delay={delay7} speed={typeSpeed} />
+                    <AnimatedText text={line2_1} delay={delay4} speed={typeSpeed} />
+                    <AnimatedText text={line2_2} className="text-french-bistre" delay={delay5} speed={typeSpeed} />
+                    <AnimatedText text={line2_3} delay={delay6} speed={typeSpeed} />
                 </span>
               </h1>
-              <p className="mb-8 text-lg sm:text-xl md:text-2xl text-platinum tracking-wider max-w-2xl mx-auto lg:mx-0 h-8 md:h-auto" aria-label={subHeadline}>
-                 <AnimatedText text={subHeadline} delay={subDelay} speed={typeSpeed * 0.6} />
+              <p className="mb-8 text-lg sm:text-xl md:text-2xl text-platinum tracking-wider max-w-2xl mx-auto lg:mx-0 h-16 md:h-auto" aria-label={subHeadline}>
+                 <AnimatedText text={subHeadline} delay={subDelay} speed={typeSpeed * 0.5} />
               </p>
               <div 
+                className="flex flex-col items-center lg:items-start gap-6"
                 style={{ 
                   opacity: 0, 
                   animationName: 'typing-reveal',
                   animationDuration: '0.5s',
                   animationFillMode: 'forwards',
-                  animationDelay: `${subDelay + subHeadline.length * (typeSpeed * 0.6) + 0.2}s` 
+                  animationDelay: `${subDelay + subHeadline.length * (typeSpeed * 0.5) + 0.2}s` 
                 }}
               >
                 <button
                   onClick={openModal}
                   className="inline-block bg-french-bistre text-oxford-blue font-bold text-lg px-8 py-4 rounded-lg transition-all duration-300 transform hover:scale-110 shadow-lg focus:outline-none focus:ring-4 focus:ring-french-bistre/50 hover:animate-hero-button-glow"
                 >
-                  Hire a VA
+                  Discovery Call
                 </button>
+
+                <a 
+                  href="#pricing"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="group flex items-center text-platinum hover:text-baby-blue transition-colors duration-300 text-lg font-medium"
+                >
+                  See Our Packages 
+                  <svg className="w-5 h-5 ml-2 transform transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </a>
               </div>
             </div>
 

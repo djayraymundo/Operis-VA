@@ -9,6 +9,7 @@ import DelegationHubSection from './components/DelegationHubSection';
 import IntegrationsSection from './components/IntegrationsSection';
 import TestimonialsSection from './components/TestimonialsSection';
 import PricingSection from './components/PricingSection';
+import FreeValueSection from './components/FreeValueSection';
 import Footer from './components/Footer';
 import Cursor from './components/Cursor';
 import Loader from './components/Loader';
@@ -47,6 +48,12 @@ const PALETTES = {
     blob2: 'bg-baby-blue/15',
     blob3: 'bg-french-bistre/15',
     blob4: 'bg-platinum/10',
+  },
+  value: {
+    blob1: 'bg-french-bistre/20',
+    blob2: 'bg-platinum/15',
+    blob3: 'bg-baby-blue/10',
+    blob4: 'bg-french-bistre/10',
   },
   testimonials: {
     blob1: 'bg-french-bistre/20',
@@ -87,6 +94,7 @@ function App() {
   const processRef = useRef<HTMLElement>(null);
   const integrationsRef = useRef<HTMLElement>(null);
   const delegationRef = useRef<HTMLElement>(null);
+  const valueRef = useRef<HTMLElement>(null);
   const testimonialsRef = useRef<HTMLElement>(null);
   const pricingRef = useRef<HTMLElement>(null);
 
@@ -156,7 +164,7 @@ function App() {
           const sectionId = entry.target.id;
           switch (sectionId) {
             case 'home':
-            case 'promo':
+            case 'pain-points':
               setActivePalette(PALETTES.home);
               break;
             case 'difference':
@@ -170,6 +178,9 @@ function App() {
               break;
             case 'integrations':
               setActivePalette(PALETTES.integrations);
+              break;
+            case 'free-value':
+              setActivePalette(PALETTES.value);
               break;
             case 'testimonials':
               setActivePalette(PALETTES.testimonials);
@@ -192,7 +203,7 @@ function App() {
 
     const sections = [
       heroRef, promoRef, differenceRef, processRef, pricingRef, integrationsRef, 
-      delegationRef, testimonialsRef
+      delegationRef, valueRef, testimonialsRef
     ];
     
     sections.forEach(ref => {
@@ -256,6 +267,7 @@ function App() {
               <PricingSection ref={pricingRef} />
               <IntegrationsSection ref={integrationsRef} />
               <DelegationHubSection ref={delegationRef} />
+              <FreeValueSection ref={valueRef} />
               <TestimonialsSection ref={testimonialsRef} />
             </>
           ) : activeView.page === 'careers' ? (

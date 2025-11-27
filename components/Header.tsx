@@ -81,7 +81,7 @@ const Header: React.FC<{
   };
 
   const navLinks = [
-    { name: 'The Edge', href: '#difference', type: 'section' as const },
+    { name: 'Services', href: '#difference', type: 'section' as const },
     { name: 'Pricing', href: '#pricing', type: 'section' as const },
     { name: 'Careers', href: 'careers', type: 'page' as const },
     { name: 'Blog', href: 'blog', type: 'page' as const },
